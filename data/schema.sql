@@ -100,3 +100,10 @@ CREATE TABLE IF NOT EXISTS enquiries (
 CREATE INDEX IF NOT EXISTS idx_projects_status ON projects(status, sort);
 CREATE INDEX IF NOT EXISTS idx_social_status   ON social_items(status, sort);
 CREATE INDEX IF NOT EXISTS idx_posts_status    ON posts(status, published_at);
+
+-- Admin sign-in state (authenticator secret, last used code, failed attempts).
+-- Kept apart from `settings` so the Admin screens can never read or change it.
+CREATE TABLE IF NOT EXISTS admin_auth (
+  key   TEXT PRIMARY KEY,
+  value TEXT NOT NULL
+);

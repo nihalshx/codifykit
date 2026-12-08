@@ -56,6 +56,25 @@ Without a database the public pages still work: they fall back to the JSON in `d
 
 If the site sits behind Cloudflare Access, set `ADMIN_TRUST_ACCESS=1` and `/admin` accepts the Access identity header instead of the password.
 
+## Admin sign-in
+
+The admin lives at `admin.codifykit.in` and signs in in two steps:
+
+1. The password (`ADMIN_PASSWORD`).
+2. A 6-digit code from an authenticator app on your phone.
+
+The first sign-in after the password shows a QR code to add the admin to the app. From then on only the code is asked for. Five wrong codes lock sign-in for 10 minutes, and a code cannot be used twice.
+
+**Lost the phone?** Reset the authenticator, then sign in again to set up a new one:
+
+```bash
+npx wrangler d1 execute codifykit --remote --command "DELETE FROM admin_auth"
+```
+
+In the Cloudflare dashboard's D1 console, the same reset is just `DELETE FROM admin_auth`.
+
+The authenticator secret is stored encrypted with `ADMIN_SESSION_SECRET`. If you change that secret, run the reset above.
+
 ## Where things live
 
 ```
