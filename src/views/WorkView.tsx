@@ -1,10 +1,10 @@
 "use client";
-// Work. Ported from reference/design/Work.dc.html (filter tabs animate with GSAP Flip).
+// Work. Ported from reference/design/Work.dc.html (filter tabs fade the cards out and in).
 import { Fragment, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import A from "@/components/A";
 import Img from "@/components/Img";
-import { gsap, Flip, useGSAP, reducedMotion, pageZoom } from "@/lib/gsap";
+import { gsap, useGSAP, reducedMotion, pageZoom } from "@/lib/gsap";
 import { TINTS, type ComingSoon, type Project } from "@/lib/content";
 import "@/styles/work.css";
 
@@ -31,16 +31,22 @@ export default function WorkView({ projects, comingSoon }: { projects: Project[]
     return { ...p, site: !p.app && !p.soon, app: !!p.app, soon: !!p.soon, real: !p.soon, disp: show ? "flex" : "none", span: f === "All" ? spans[i % spans.length] : show ? spans[k % spans.length] : "span 6", h: f === "All" ? hs[i % hs.length] : show ? hs[k % hs.length] : "480px" };
   });
 
+  // Switching a filter: the current cards fade out, the layout changes while nothing is visible,
+  // then the matching cards rise in. Clicking again mid-way simply restarts from a clean state.
   function pick(l: string) {
     if (l === f) return;
-    const wk = Array.from(root.current?.querySelectorAll(".wk") || []);
+    const cards = () => Array.from(root.current?.querySelectorAll<HTMLElement>(".wk") || []);
+    const wk = cards();
     if (reducedMotion() || !wk.length) { setF(l); return; }
-    const st = Flip.getState(wk);
-    flushSync(() => setF(l));
-    Flip.from(st, {
-      targets: wk, duration: 0.9, ease: "expo.inOut", scale: true, absolute: true, stagger: 0.03,
-      onEnter: (els) => gsap.fromTo(els, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.8, ease: "expo.out", delay: 0.2 }),
-      onLeave: (els) => gsap.to(els, { opacity: 0, duration: 0.3 }),
+    gsap.killTweensOf(wk);
+    gsap.to(wk, {
+      opacity: 0, y: 12, duration: 0.2, ease: "power2.in", overwrite: true,
+      onComplete: () => {
+        flushSync(() => setF(l));
+        const now = cards().filter((c) => c.style.display !== "none");
+        gsap.set(cards(), { clearProps: "transform,opacity" });
+        gsap.fromTo(now, { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out", stagger: 0.05, overwrite: true, clearProps: "transform,opacity" });
+      },
     });
   }
 
