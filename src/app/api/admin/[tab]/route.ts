@@ -25,7 +25,7 @@ function fallback(tab: Tab): AdminRow[] {
     case "reels": return STATIC_REELS.map((r, i) => ({ ...base, id: "s" + i, table: "social_items", title: r.title, desc: r.sub, link: r.url, meta: host(r.url) }));
     case "instagram": return STATIC_IG.map((r, i) => ({ ...base, id: "s" + i, table: "social_items", title: r.caption, desc: "", link: r.url, meta: host(r.url) + " · on home" }));
     case "blog": return STATIC_POSTS.map((p, i) => ({ ...base, id: "s" + i, table: "posts", title: p.title, desc: p.summary, link: p.slug, category: p.category, body: toBody(p), meta: `${p.category} · ${p.date}` }));
-    case "team": return STATIC_TEAM.map((t, i) => ({ ...base, id: "s" + i, table: "team", title: t.name, desc: t.bio, link: t.linkedin || "", role: t.role, tint: t.tint, status: t.photo ? "Live" as const : "Draft" as const, meta: `${t.role} · ${t.photo ? "photo set" : "photo needed"}` }));
+    case "team": return STATIC_TEAM.map((t, i) => ({ ...base, id: "s" + i, table: "team", title: t.name, desc: t.bio, link: t.linkedin || "", role: t.role, tint: t.tint, status: "Live" as const, meta: t.role }));
     case "contact": return [["email", SITE.email], ["phone", SITE.phone], ["social_instagram", SITE.instagram], ["social_linkedin", SITE.linkedin], ["social_youtube", SITE.youtube]].map(([k, v]) => ({ ...base, id: k, table: "settings", title: k, desc: v, link: "", meta: v }));
   }
 }
@@ -42,8 +42,8 @@ async function read(db: D1Database, tab: Tab): Promise<AdminRow[]> {
     case "reels": return (await all("SELECT * FROM social_items WHERE on_reels=1 ORDER BY sort, id")).map((r) => ({ id: r.id!, table: "social_items", title: s(r.title), desc: s(r.subtitle), link: s(r.url), check: !!r.on_home, status: st(s(r.status)), meta: host(s(r.url)) || "uploaded video" }));
     case "instagram": return (await all("SELECT * FROM social_items WHERE on_home=1 ORDER BY sort, id")).map((r) => ({ id: r.id!, table: "social_items", title: s(r.title), desc: s(r.subtitle), link: s(r.url), check: true, status: st(s(r.status)), meta: host(s(r.url)) + " · on home" }));
     case "blog": return (await all("SELECT * FROM posts ORDER BY published_at DESC, id")).map((p) => ({ id: p.id!, table: "posts", title: s(p.title), desc: s(p.summary), link: s(p.slug), category: s(p.category), body: s(p.body_md), check: p.status === "live", status: st(s(p.status)), meta: `${s(p.category)} · ${s(p.published_at).slice(0, 10) || "draft"}` }));
-    case "team": return (await all("SELECT * FROM team ORDER BY sort, id")).map((t) => ({ id: t.id!, table: "team", title: s(t.name), desc: s(t.bio), link: s(t.linkedin), role: s(t.role), tint: s(t.tint), check: true, status: t.photo_key ? "Live" : "Draft", meta: `${s(t.role)} · ${t.photo_key ? "photo set" : "photo needed"}` }));
-    case "contact": return (await all("SELECT * FROM settings ORDER BY key")).map((x) => ({ id: s(x.key), table: "settings", title: s(x.key), desc: s(x.value), link: "", check: true, status: "Live", meta: s(x.value) }));
+    case "team": return (await all("SELECT * FROM team ORDER BY sort, id")).map((t) => ({ id: t.id!, table: "team", title: s(t.name), desc: s(t.bio), link: s(t.linkedin), role: s(t.role), tint: s(t.tint), check: true, status: "Live", meta: s(t.role) + (t.photo_key ? " · photo set" : "") }));
+    case "contact": return (await all("SELECT * FROM settings WHERE key <> 'team_photos' ORDER BY key")).map((x) => ({ id: s(x.key), table: "settings", title: s(x.key), desc: s(x.value), link: "", check: true, status: "Live", meta: s(x.value) }));
   }
 }
 
@@ -81,8 +81,11 @@ async function write(db: D1Database, tab: Tab, b: Body) {
     case "blog": {
       const slug = slugify(link || title), live = b.check ? "live" : "draft", body = b.body || "";
       const mins = Math.max(1, Math.round(body.split(/\s+/).length / 200));
-      if (id) return run("UPDATE posts SET slug=?, title=?, summary=?, category=?, body_md=?, read_minutes=?, status=?, published_at=COALESCE(published_at, CASE WHEN ?='live' THEN date('now') END), updated_at=datetime('now') WHERE id=?", slug, title, desc, b.category || "Websites", body, mins, live, live, id);
-      return run("INSERT INTO posts (slug,title,summary,category,body_md,read_minutes,status,published_at) VALUES (?,?,?,?,?,?,?,CASE WHEN ?='live' THEN date('now') END)", slug, title, desc, b.category || "Websites", body, mins, live, live);
+      if (id) { await run("UPDATE posts SET slug=?, title=?, summary=?, category=?, body_md=?, read_minutes=?, status=?, published_at=COALESCE(published_at, CASE WHEN ?='live' THEN date('now') END), updated_at=datetime('now') WHERE id=?", slug, title, desc, b.category || "Websites", body, mins, live, live, id);
+        if (files.cover) await run("UPDATE posts SET cover_key=? WHERE id=?", files.cover, id);
+        return;
+      }
+      return run("INSERT INTO posts (slug,title,summary,category,body_md,read_minutes,status,published_at,cover_key) VALUES (?,?,?,?,?,?,?,CASE WHEN ?='live' THEN date('now') END,?)", slug, title, desc, b.category || "Websites", body, mins, live, live, files.cover || null);
     }
     case "team": {
       if (id) {
@@ -106,7 +109,8 @@ export async function GET(_req: Request, ctx: Ctx) {
   const env = await getEnv();
   try {
     if (!env?.DB) throw new Error("no db");
-    return Response.json({ rows: await read(env.DB, tab), connected: true });
+    const photos = tab === "team" ? (await env.DB.prepare("SELECT value FROM settings WHERE key='team_photos'").first<{ value: string }>())?.value === "on" : undefined;
+    return Response.json({ rows: await read(env.DB, tab), connected: true, photos });
   } catch {
     return Response.json({ rows: fallback(tab), connected: false });
   }
@@ -119,7 +123,9 @@ export async function POST(req: Request, ctx: Ctx) {
   const env = await getEnv();
   if (!env?.DB) return Response.json({ error: "The database is not connected yet, so nothing was saved." }, { status: 503 });
   try {
-    await write(env.DB, tab, (await req.json()) as Body);
+    const body = (await req.json()) as Body & { photos?: boolean };
+    if (tab === "team" && typeof body.photos === "boolean") await env.DB.prepare("INSERT INTO settings (key, value) VALUES ('team_photos', ?) ON CONFLICT(key) DO UPDATE SET value=excluded.value").bind(body.photos ? "on" : "off").run();
+    else await write(env.DB, tab, body);
     revalidatePath("/", "layout");
     return Response.json({ ok: true });
   } catch (e) {

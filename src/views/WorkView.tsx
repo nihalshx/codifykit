@@ -4,7 +4,7 @@ import { Fragment, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import A from "@/components/A";
 import Img from "@/components/Img";
-import { gsap, Flip, useGSAP, reducedMotion } from "@/lib/gsap";
+import { gsap, Flip, useGSAP, reducedMotion, pageZoom } from "@/lib/gsap";
 import { TINTS, type ComingSoon, type Project } from "@/lib/content";
 import "@/styles/work.css";
 
@@ -56,7 +56,7 @@ export default function WorkView({ projects, comingSoon }: { projects: Project[]
     const b = el.querySelector(".badge"), grid = el.querySelector(".grid");
     if (!b || !grid) return;
     const bx = gsap.quickTo(b, "x", { duration: 0.4, ease: "power3" }), by = gsap.quickTo(b, "y", { duration: 0.4, ease: "power3" });
-    const mv = (e: PointerEvent) => { bx(e.clientX); by(e.clientY); };
+    const mv = (e: PointerEvent) => { const z = pageZoom(); bx(e.clientX / z); by(e.clientY / z); };
     const over = (e: Event) => { const card = (e.target as Element).closest(".wk[href]"); if (card) b.innerHTML = card.getAttribute("href")!.startsWith("/") ? "View<br>case study" : "Visit<br>live site"; gsap.to(b, { scale: card ? 1 : 0, duration: 0.4, ease: card ? "expo.out" : "power2.in", overwrite: "auto" }); };
     const leave = () => gsap.to(b, { scale: 0, duration: 0.3 });
     window.addEventListener("pointermove", mv); grid.addEventListener("mouseover", over); grid.addEventListener("mouseleave", leave);

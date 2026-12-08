@@ -4,5 +4,5 @@ export const metadata: Metadata = { title: "Admin", robots: { index: false, foll
 export const dynamic = "force-dynamic";
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
-  return <div style={{ background: "#f7f7f7", minHeight: "100vh" }}>{children}</div>;
+  return <div className="adm" style={{ background: "#f7f7f7", minHeight: "100vh" }}>{children}</div>;
 }

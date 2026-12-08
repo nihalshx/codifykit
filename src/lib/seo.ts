@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { HOME, type Post, type Project, type TeamMember } from "./content";
+import { HOME, STATIC_POSTS, type Post, type Project, type TeamMember } from "./content";
 import { SITE, SITE_URL, abs } from "./site";
 
 export const OG_IMAGE = "/og.jpg";
@@ -94,10 +94,18 @@ export const caseStudySchema = (p: Project) => ({
   name: p.title + " case study", headline: p.title, description: p.caseStudy?.lead || p.summary, url: abs("/work/" + p.slug),
   image: [abs(p.desktop), abs(p.phone)], creator: { "@id": ORG_ID }, genre: p.kind, ...(p.url ? { sameAs: p.url } : {}),
 });
+// Share picture for an article: its own cover, else the card drawn for it in public/og, else the site card.
+const OG_CARDS = new Set(STATIC_POSTS.map((p) => p.slug));
+export const postImage = (p: Post) => p.cover || (OG_CARDS.has(p.slug) ? `/og/${p.slug}.jpg` : OG_IMAGE);
+// Sections whose heading is a question double as FAQ entries for answer engines.
+export const postFaqSchema = (p: Post) => {
+  const qa = p.parts.filter((s) => s.h.trim().endsWith("?"));
+  return qa.length < 2 ? null : { "@context": "https://schema.org", "@type": "FAQPage", "@id": abs("/blog/" + p.slug) + "#faq", mainEntity: qa.map((s) => ({ "@type": "Question", name: s.h, acceptedAnswer: { "@type": "Answer", text: s.p } })) };
+};
 export const postSchema = (p: Post) => ({
   "@context": "https://schema.org", "@type": "BlogPosting", "@id": abs("/blog/" + p.slug) + "#article",
   mainEntityOfPage: abs("/blog/" + p.slug), headline: p.title, description: p.summary, articleSection: p.category,
-  datePublished: p.date, dateModified: p.date, inLanguage: "en", image: abs(OG_IMAGE),
+  datePublished: p.date, dateModified: p.date, inLanguage: "en", image: abs(postImage(p)),
   author: { "@type": "Organization", "@id": ORG_ID, name: SITE.name, url: SITE_URL }, publisher: { "@id": ORG_ID },
   wordCount: [p.lead, ...p.parts.map((s) => s.h + " " + s.p), p.quote].join(" ").split(/\s+/).length,
   articleBody: [p.lead, ...p.parts.map((s) => s.h + ". " + s.p)].join("\n\n"),

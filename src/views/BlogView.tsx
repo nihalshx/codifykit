@@ -15,7 +15,7 @@ export default function BlogView({ posts: list }: { posts: Post[] }) {
   const root = useRef<HTMLDivElement>(null);
   const [c, setC] = useState("All");
   const [qy, setQy] = useState("");
-  const card = (p: Post) => ({ tag: p.category, date: fmtDate(p.date), read: p.read + " min", title: p.title, summary: p.summary, href: "/blog/" + p.slug });
+  const card = (p: Post) => ({ tag: p.category, date: fmtDate(p.date), read: p.read + " min", title: p.title, summary: p.summary, href: "/blog/" + p.slug, cover: p.cover || "" });
   const feat = card(list[0]);
   const rest = list.slice(1);
   const hit = (p: Post) => !qy.trim() || (p.title + " " + p.summary + " " + p.category).toLowerCase().includes(qy.trim().toLowerCase());
@@ -59,7 +59,7 @@ export default function BlogView({ posts: list }: { posts: Post[] }) {
 </section>
 <section style={{ padding: "0 clamp(18px,4vw,56px) 60px" }}>
 <A href={feat.href} className="feat two" style={{ display: "grid", gridTemplateColumns: "minmax(0,1.2fr) minmax(0,1fr)", borderRadius: "32px", background: "#ffffff", border: "1px solid #e8e8e8", overflow: "hidden", textDecoration: "none", color: "#141414", minHeight: "460px" }}>
-<div className="fcov" style={{ position: "relative", overflow: "hidden", background: "#e7e1ff", minHeight: "320px", display: "flex", alignItems: "flex-end", padding: "32px", boxSizing: "border-box" }}><span style={{ font: "700 clamp(48px,5vw,80px)/1 var(--font-grotesk), sans-serif", letterSpacing: "-0.05em" }}>{feat.tag}</span>
+<div className="fcov" style={{ position: "relative", overflow: "hidden", background: "#e7e1ff", minHeight: "320px", display: "flex", alignItems: "flex-end", padding: "32px", boxSizing: "border-box" }}><span style={{ font: "700 clamp(48px,5vw,80px)/1 var(--font-grotesk), sans-serif", letterSpacing: "-0.05em" }}>{feat.tag}</span>{feat.cover && <Img src={feat.cover} alt={feat.title} style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover" }} />}
 </div>
 <div style={{ padding: "clamp(28px,4vw,56px)", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "24px" }}>
 <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}><span style={{ background: "#141414", color: "#ffffff", borderRadius: "999px", padding: "6px 14px", fontSize: "13px", fontWeight: "600" }}>Featured</span><span style={{ border: "1px solid #d0d0d0", borderRadius: "999px", padding: "6px 14px", fontSize: "13px" }}>{feat.tag}</span></div>
@@ -80,6 +80,7 @@ export default function BlogView({ posts: list }: { posts: Post[] }) {
 <A href={p.href} className="pc" style={{ display: p.disp, flexDirection: "column", gap: "14px", textDecoration: "none", color: "#141414" }}>
 <div className="cov" style={{ aspectRatio: "4/3", borderRadius: "28px", background: p.bg, position: "relative", overflow: "hidden" }}>
 <span style={{ position: "absolute", left: "22px", bottom: "18px", font: "700 40px/1 var(--font-grotesk), sans-serif", letterSpacing: "-0.04em" }}>{p.tag}</span>
+{p.cover && <Img src={p.cover} alt={p.title} style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover" }} />}
 </div>
 <span style={{ fontSize: "14px", color: "#5f5f5f" }}>{p.date} · {p.read} read</span>
 <h3 style={{ fontSize: "25px", lineHeight: "1.15", fontWeight: "600", display: "inline", alignSelf: "flex-start" }}>{p.title}</h3>

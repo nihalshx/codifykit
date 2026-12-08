@@ -49,14 +49,20 @@ export async function getSocial(): Promise<{ home: IgPost[]; reels: Reel[] }> {
   return { home: home.length ? home : STATIC_IG, reels: reels.length ? reels : STATIC_REELS };
 }
 
-type PostRow = { slug: string; title: string; summary: string; category: string; body_md: string; read_minutes: number | null; published_at: string | null };
+type PostRow = { slug: string; title: string; summary: string; category: string; body_md: string; read_minutes: number | null; published_at: string | null; cover_key: string | null };
 export async function getPosts(): Promise<Post[]> {
   const r = await rows<PostRow>("SELECT * FROM posts WHERE status='live' AND body_md <> '' ORDER BY published_at DESC, id");
   if (!r) return STATIC_POSTS;
   return r.map((p) => ({
     slug: p.slug, title: p.title, summary: p.summary, category: p.category, date: (p.published_at || "").slice(0, 10),
-    read: p.read_minutes || Math.max(1, Math.round(p.body_md.split(/\s+/).length / 200)), ...parseBody(p.body_md),
+    read: p.read_minutes || Math.max(1, Math.round(p.body_md.split(/\s+/).length / 200)), ...parseBody(p.body_md), cover: p.cover_key ? mediaUrl(p.cover_key) : null,
   }));
+}
+
+// Founder photos are off until the owner switches them on in Admin > Team.
+export async function getTeamPhotos(): Promise<boolean> {
+  const r = await rows<{ value: string }>("SELECT value FROM settings WHERE key='team_photos'");
+  return !!r && r[0]?.value === "on";
 }
 
 type TeamRow = { name: string; role: string; bio: string; photo_key: string | null; shape: string; tint: string; linkedin: string | null };

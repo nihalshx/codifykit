@@ -28,6 +28,7 @@ export type TeamMember = { name: string; role: string; title?: string; initial: 
 export type Post = {
   slug: string; title: string; summary: string; category: string; date: string; read: number;
   lead: string; parts: { id: string; h: string; p: string }[]; quote: string;
+  cover?: string | null; // picture shown on the article and blog cards, when one is uploaded
 };
 
 // Copy that differs between Home and the Work page in the approved design.

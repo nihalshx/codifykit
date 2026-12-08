@@ -1,5 +1,5 @@
 "use client";
-// Kit, the cat dock. A straight port of reference/design/Dock.dc.html:
+// Kitto, the cat dock. A straight port of reference/design/Dock.dc.html:
 // one SVG path for the pill and the cat's head, driven by a soft spring in gsap.ticker.
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -141,7 +141,7 @@ export default function Dock() {
             <path className="ck-happy" d="M-13 28 q4.5 -7 9 0 M4 28 q4.5 -7 9 0" fill="none" stroke="#141414" strokeWidth="3.2" strokeLinecap="round" opacity="0" />
           </g>
         </svg>
-        <button className="ck-head" type="button" aria-label="Say hi to the cat" />
+        <button className="ck-head" type="button" aria-label="Say hi to Kitto" />
         <div className="ck-bub" role="status" aria-live="polite"><span className="ck-txt">Hi!</span><span className="ck-bub-a" /></div>
         {LINKS.map(([label, href]) => {
           const on = isActive(href, path);

@@ -10,7 +10,7 @@ import "@/styles/about.css";
 const FOUNDER_BG = [P.lilac, P.peach, P.mint];
 const CYCLE = [P.lilac, P.mint, P.peach, P.butter, P.sky, P.pink];
 
-export default function AboutView({ team }: { team: TeamMember[] }) {
+export default function AboutView({ team, photos }: { team: TeamMember[]; photos: boolean }) {
   const root = useRef<HTMLDivElement>(null);
   const founders = team.map((t, i) => ({ name: t.name, role: t.role, ini: t.initial, bg: FOUNDER_BG[i % 3] || PASTELS[i % 6], text: t.bio, photo: t.photo }));
   const timeline = ABOUT.timeline.map(([when, title, text], i) => ({ when, title, text, bg: CYCLE[i % 6] }));
@@ -55,11 +55,11 @@ export default function AboutView({ team }: { team: TeamMember[] }) {
 </section>
 <section className="two" style={{ padding: "20px clamp(18px,4vw,56px) clamp(80px,9vw,130px)", display: "grid", gridTemplateColumns: "repeat(3, minmax(0,1fr))", gap: "22px" }}>
 {founders.map((f, $index) => (<Fragment key={$index}>
-<div className="fd" style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-<div className="ph" style={{ aspectRatio: "4/5", borderRadius: "34px", background: f.bg, position: "relative", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center" }}>
+<div className="fd" style={photos ? { display: "flex", flexDirection: "column", gap: "16px" } : { display: "flex", flexDirection: "column", gap: "16px", background: f.bg, borderRadius: "34px", padding: "clamp(24px,2.6vw,36px)" }}>
+{photos && <div className="ph" style={{ aspectRatio: "4/5", borderRadius: "34px", background: f.bg, position: "relative", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center" }}>
 <span style={{ font: "700 clamp(100px,11vw,180px)/1 var(--font-grotesk), sans-serif", letterSpacing: "-0.06em", color: "rgba(20,20,20,0.12)" }}>{f.ini}</span>
 {f.photo && <Img src={f.photo} alt={f.name + ", " + f.role} style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover" }} />}
-</div>
+</div>}
 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "12px", flexWrap: "wrap" }}><h2 style={{ fontSize: "34px", fontWeight: "700" }}>{f.name}</h2><span style={{ fontSize: "15px", color: "#5f5f5f" }}>{f.role}</span></div>
 <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3f3f3f" }}>{f.text}</p>
 </div>

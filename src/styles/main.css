@@ -56,3 +56,7 @@
 .pg-main .top{bottom:92px!important}
 @media (max-width:600px){.pg-main .top{bottom:144px!important;right:19px!important}}
 @media (prefers-reduced-motion:reduce){.pg-main .pre{display:none!important}}
+
+
+/* Founder cards without photos: one per row on phones, with normal text sizes. */
+@media (max-width:760px){.pg-main .teamx{grid-template-columns:minmax(0,1fr)!important}.pg-main .teamx .tm{min-height:0!important;padding:22px!important;gap:14px!important}.pg-main .teamx .tm span{font-size:14px!important}.pg-main .teamx .tm b{font-size:30px!important}}

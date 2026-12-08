@@ -48,3 +48,7 @@ html.js .pgroot:not(.ready) { visibility: hidden; animation: pgshow 0s linear 3s
   .ck-wa { animation: none; }
   html { scroll-behavior: auto !important; }
 }
+
+/* Desktop scale: the design reads large on wide screens, so everything is drawn at 85%. */
+:root{--z:1}
+@media (min-width:1024px){html:not(:has(.adm)){zoom:.85;--z:.85}}

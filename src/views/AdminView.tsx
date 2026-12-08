@@ -59,11 +59,17 @@ export default function AdminView() {
   const $ = (s: string) => Array.from(root.current?.querySelectorAll<HTMLElement>(s) || []);
   const still = () => reducedMotion();
 
+  const [photos, setPhotos] = useState(false);
+  async function togglePhotos() {
+    const next = !photos; setPhotos(next);
+    const r = await fetch("/api/admin/team", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ photos: next }) }).catch(() => null);
+    if (!r || !r.ok) setPhotos(!next);
+  }
   const fetchTab = useCallback(async (k: Tab) => {
     const r = await fetch("/api/admin/" + k.toLowerCase(), { cache: "no-store" });
     if (r.status === 401) { location.reload(); return; }
-    const j = (await r.json()) as { rows: AdminRow[]; connected: boolean };
-    setData((d) => ({ ...d, [k]: j.rows })); setConnected(j.connected);
+    const j = (await r.json()) as { rows: AdminRow[]; connected: boolean; photos?: boolean };
+    setData((d) => ({ ...d, [k]: j.rows })); setConnected(j.connected); if (k === "Team") setPhotos(!!j.photos);
   }, []);
   useEffect(() => { (Object.keys(TABS) as Tab[]).forEach((k) => { fetchTab(k).catch(() => {}); }); }, [fetchTab]);
   useEffect(() => {
@@ -162,6 +168,10 @@ export default function AdminView() {
 <div><h1 style={{ margin: "0", font: "700 42px/1 var(--font-grotesk), sans-serif", letterSpacing: "-0.04em" }}>{title}</h1><p style={{ margin: "8px 0 0", color: "#5f5f5f", fontSize: "15px" }}>{sub}</p></div>
 <button onClick={add} className="addb" style={{ minHeight: "50px", padding: "0 22px", borderRadius: "999px", border: "0", background: "#141414", color: "#fff", font: "600 15px var(--font-inter), sans-serif", cursor: "pointer" }}>+ Add new</button>
 </div>
+{tab === "Team" && <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "16px", flexWrap: "wrap", borderRadius: "22px", background: "#f2f2f2", padding: "16px 20px", marginBottom: "14px" }}>
+<div><b style={{ display: "block", fontSize: "16px" }}>Founder photos</b><span style={{ fontSize: "14px", color: "#5f5f5f" }}>{photos ? "On. The site shows a photo space for each founder." : "Off. The site shows names, roles and bios only, with no photo space."}</span></div>
+<button type="button" role="switch" aria-checked={photos} aria-label="Show founder photos on the site" disabled={!connected} onClick={togglePhotos} style={{ width: "58px", height: "34px", borderRadius: "999px", border: "0", padding: "0", background: photos ? "#141414" : "#cfcfcf", position: "relative", cursor: connected ? "pointer" : "not-allowed", flex: "none" }}><span style={{ position: "absolute", top: "4px", left: photos ? "28px" : "4px", width: "26px", height: "26px", borderRadius: "50%", background: "#ffffff", transition: "left .2s" }}></span></button>
+</div>}
 <div className="stats" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "14px", marginBottom: "22px" }}>
 {stats.map((s, $index) => (<Fragment key={$index}>
 <div style={{ borderRadius: "22px", background: s.bg, padding: "18px 20px" }}><b style={{ display: "block", font: "700 36px/1 var(--font-grotesk), sans-serif" }}>{s.v}</b><span style={{ fontSize: "14px" }}>{s.k}</span></div>

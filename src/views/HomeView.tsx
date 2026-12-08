@@ -4,7 +4,7 @@ import { Fragment, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import A from "@/components/A";
 import Img from "@/components/Img";
-import { gsap, ScrollTrigger, useGSAP, reducedMotion, pageScrolls } from "@/lib/gsap";
+import { gsap, ScrollTrigger, useGSAP, reducedMotion, pageScrolls, pageZoom } from "@/lib/gsap";
 import { HOME, TINTS, type ComingSoon, type IgPost, type Post, type Project, type TeamMember } from "@/lib/content";
 import { fmtDate } from "@/lib/site";
 import "@/styles/main.css";
@@ -24,9 +24,9 @@ const hostOf = (u: string) => u.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
 let preloaderSeen = false;
 
-type Props = { projects: Project[]; comingSoon: ComingSoon[]; ig: IgPost[]; team: TeamMember[]; latest: Post[] };
+type Props = { projects: Project[]; comingSoon: ComingSoon[]; ig: IgPost[]; team: TeamMember[]; photos: boolean; latest: Post[] };
 
-export default function HomeView({ projects, comingSoon, ig, team: teamList, latest }: Props) {
+export default function HomeView({ projects, comingSoon, ig, team: teamList, photos, latest }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const [sel, setSel] = useState<string[]>(["Website", "Meta & ChatGPT ads"]);
   const [fo, setFo] = useState(0);
@@ -48,7 +48,7 @@ export default function HomeView({ projects, comingSoon, ig, team: teamList, lat
   const chosen = planList.filter((x) => sel.includes(x[0])).map(([label, what, t], i) => ({ label, what, bg: t[0], fg: t[1], n: String(i + 1) }));
   const planEmpty = sel.length === 0, planCount = sel.length + (sel.length === 1 ? " service" : " services");
   const postLook = [T.lilac, T.mint, T.sky];
-  const posts = latest.map((b, i) => ({ tag: b.category, date: fmtDate(b.date), title: b.title, href: "/blog/" + b.slug, bg: postLook[i % 3][0], fg: postLook[i % 3][1] }));
+  const posts = latest.map((b, i) => ({ tag: b.category, date: fmtDate(b.date), title: b.title, href: "/blog/" + b.slug, read: b.read, cover: b.cover || "", bg: postLook[i % 3][0], fg: postLook[i % 3][1] }));
   const faq = HOME.faq.map(([q, a], i) => ({ q, a, open: fo === i, toggle: () => toggleFaq(i) }));
 
   const pcard = (l: string) => Array.from(root.current?.querySelectorAll<HTMLElement>(".pcard") || []).find((c) => (c.textContent || "").indexOf(l) >= 0);
@@ -131,9 +131,43 @@ export default function HomeView({ projects, comingSoon, ig, team: teamList, lat
     on(top, "click", () => window.scrollTo({ top: 0, behavior: still ? "auto" : "smooth" }));
     ScrollTrigger.create({ start: 900, onToggle: (s) => gsap.to(top, { opacity: s.isActive ? 1 : 0, pointerEvents: s.isActive ? "auto" : "none", duration: 0.3 }) });
 
-    const track = one(".rtrack"), cards = q(".reel"); let ri = 0;
-    const focus = (i: number) => { ri = Math.max(0, Math.min(cards.length - 1, i)); const c = cards[ri]; if (!c) return; gsap.to(track, { x: -(c.offsetLeft - cards[0].offsetLeft), duration: still ? 0 : 0.9, ease: "expo.out" }); };
-    on(one(".rp"), "click", () => focus(ri - 1)); on(one(".rn"), "click", () => focus(ri + 1));
+    // "Made for the phone" row: drifts sideways on its own in an endless loop. It pauses under the
+    // pointer or a finger, and the arrows nudge it one card at a time.
+    const track = one(".rtrack"), cards = q(".reel");
+    if (track && cards.length) {
+      const st = { off: 0 }; let setW = 0, hold = false, seen = false;
+      const step = () => (cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : cards[0].offsetWidth + 18);
+      if (!still) {
+        const clones = cards.map((c) => { const k = c.cloneNode(true) as HTMLElement; k.setAttribute("aria-hidden", "true"); k.tabIndex = -1; track.appendChild(k); return k; });
+        offs.push(() => clones.forEach((k) => k.remove()));
+      }
+      const measure = () => { setW = still ? 0 : step() * cards.length; };
+      measure(); on(window, "resize", measure);
+      const setX = gsap.quickSetter(track, "x", "px");
+      const draw = () => setX(setW ? -(((st.off % setW) + setW) % setW) : -Math.max(0, Math.min(st.off, step() * (cards.length - 1))));
+      const tick = (_t: number, dt: number) => { if (setW && seen && !hold && !gsap.isTweening(st)) st.off += dt * 0.045; draw(); };
+      gsap.ticker.add(tick); offs.push(() => gsap.ticker.remove(tick));
+      const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; }); io.observe(track); offs.push(() => io.disconnect());
+      on(track, "pointerenter", () => { hold = true; }); on(track, "pointerleave", () => { hold = false; });
+      on(track, "focusin", () => { hold = true; }); on(track, "focusout", () => { hold = false; });
+      const nudge = (d: number) => { const to = Math.round(st.off / step() + d) * step(); gsap.to(st, { off: setW ? to : Math.max(0, Math.min(to, step() * (cards.length - 1))), duration: still ? 0 : 0.9, ease: "expo.out", overwrite: true }); };
+      on(one(".rp"), "click", () => nudge(-1)); on(one(".rn"), "click", () => nudge(1));
+    }
+    // On phones the Instagram strip is a swipe row: it also moves on by itself every few seconds.
+    const strip = one(".igrid");
+    if (strip && !still) {
+      let wait = 0;
+      const touch = () => { wait = Date.now() + 6000; };
+      on(strip, "pointerdown", touch); on(strip, "touchstart", touch); on(strip, "wheel", touch);
+      const timer = window.setInterval(() => {
+        if (strip.scrollWidth <= strip.clientWidth + 10 || Date.now() < wait) return;
+        const r = strip.getBoundingClientRect(); if (r.bottom < 0 || r.top > window.innerHeight) return;
+        const card = strip.firstElementChild as HTMLElement | null, w = card ? card.offsetWidth + 20 : strip.clientWidth;
+        const end = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 10;
+        strip.scrollTo({ left: end ? 0 : strip.scrollLeft + w, behavior: "smooth" });
+      }, 3200);
+      offs.push(() => window.clearInterval(timer));
+    }
 
     if (still) { if (pre) pre.style.display = "none"; return () => offs.forEach((f) => f()); }
 
@@ -187,7 +221,7 @@ export default function HomeView({ projects, comingSoon, ig, team: teamList, lat
     const cur = one(".cur"), curl = one(".curl");
     if (cur && curl && window.matchMedia("(hover:hover)").matches) {
       const cx = gsap.quickTo(cur, "x", { duration: 0.15 }), cy = gsap.quickTo(cur, "y", { duration: 0.15 }), lx = gsap.quickTo(curl, "x", { duration: 0.45, ease: "power3" }), ly = gsap.quickTo(curl, "y", { duration: 0.45, ease: "power3" });
-      on(window, "pointermove", ((e: PointerEvent) => { cx(e.clientX); cy(e.clientY); lx(e.clientX); ly(e.clientY); }) as EventListener);
+      on(window, "pointermove", ((e: PointerEvent) => { const z = pageZoom(), x = e.clientX / z, y = e.clientY / z; cx(x); cy(y); lx(x); ly(y); }) as EventListener);
       on(document, "mouseover", ((e: MouseEvent) => {
         const tg = e.target as Element | null, t = tg?.closest?.("[data-cursor]");
         if (t) { curl.textContent = t.getAttribute("data-cursor"); gsap.to(curl, { scale: 1, duration: 0.35, ease: "expo.out", overwrite: "auto" }); gsap.to(cur, { scale: 0, duration: 0.2 }); }
@@ -370,12 +404,16 @@ export default function HomeView({ projects, comingSoon, ig, team: teamList, lat
 <h2 className="hh" style={{ fontSize: "clamp(40px,5vw,76px)", lineHeight: "1.02", fontWeight: "600", letterSpacing: "-0.035em", maxWidth: "760px" }}><span className="bw">Meet</span> <span className="bw">the</span> <span className="bw">people</span> <span className="bw it">behind</span> <span className="bw it">it.</span></h2>
 <p className="sub" style={{ margin: "0", maxWidth: "400px", fontSize: "16px", lineHeight: "1.6", color: "#5f5f5f" }}>Builders first. We started by writing code for real projects, and we still do.</p>
 </div>
-<div className="team" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0,1fr))", gap: "22px", maxWidth: "1100px", margin: "0 auto" }}>
+<div className={photos ? "team" : "team teamx"} style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0,1fr))", gap: "22px", maxWidth: "1100px", margin: "0 auto" }}>
 {team.map((t, $index) => (<Fragment key={$index}>
-<A href="/about" className="tm" data-cursor="Hi!" style={{ textDecoration: "none", color: "#141414", textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center", gap: "14px" }}>
+{!photos && <A href="/about" className="tm" data-cursor="Hi!" style={{ textDecoration: "none", color: "#141414", background: t.bg, borderRadius: "30px", padding: "30px 28px", minHeight: "180px", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "26px", boxSizing: "border-box" }}>
+<span style={{ fontSize: "14px", color: "#3f3f3f" }}>{t.role}</span>
+<b style={{ display: "block", font: "600 clamp(30px,3vw,44px)/1 var(--font-grotesk), sans-serif", letterSpacing: "-0.03em" }}>{t.name}</b>
+</A>}
+{photos && <A href="/about" className="tm" data-cursor="Hi!" style={{ textDecoration: "none", color: "#141414", textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center", gap: "14px" }}>
 <div style={{ width: "100%", maxWidth: "300px", aspectRatio: "1", background: t.bg, borderRadius: t.shape, display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden" }}>{t.photo ? <Img src={t.photo} alt={t.name + ", " + t.role} style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <span style={{ font: "600 110px/1 var(--font-grotesk), sans-serif", color: "rgba(20,20,20,0.14)" }}>{t.ini}</span>}</div>
 <div><b style={{ display: "block", fontSize: "20px", fontWeight: "600" }}>{t.name}</b><span style={{ fontSize: "14px", color: "#5f5f5f" }}>{t.role}</span></div>
-</A>
+</A>}
 </Fragment>))}
 </div>
 </section>
@@ -412,8 +450,8 @@ export default function HomeView({ projects, comingSoon, ig, team: teamList, lat
 <div className="two" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0,1fr))", gap: "22px" }}>
 {posts.map((b, $index) => (<Fragment key={$index}>
 <A href={b.href} className="post" style={{ textDecoration: "none", color: "#141414", display: "flex", flexDirection: "column", gap: "14px" }}>
-<div style={{ aspectRatio: "4/3", borderRadius: "22px", background: b.bg, display: "flex", alignItems: "flex-end", padding: "24px", boxSizing: "border-box" }}><span style={{ font: "italic 400 48px/1 var(--font-serif), serif", color: b.fg }}>{b.tag}</span></div>
-<span style={{ fontSize: "14px", color: "#5f5f5f" }}>{b.date} · sample article</span>
+<div style={{ aspectRatio: "4/3", borderRadius: "22px", background: b.bg, position: "relative", overflow: "hidden", display: "flex", alignItems: "flex-end", padding: "24px", boxSizing: "border-box" }}><span style={{ font: "italic 400 48px/1 var(--font-serif), serif", color: b.fg }}>{b.tag}</span>{b.cover && <Img src={b.cover} alt={b.title} style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover" }} />}</div>
+<span style={{ fontSize: "14px", color: "#5f5f5f" }}>{b.date} · {b.read} min read</span>
 <h3 style={{ fontSize: "23px", lineHeight: "1.2", fontWeight: "600", letterSpacing: "-0.02em" }}>{b.title}</h3>
 </A>
 </Fragment>))}

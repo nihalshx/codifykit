@@ -10,4 +10,7 @@ export const reducedMotion = () => typeof window !== "undefined" && window.match
 /** The design only uses scroll triggers when the page actually scrolls. */
 export const pageScrolls = () => document.documentElement.scrollHeight > window.innerHeight + 120;
 
+/** The site is drawn at a CSS zoom on desktop (see globals.css). Pointer coordinates are in real pixels, so divide by this before writing them into styles. */
+export const pageZoom = () => { const z = parseFloat(getComputedStyle(document.documentElement).zoom); return z > 0 ? z : 1; };
+
 export { gsap, ScrollTrigger, Flip, useGSAP };
