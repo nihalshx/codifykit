@@ -11,7 +11,7 @@ npm run db:local
 npm run dev
 ```
 
-Open http://localhost:3000. The admin is at `/admin` and uses the `ADMIN_PASSWORD` from `.dev.vars`.
+Open http://localhost:3000. In production the admin lives at `admin.codifykit.in`; locally it is at `/admin` and uses the `ADMIN_PASSWORD` from `.dev.vars`.
 
 Without a database the public pages still work: they fall back to the JSON in `data/`.
 
