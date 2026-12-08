@@ -1,18 +1,18 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "codifykit",
+  "name": "codifykit-website",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
-  // Create with `npx wrangler d1 create codifykit` and paste the id it prints.
   "d1_databases": [
-    { "binding": "DB", "database_name": "codifykit", "database_id": "00000000-0000-0000-0000-000000000000" }
+    { "binding": "DB", "database_name": "codifykit", "database_id": "4df0a5cf-48dc-43f2-b812-37208e290b5e" }
   ],
-  // Create with `npx wrangler r2 bucket create codifykit-media`.
-  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "codifykit-media" }],
+  // R2 is not enabled on the account yet. After enabling it in the dashboard, run
+  // `npx wrangler r2 bucket create codifykit-media` and uncomment the next line. Admin uploads need it.
+  // "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "codifykit-media" }],
   "vars": {
-    // Set this to the production domain once it is decided. Used for canonical URLs, sitemap and JSON-LD.
+    // Used for canonical URLs, sitemap and JSON-LD.
     "NEXT_PUBLIC_SITE_URL": "https://codifykit.in"
   },
   "observability": { "enabled": true }
