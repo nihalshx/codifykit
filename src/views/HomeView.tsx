@@ -10,6 +10,7 @@ import { fmtDate } from "@/lib/site";
 import "@/styles/main.css";
 
 const T = TINTS;
+const HELLOS = ["Hello", "नमस्ते", "നമസ്കാരം", "مرحبا", "வணக்கம்", "Bonjour", "Hola", "こんにちは", "Ciao", "Hello"];
 const I = {
   web: "M3 5h18v12H3zM3 9h18M8 21h8M12 17v4", app: "M7 2h10v20H7zM11 18h2", crm: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 17h6M17 14v6",
   social: "M4 4h16v16H4zM12 8a4 4 0 100 8 4 4 0 000-8", video: "M3 6h12v12H3zM15 10l6-3v10l-6-3", ads: "M3 17l6-6 4 4 8-8M15 7h6v6",
@@ -172,11 +173,12 @@ export default function HomeView({ projects, comingSoon, ig, team: teamList, pho
     if (still) { if (pre) pre.style.display = "none"; return () => offs.forEach((f) => f()); }
 
     const scrolls = pageScrolls();
-    const preN = one(".pre-n"), cnt = { v: 0 };
     if (pre) {
-      gsap.fromTo(q(".pre-cat"), { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "expo.out" });
-      gsap.timeline().to(cnt, { v: 100, duration: 1.3, ease: "power2.inOut", onUpdate: () => { if (preN) preN.textContent = String(Math.round(cnt.v)); } })
-        .to(pre, { yPercent: -100, duration: 0.9, ease: "expo.inOut" }).set(pre, { display: "none" });
+      // Greets in a few languages, one after another, then lifts away.
+      const word = one(".pre-w"), tl = gsap.timeline();
+      gsap.fromTo(q(".pre-hi"), { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "expo.out" });
+      HELLOS.slice(1).forEach((h, i) => tl.call(() => { if (word) word.textContent = h; }, undefined, 0.55 + i * 0.2));
+      tl.to(pre, { yPercent: -100, duration: 0.9, ease: "expo.inOut" }, 0.55 + (HELLOS.length - 1) * 0.2 + 0.25).set(pre, { display: "none" });
     }
     const blurIn = (words: gsap.TweenTarget, vars: gsap.TweenVars) => gsap.from(words, { opacity: 0, filter: "blur(14px)", y: 18, duration: 1.1, ease: "power3.out", stagger: 0.07, ...vars });
     const reveal = (targets: string, trig: string, vars?: gsap.TweenVars) => {
@@ -184,7 +186,7 @@ export default function HomeView({ projects, comingSoon, ig, team: teamList, pho
       if (scrolls) gsap.from(t, { y: 40, opacity: 0, duration: 1, ease: "expo.out", stagger: 0.07, ...vars, scrollTrigger: { trigger: one(trig), start: "top 86%" } });
       else gsap.from(t, { y: 40, opacity: 0, duration: 1, ease: "expo.out", stagger: 0.05, delay: 2.4, ...vars });
     };
-    const d = hadPre ? 2.1 : 0.1;
+    const d = hadPre ? 2.9 : 0.1;
     blurIn(q(".hero .hh .bw"), { delay: d });
     gsap.from(q(".hdr"), { y: -30, opacity: 0, duration: 1, ease: "expo.out", delay: d });
     gsap.from(q(".hk, .hp, .hb"), { y: 24, opacity: 0, duration: 1, ease: "expo.out", stagger: 0.1, delay: d + 0.4 });
@@ -238,9 +240,8 @@ export default function HomeView({ projects, comingSoon, ig, team: teamList, pho
   return (
     <>
 <div ref={root} className="pg pg-main" style={{ position: "relative", background: "#ffffff" }}>
-{showPre && <div className="pre" style={{ position: "fixed", inset: "0", zIndex: "200", background: "#ffffff", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "18px" }}>
-<svg className="pre-cat" viewBox="0 0 100 52" style={{ width: "160px", height: "84px", overflow: "visible" }} aria-hidden="true"><path d="M23 24 L26 1 L42 12 Z" fill="#141414"></path><path d="M77 24 L74 1 L58 12 Z" fill="#141414"></path><path d="M0 52 C12 52 16 47 18 39 L18 31 C18 17 30 9 50 9 C70 9 82 17 82 31 L82 39 C84 47 88 52 100 52 Z" fill="#141414"></path><rect x="29" y="17" width="42" height="23" rx="11.5" fill="#ffffff"></rect><g className="pre-eyes"><rect x="38" y="22.5" width="6.5" height="12" rx="3.25" fill="#141414"></rect><rect x="55.5" y="22.5" width="6.5" height="12" rx="3.25" fill="#141414"></rect></g></svg>
-<b className="pre-n" style={{ font: "600 56px/1 var(--font-grotesk), sans-serif", letterSpacing: "-0.04em" }}>0</b>
+{showPre && <div className="pre" role="status" aria-label="Loading" style={{ position: "fixed", inset: "0", zIndex: "200", background: "#ffffff", display: "flex", alignItems: "center", justifyContent: "center" }}>
+<b className="pre-hi" aria-hidden="true" style={{ font: "600 clamp(44px,7vw,84px)/1.3 var(--font-grotesk), system-ui, sans-serif", letterSpacing: "-0.03em", display: "inline-flex", alignItems: "center", gap: "0.3em" }}><span style={{ width: "0.22em", height: "0.22em", borderRadius: "50%", background: "#141414", flex: "none" }}></span><span className="pre-w">Hello</span></b>
 </div>}
 <div className="cur hide-sm" style={{ position: "fixed", left: "0", top: "0", width: "10px", height: "10px", margin: "-5px 0 0 -5px", borderRadius: "50%", background: "#141414", pointerEvents: "none", zIndex: "150" }}></div>
 <div className="curl hide-sm" style={{ position: "fixed", left: "0", top: "0", minWidth: "80px", height: "80px", margin: "-40px 0 0 -40px", borderRadius: "999px", background: "#141414", color: "#ffffff", display: "flex", alignItems: "center", justifyContent: "center", padding: "0 14px", boxSizing: "border-box", font: "600 14px var(--font-inter), sans-serif", pointerEvents: "none", zIndex: "151", transform: "scale(0)" }}>View</div>
