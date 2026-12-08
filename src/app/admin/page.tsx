@@ -27,7 +27,7 @@ function Qr({ text }: { text: string }) {
   let d = "";
   for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (m.get(r, c)) d += `M${c + q} ${r + q}h1v1h-1z`;
   return (
-    <svg viewBox={`0 0 ${n + q * 2} ${n + q * 2}`} width={196} height={196} role="img" aria-label="QR code to add Codifykit Admin to your authenticator app" shapeRendering="crispEdges" style={{ alignSelf: "center", background: "#fff", borderRadius: 14, border: "1px solid #efefef" }}>
+    <svg viewBox={`0 0 ${n + q * 2} ${n + q * 2}`} width={196} height={196} role="img" aria-label="QR code to add Codifykit Website Admin to your authenticator app" shapeRendering="crispEdges" style={{ alignSelf: "center", background: "#fff", borderRadius: 14, border: "1px solid #efefef" }}>
       <path d={d} fill="#141414" />
     </svg>
   );
@@ -79,7 +79,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ e
               {at.step === "setup" ? (
                 <>
                   <p style={note}><b style={{ color: "#141414" }}>Set up two-step sign-in.</b> Open Google Authenticator, Microsoft Authenticator or Authy on your phone, add an account and scan this code.</p>
-                  <Qr text={otpauthUrl(at.key, SITE.email, "Codifykit Admin")} />
+                  <Qr text={otpauthUrl(at.key, SITE.email, "Codifykit Website Admin")} />
                   <p style={{ ...note, fontSize: 13 }}>Cannot scan? Enter this key by hand:<br /><code style={{ font: "600 14px ui-monospace, SFMono-Regular, Menlo, monospace", color: "#141414", wordBreak: "break-all" }}>{at.key.replace(/(.{4})/g, "$1 ").trim()}</code></p>
                   <p style={note}>Then type the 6-digit code the app shows.</p>
                 </>
