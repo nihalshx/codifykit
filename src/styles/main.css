@@ -23,15 +23,12 @@
 .pg-main .ctabar{flex-direction:column;align-items:flex-start!important}
 .pg-main .team{grid-template-columns:minmax(0,1fr)!important}
 .pg-main .foot{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
-.pg-main .igrid{grid-template-columns:minmax(0,1fr)!important}
 }
 @media (max-width:820px){.pg-main .stg{height:360px!important;border-radius:24px!important}
 .pg-main .sbw{width:84%!important;left:4%!important;top:28px!important}
 .pg-main .sph{height:290px!important;right:2%!important;top:auto!important;bottom:-30px}
 .pg-main .htabs{flex-wrap:nowrap!important;overflow-x:auto;margin:0 -18px;padding:0 18px;width:calc(100% + 36px)}
 .pg-main .ht{flex:none}
-.pg-main .igrid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory}
-.pg-main .igrid>a{flex:0 0 82%;scroll-snap-align:start}
 .pg-main .team{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
 .pg-main .tm span{font-size:44px!important}
 .pg-main .tm b{font-size:15px!important}

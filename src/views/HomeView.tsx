@@ -132,43 +132,34 @@ export default function HomeView({ projects, comingSoon, ig, team: teamList, pho
     on(top, "click", () => window.scrollTo({ top: 0, behavior: still ? "auto" : "smooth" }));
     ScrollTrigger.create({ start: 900, onToggle: (s) => gsap.to(top, { opacity: s.isActive ? 1 : 0, pointerEvents: s.isActive ? "auto" : "none", duration: 0.3 }) });
 
-    // "Made for the phone" row: drifts sideways on its own in an endless loop. It pauses under the
-    // pointer or a finger, and the arrows nudge it one card at a time.
-    const track = one(".rtrack"), cards = q(".reel");
-    if (track && cards.length) {
+    // Card rows that drift sideways on their own in an endless loop ("Made for the phone" and Instagram).
+    // A row pauses under the pointer or a finger, and returns a nudge for arrow buttons.
+    const loopRow = (track: HTMLElement | null, cards: HTMLElement[], speed: number) => {
+      if (!track || !cards.length) return null;
       const st = { off: 0 }; let setW = 0, hold = false, seen = false;
       const step = () => (cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : cards[0].offsetWidth + 18);
-      if (!still) {
-        const clones = cards.map((c) => { const k = c.cloneNode(true) as HTMLElement; k.setAttribute("aria-hidden", "true"); k.tabIndex = -1; track.appendChild(k); return k; });
+      if (still) { if (track.parentElement) track.parentElement.style.overflowX = "auto"; }
+      else {
+        // Enough copies that the row still fills the widest window after one full set has scrolled off.
+        const copies = Math.min(5, Math.max(1, Math.ceil(window.screen.width / pageZoom() / (step() * cards.length))));
+        const clones: HTMLElement[] = [];
+        for (let n = 0; n < copies; n++) cards.forEach((c) => { const k = c.cloneNode(true) as HTMLElement; k.setAttribute("aria-hidden", "true"); k.tabIndex = -1; track.appendChild(k); clones.push(k); });
         offs.push(() => clones.forEach((k) => k.remove()));
       }
       const measure = () => { setW = still ? 0 : step() * cards.length; };
       measure(); on(window, "resize", measure);
       const setX = gsap.quickSetter(track, "x", "px");
-      const draw = () => setX(setW ? -(((st.off % setW) + setW) % setW) : -Math.max(0, Math.min(st.off, step() * (cards.length - 1))));
-      const tick = (_t: number, dt: number) => { if (setW && seen && !hold && !gsap.isTweening(st)) st.off += dt * 0.045; draw(); };
+      const draw = () => { if (setW) setX(-(((st.off % setW) + setW) % setW)); };
+      const tick = (_t: number, dt: number) => { if (setW && seen && !hold && !gsap.isTweening(st)) st.off += dt * speed; draw(); };
       gsap.ticker.add(tick); offs.push(() => gsap.ticker.remove(tick));
       const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; }); io.observe(track); offs.push(() => io.disconnect());
       on(track, "pointerenter", () => { hold = true; }); on(track, "pointerleave", () => { hold = false; });
       on(track, "focusin", () => { hold = true; }); on(track, "focusout", () => { hold = false; });
-      const nudge = (d: number) => { const to = Math.round(st.off / step() + d) * step(); gsap.to(st, { off: setW ? to : Math.max(0, Math.min(to, step() * (cards.length - 1))), duration: still ? 0 : 0.9, ease: "expo.out", overwrite: true }); };
-      on(one(".rp"), "click", () => nudge(-1)); on(one(".rn"), "click", () => nudge(1));
-    }
-    // On phones the Instagram strip is a swipe row: it also moves on by itself every few seconds.
-    const strip = one(".igrid");
-    if (strip && !still) {
-      let wait = 0;
-      const touch = () => { wait = Date.now() + 6000; };
-      on(strip, "pointerdown", touch); on(strip, "touchstart", touch); on(strip, "wheel", touch);
-      const timer = window.setInterval(() => {
-        if (strip.scrollWidth <= strip.clientWidth + 10 || Date.now() < wait) return;
-        const r = strip.getBoundingClientRect(); if (r.bottom < 0 || r.top > window.innerHeight) return;
-        const card = strip.firstElementChild as HTMLElement | null, w = card ? card.offsetWidth + 20 : strip.clientWidth;
-        const end = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 10;
-        strip.scrollTo({ left: end ? 0 : strip.scrollLeft + w, behavior: "smooth" });
-      }, 3200);
-      offs.push(() => window.clearInterval(timer));
-    }
+      return (d: number) => { if (!setW) { track.parentElement?.scrollBy({ left: d * step(), behavior: "smooth" }); return; } gsap.to(st, { off: Math.round(st.off / step() + d) * step(), duration: 0.9, ease: "expo.out", overwrite: true }); };
+    };
+    const nudge = loopRow(one(".rtrack"), q(".reel"), 0.045);
+    on(one(".rp"), "click", () => nudge?.(-1)); on(one(".rn"), "click", () => nudge?.(1));
+    loopRow(one(".igrid"), q(".ig"), 0.035);
 
     if (still) { if (pre) pre.style.display = "none"; return () => offs.forEach((f) => f()); }
 
@@ -375,14 +366,16 @@ export default function HomeView({ projects, comingSoon, ig, team: teamList, pho
 <h2 className="hh" style={{ fontSize: "clamp(40px,5vw,76px)", lineHeight: "1.02", fontWeight: "600", letterSpacing: "-0.035em" }}><span className="bw">On</span> <span className="bw it">Instagram.</span></h2>
 <A href="https://www.instagram.com/codifykit/" style={{ fontWeight: "600", textDecoration: "none", borderBottom: "1.5px solid #141414", paddingBottom: "3px" }}>Follow @codifykit ↗</A>
 </div>
-<div className="igrid" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0,1fr))", gap: "20px" }}>
+<div className="igwrap" style={{ overflow: "hidden", margin: "0 calc(-1 * clamp(18px,4vw,56px))" }}>
+<div className="igrid" style={{ display: "flex", gap: "20px", width: "max-content", padding: "0 clamp(18px,4vw,56px)" }}>
 {igposts.map((p, $index) => (<Fragment key={$index}>
-<A href={p.link} className="ig" data-cursor="Open" style={{ border: "1px solid #dbdbdb", borderRadius: "12px", background: "#ffffff", overflow: "hidden", display: "flex", flexDirection: "column", textDecoration: "none", color: "#141414" }}>
+<A href={p.link} className="ig" data-cursor="Open" style={{ flex: "none", width: "min(78vw, 360px)", border: "1px solid #dbdbdb", borderRadius: "12px", background: "#ffffff", overflow: "hidden", display: "flex", flexDirection: "column", textDecoration: "none", color: "#141414" }}>
 <div style={{ display: "flex", alignItems: "center", gap: "10px", padding: "12px 14px" }}><span style={{ width: "34px", height: "34px", borderRadius: "50%", border: "1px solid #dbdbdb", display: "inline-flex", alignItems: "center", justifyContent: "center", flex: "none" }}><Img src="/assets/brand/codifykit-icon-black.svg" alt="" style={{ width: "16px", height: "16px" }} /></span><span style={{ flex: "1", minWidth: "0" }}><b style={{ display: "block", fontSize: "14px" }}>codifykit</b><span style={{ fontSize: "12px", color: "#737373" }}>{p.place}</span></span><span style={{ fontSize: "13px", fontWeight: "600", border: "1px solid #dbdbdb", borderRadius: "8px", padding: "6px 12px" }}>View profile</span></div>
 <div style={{ aspectRatio: "4/5", background: p.bg, overflow: "hidden" }}><Img className="igi" src={p.img} alt={p.alt} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} /></div>
 <div style={{ padding: "12px 14px 14px", display: "flex", flexDirection: "column", gap: "8px" }}><span style={{ fontSize: "14px", fontWeight: "600", color: "#0a66c2" }}>View more on Instagram</span><span style={{ fontSize: "14px", lineHeight: "1.45" }}><b>codifykit</b> {p.cap}</span></div>
 </A>
 </Fragment>))}
+</div>
 </div>
 <p style={{ margin: "16px 0 0", fontSize: "13px", color: "#8a8a8a" }}>Latest posts from @codifykit.</p>
 </section>
