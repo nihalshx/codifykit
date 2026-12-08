@@ -30,7 +30,8 @@
 .pg-main .htabs{flex-wrap:nowrap!important;overflow-x:auto;margin:0 -18px;padding:0 18px;width:calc(100% + 36px)}
 .pg-main .ht{flex:none}
 .pg-main .team{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
-.pg-main .tm span{font-size:44px!important}
+.pg-main .tm>div:first-child span{font-size:44px!important}
+.pg-main .tm>div:last-child span{font-size:12px!important;line-height:1.3;display:block;margin-top:2px}
 .pg-main .tm b{font-size:15px!important}
 .pg-main .tm{gap:8px!important}
 .pg-main .wimg{height:300px!important}
