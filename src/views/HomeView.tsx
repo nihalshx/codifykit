@@ -10,7 +10,7 @@ import { fmtDate } from "@/lib/site";
 import "@/styles/main.css";
 
 const T = TINTS;
-const HELLOS = ["Hello", "नमस्ते", "നമസ്കാരം", "مرحبا", "வணக்கம்", "Bonjour", "Hola", "こんにちは", "Ciao", "Hello"];
+const HELLOS = ["Hello", "नमस्ते", "ഹലോ", "مرحبا", "வணக்கம்", "Bonjour", "Hola", "こんにちは", "Ciao", "Hello"];
 const I = {
   web: "M3 5h18v12H3zM3 9h18M8 21h8M12 17v4", app: "M7 2h10v20H7zM11 18h2", crm: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 17h6M17 14v6",
   social: "M4 4h16v16H4zM12 8a4 4 0 100 8 4 4 0 000-8", video: "M3 6h12v12H3zM15 10l6-3v10l-6-3", ads: "M3 17l6-6 4 4 8-8M15 7h6v6",
