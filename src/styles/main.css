@@ -4,8 +4,8 @@
 .pg-main .stats>div+div{border-left:1px solid #ececec}
 .pg-main .bw{display:inline-block}
 .pg-main .it{font-family:var(--font-serif),Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-0.01em}
-.pg-main .tile{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.pg-main .tile:hover{transform:translateY(-6px)}
+.pg-main .tile{transition:translate .5s cubic-bezier(.2,.8,.2,1)}
+.pg-main .tile:hover{translate:0 -6px}
 .pg-main .wc .wimg>img{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 .pg-main .wc:hover .wd{transform:translate(-14px,-10px)}
 .pg-main .wc:hover .wm{transform:translateY(-22px)}
