@@ -49,7 +49,8 @@
         "It is worth getting help when pages are not being indexed, when the site is slow or built in a way that hides text from crawlers, or when nobody has time to rewrite the service pages. Those are structural problems that a checklist will not fix. A studio like Codifykit can audit the site and rebuild the pages that matter, but start with the checks above, because they will tell you whether you have a content problem or a technical one."
       ]
     ],
-    "quote": "AI Overviews quote pages that are indexed, snippet-friendly and answer the question in the first line."
+    "quote": "AI Overviews quote pages that are indexed, snippet-friendly and answer the question in the first line.",
+    "cover": "/assets/blog/how-to-get-cited-in-google-ai-overviews-7-checks-for-2026.jpg"
   },
   {
     "slug": "how-to-get-chatgpt-to-recommend-your-local-business-in-2026",
@@ -101,7 +102,8 @@
         "Ask for help when you cannot tell whether crawlers are blocked, when your listings are spread across old phone numbers and addresses, or when the website needs new pages you do not have time to write. A studio like Codifykit can handle the technical checks and the rewriting. Be wary of anyone who promises a guaranteed recommendation, because no one controls what an assistant will say."
       ]
     ],
-    "quote": "An assistant can only recommend the business it can read about, in the same words, in several places."
+    "quote": "An assistant can only recommend the business it can read about, in the same words, in several places.",
+    "cover": "/assets/blog/how-to-get-chatgpt-to-recommend-your-local-business-in-2026.jpg"
   },
   {
     "slug": "whatsapp-business-app-or-api-which-do-you-need-in-2026",
@@ -153,7 +155,8 @@
         "Bring in a developer when WhatsApp has to talk to your other systems, for example when an order in your shop should trigger a message, or when a chat should create a lead in your CRM. A studio like Codifykit can set up the API, the templates and the connections. If all you need is faster manual replies, you can do that yourself in the app's business tools today."
       ]
     ],
-    "quote": "Stay on the free app until software, not a person, needs to send the message."
+    "quote": "Stay on the free app until software, not a person, needs to send the message.",
+    "cover": "/assets/blog/whatsapp-business-app-or-api-which-do-you-need-in-2026.jpg"
   },
   {
     "slug": "does-a-small-business-still-need-a-website-in-2026",
@@ -205,7 +208,8 @@
         "Have one built when you lack the time to write and maintain it, when the current site is slow or broken on phones, or when you need it to connect to bookings, payments or a CRM. A studio like Codifykit can build and look after it. If the budget is tight, a small site that is correct is a better first step than waiting for a perfect one."
       ]
     ],
-    "quote": "Fewer people click, but every answer about your business still starts from a page you control."
+    "quote": "Fewer people click, but every answer about your business still starts from a page you control.",
+    "cover": "/assets/blog/does-a-small-business-still-need-a-website-in-2026.jpg"
   },
   {
     "slug": "click-to-whatsapp-ads-how-they-work-and-what-you-pay-for",
@@ -257,7 +261,8 @@
         "Get help when chats arrive faster than you can answer, when you cannot tell which advert produced which sale, or when you want replies and follow-ups to run automatically. A studio like Codifykit can set up the campaigns and connect WhatsApp to a CRM. For a first test, though, the WhatsApp Business app and a modest budget are enough to learn whether the format suits your customers."
       ]
     ],
-    "quote": "You pay for the advert; the sale depends on how quickly and clearly someone replies in the chat."
+    "quote": "You pay for the advert; the sale depends on how quickly and clearly someone replies in the chat.",
+    "cover": "/assets/blog/click-to-whatsapp-ads-how-they-work-and-what-you-pay-for.jpg"
   },
   {
     "slug": "do-ai-video-ads-need-a-label-on-meta-and-youtube-in-2026",
@@ -309,7 +314,8 @@
         "Ask a studio when the video needs realistic people, a consistent brand look across many clips, or publishing across several platforms with different rules. A studio like Codifykit can produce the video and handle the disclosure settings. For simple animated product clips, the main thing to get right is the honesty of the claims, and you can check that yourself."
       ]
     ],
-    "quote": "If a viewer could mistake it for real footage, disclose it before the platform does it for you."
+    "quote": "If a viewer could mistake it for real footage, disclose it before the platform does it for you.",
+    "cover": "/assets/blog/do-ai-video-ads-need-a-label-on-meta-and-youtube-in-2026.jpg"
   },
   {
     "slug": "can-you-trademark-an-ai-generated-logo-in-india-2026-guide",
@@ -361,7 +367,8 @@
         "You need a trademark attorney or agent for the search opinion and the filing, and a designer when the AI draft needs to become a proper identity with usable files, colours and type. A studio like Codifykit can turn a rough concept into finished brand artwork. The legal questions, especially if you receive an objection or a notice, belong with a qualified professional."
       ]
     ],
-    "quote": "A trademark protects the logo you can show you shaped, searched and filed first."
+    "quote": "A trademark protects the logo you can show you shaped, searched and filed first.",
+    "cover": "/assets/blog/can-you-trademark-an-ai-generated-logo-in-india-2026-guide.jpg"
   },
   {
     "slug": "agentic-ai-or-rag-final-year-project-ideas-for-2026-27",
@@ -413,7 +420,8 @@
         "Ask for guidance when you are stuck on scope, architecture or evaluation for more than a week, starting with your project guide and seniors who have completed similar work. Codifykit also guides students on final-year projects, including planning and review. Whoever you ask, the work and the understanding have to be your own, because the viva will test exactly that."
       ]
     ],
-    "quote": "A small AI project with an evaluation table beats a large one that only works in the demo."
+    "quote": "A small AI project with an evaluation table beats a large one that only works in the demo.",
+    "cover": "/assets/blog/agentic-ai-or-rag-final-year-project-ideas-for-2026-27.jpg"
   },
   {
     "slug": "what-a-small-business-website-really-needs-to-sell",
@@ -450,7 +458,8 @@
         "Auto-playing videos with sound, ten-page menus and stock photos of handshakes. None of them sell."
       ]
     ],
-    "quote": "Start small, measure what visitors click, and improve every month."
+    "quote": "Start small, measure what visitors click, and improve every month.",
+    "cover": "/assets/blog/what-a-small-business-website-really-needs-to-sell.jpg"
   },
   {
     "slug": "app-or-website-first-how-to-choose",
@@ -487,7 +496,8 @@
         "Launch the website, learn what customers actually ask for, then build the app around the tasks they repeat."
       ]
     ],
-    "quote": "Build the app when people already have a reason to open it twice."
+    "quote": "Build the app when people already have a reason to open it twice.",
+    "cover": "/assets/blog/app-or-website-first-how-to-choose.jpg"
   },
   {
     "slug": "three-business-tasks-worth-automating-first",
@@ -524,7 +534,8 @@
         "Anything that changes every week, or that needs judgement, should stay manual until the process settles."
       ]
     ],
-    "quote": "Automate the step people forget, not the step people enjoy."
+    "quote": "Automate the step people forget, not the step people enjoy.",
+    "cover": "/assets/blog/three-business-tasks-worth-automating-first.jpg"
   },
   {
     "slug": "meta-ads-or-chatgpt-ads-where-to-start-with-a-small-budget",
@@ -561,7 +572,8 @@
         "Count enquiries and what each one cost, not likes or views. Review it weekly and change one thing at a time."
       ]
     ],
-    "quote": "One platform, one offer, one audience. Then measure."
+    "quote": "One platform, one offer, one audience. Then measure.",
+    "cover": "/assets/blog/meta-ads-or-chatgpt-ads-where-to-start-with-a-small-budget.jpg"
   },
   {
     "slug": "when-a-realistic-ai-video-works-and-when-to-film-for-real",
@@ -598,7 +610,8 @@
         "Do not use AI to show results, customers or reviews that are not real. It is the fastest way to lose trust."
       ]
     ],
-    "quote": "Use AI for what cannot be filmed, and a camera for what must be believed."
+    "quote": "Use AI for what cannot be filmed, and a camera for what must be believed.",
+    "cover": "/assets/blog/when-a-realistic-ai-video-works-and-when-to-film-for-real.jpg"
   },
   {
     "slug": "what-to-prepare-before-you-brief-a-logo-designer",
@@ -635,7 +648,8 @@
         "Ask for vector files, black and white versions, a small-size version and a simple guide for colours and fonts."
       ]
     ],
-    "quote": "A clear brief is the cheapest part of a good logo."
+    "quote": "A clear brief is the cheapest part of a good logo.",
+    "cover": "/assets/blog/what-to-prepare-before-you-brief-a-logo-designer.jpg"
   },
   {
     "slug": "picking-a-final-year-project-you-can-actually-finish",
@@ -677,6 +691,7 @@
         "A short review at the idea stage prevents weeks of rework. This is where Codifykit started, and we still guide mini and main projects from the first idea to the final demo."
       ]
     ],
-    "quote": "Finish something small. Then make it better."
+    "quote": "Finish something small. Then make it better.",
+    "cover": "/assets/blog/picking-a-final-year-project-you-can-actually-finish.jpg"
   }
 ]

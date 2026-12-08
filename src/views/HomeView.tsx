@@ -444,7 +444,7 @@ export default function HomeView({ projects, comingSoon, ig, team: teamList, pho
 <div className="two" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0,1fr))", gap: "22px" }}>
 {posts.map((b, $index) => (<Fragment key={$index}>
 <A href={b.href} className="post" style={{ textDecoration: "none", color: "#141414", display: "flex", flexDirection: "column", gap: "14px" }}>
-<div style={{ aspectRatio: "4/3", borderRadius: "22px", background: b.bg, position: "relative", overflow: "hidden", display: "flex", alignItems: "flex-end", padding: "24px", boxSizing: "border-box" }}><span style={{ font: "italic 400 48px/1 var(--font-serif), serif", color: b.fg }}>{b.tag}</span>{b.cover && <Img src={b.cover} alt={b.title} style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover" }} />}</div>
+<div style={{ aspectRatio: "4/3", borderRadius: "22px", background: b.bg, position: "relative", overflow: "hidden", display: "flex", alignItems: "flex-end", padding: "24px", boxSizing: "border-box" }}><span style={{ font: "italic 400 48px/1 var(--font-serif), serif", color: b.fg }}>{b.tag}</span>{b.cover && <Img src={b.cover} alt={b.title} style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: "72% 50%" }} />}</div>
 <span style={{ fontSize: "14px", color: "#5f5f5f" }}>{b.date} · {b.read} min read</span>
 <h3 style={{ fontSize: "23px", lineHeight: "1.2", fontWeight: "600", letterSpacing: "-0.02em" }}>{b.title}</h3>
 </A>

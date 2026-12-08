@@ -60,7 +60,7 @@ export default function ArticleView({ post, more: moreList }: { post: Post; more
 <h1 className="hd" style={{ fontSize: "clamp(46px,6.4vw,100px)", lineHeight: "0.95", fontWeight: "600" }}>{words.map((w, i) => <Fragment key={i}><span className={i === words.length - 1 ? "w it" : "w"} style={{ display: "inline-block" }}>{w}</span>{" "}</Fragment>)}</h1>
 </section>
 <section style={{ padding: "0 clamp(18px,4vw,56px) 70px" }}>
-<div className="cover" style={{ height: "520px", borderRadius: "32px", background: coverBg, position: "relative", overflow: "hidden", display: "flex", alignItems: "flex-end", padding: "40px", boxSizing: "border-box" }}><span style={{ font: "700 clamp(60px,8vw,128px)/1 var(--font-grotesk), sans-serif", letterSpacing: "-0.05em" }}>{post.category}</span>{post.cover && <Img src={post.cover} alt={post.title} style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover" }} />}
+<div className="cover" style={{ height: "520px", borderRadius: "32px", background: coverBg, position: "relative", overflow: "hidden", display: "flex", alignItems: "flex-end", padding: "40px", boxSizing: "border-box" }}><span style={{ font: "700 clamp(60px,8vw,128px)/1 var(--font-grotesk), sans-serif", letterSpacing: "-0.05em" }}>{post.category}</span>{post.cover && <Img src={post.cover} alt={post.title} style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: "72% 50%" }} />}
 </div>
 </section>
 <section style={{ padding: "0 clamp(18px,4vw,56px)", display: "flex", gap: "clamp(30px,5vw,80px)", justifyContent: "center", alignItems: "flex-start" }}>
