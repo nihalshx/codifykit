@@ -44,6 +44,9 @@ html.js .pgroot:not(.ready) { visibility: hidden; animation: pgshow 0s linear 3s
   .ck-link { padding: 0 9px; font-size: 13px; }
   .ck-bub { max-width: 300px; }
 }
+@media (max-width: 359px) {
+  .ck-link { padding: 0 6px; font-size: 12px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .ck-wa { animation: none; }
   html { scroll-behavior: auto !important; }

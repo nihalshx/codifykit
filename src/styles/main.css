@@ -51,7 +51,7 @@
 }
 /* Additions for the live build */
 .pg-main .top{bottom:92px!important}
-@media (max-width:600px){.pg-main .top{bottom:144px!important;right:19px!important}}
+@media (max-width:600px){.pg-main .top{bottom:170px!important;right:19px!important}}
 @media (prefers-reduced-motion:reduce){.pg-main .pre{display:none!important}}
 
 
