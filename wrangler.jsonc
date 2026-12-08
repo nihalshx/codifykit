@@ -8,9 +8,8 @@
   "d1_databases": [
     { "binding": "DB", "database_name": "codifykit", "database_id": "4df0a5cf-48dc-43f2-b812-37208e290b5e" }
   ],
-  // R2 is not enabled on the account yet. After enabling it in the dashboard, run
-  // `npx wrangler r2 bucket create codifykit-media` and uncomment the next line. Admin uploads need it.
-  // "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "codifykit-media" }],
+  // Images and videos uploaded in Admin.
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "codifykit-media" }],
   "vars": {
     // Used for canonical URLs, sitemap and JSON-LD.
     "NEXT_PUBLIC_SITE_URL": "https://codifykit.in"
