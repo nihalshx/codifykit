@@ -93,4 +93,4 @@ reference/           the approved design, previews, screenshots and the build br
 
 - The seven blog articles in `data/posts.json` were drafted for launch. Read and edit them in Admin.
 - Founder photos are not in the package; About shows the design's pastel shapes until photos are added in Admin.
-- Confirm the production domain and replace the D1 placeholder id.
+- Replace the D1 placeholder id. The site URL is set to https://codifykit.in.

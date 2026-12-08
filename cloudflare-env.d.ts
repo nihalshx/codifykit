@@ -5,7 +5,7 @@ interface __BaseEnv_CloudflareEnv {
 	MEDIA: R2Bucket;
 	DB: D1Database;
 	ASSETS: Fetcher;
-	NEXT_PUBLIC_SITE_URL: "https://codifykit.com";
+	NEXT_PUBLIC_SITE_URL: "https://codifykit.in";
 }
 declare namespace Cloudflare {
 	interface Env extends __BaseEnv_CloudflareEnv {}

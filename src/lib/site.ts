@@ -1,5 +1,5 @@
 // Site-wide facts. Everything here comes from the owners (reference/BUILD-BRIEF.md §9).
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://codifykit.com").replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://codifykit.in").replace(/\/$/, "");
 
 export const SITE = {
   name: "Codifykit",

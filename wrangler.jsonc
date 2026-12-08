@@ -13,7 +13,7 @@
   "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "codifykit-media" }],
   "vars": {
     // Set this to the production domain once it is decided. Used for canonical URLs, sitemap and JSON-LD.
-    "NEXT_PUBLIC_SITE_URL": "https://codifykit.com"
+    "NEXT_PUBLIC_SITE_URL": "https://codifykit.in"
   },
   "observability": { "enabled": true }
 }
