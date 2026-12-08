@@ -20,7 +20,7 @@ Without a database the public pages still work: they fall back to the JSON in `d
 | Script | What it does |
 | --- | --- |
 | `npm run dev` | Next dev server with local D1 and R2 bindings |
-| `npm run build` | Production Next build |
+| `npm run build` | Builds the site for Cloudflare Workers (runs the Next build inside) |
 | `npm run lint` | ESLint |
 | `npm run preview` | Build for Workers and serve it locally in the Workers runtime |
 | `npm run deploy` | Build for Workers and deploy |
