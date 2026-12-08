@@ -1,0 +1,9 @@
+.pg-article a{color:#141414}
+.pg-article a:hover{color:#3a3a3a}
+.pg-article h1,.pg-article h2,.pg-article h3{font-family:var(--font-grotesk),system-ui,sans-serif;margin:0;letter-spacing:-0.04em}
+@media (max-width:900px){.pg-article .toc{display:none!important}
+}
+@media (max-width:600px){}
+@media (prefers-reduced-motion:reduce){}
+@media (max-width:600px){}
+.pg-article .it{font-family:var(--font-serif),Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-0.01em}

@@ -1,0 +1,11 @@
+.pg-reels a{color:#141414}
+.pg-reels a:hover{color:#3a3a3a}
+.pg-reels h1,.pg-reels h2,.pg-reels h3{font-family:var(--font-grotesk),system-ui,sans-serif;margin:0;letter-spacing:-0.04em}
+@media (max-width:820px){.pg-reels .rg{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media (max-width:600px){}
+@media (prefers-reduced-motion:reduce){}
+@media (max-width:600px){}
+@media (max-width:600px){.pg-reels .rl{padding:14px!important;border-radius:22px!important}
+}
+.pg-reels .it{font-family:var(--font-serif),Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-0.01em}

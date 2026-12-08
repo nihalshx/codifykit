@@ -1,0 +1,31 @@
+[
+  {
+    "name": "Nihal N",
+    "role": "Founder & CEO",
+    "initial": "N",
+    "shape": "rounded-square",
+    "tint": "#e4dcff",
+    "bio": "Founder and Chief Executive Officer. Built Codifykit as an MCA student, guiding classmates through their projects. Still writes code and still sits in on every new project.",
+    "photo": null
+  },
+  {
+    "name": "Hanna",
+    "role": "Co-founder & COO",
+    "title": "Chief Operating Officer",
+    "initial": "H",
+    "shape": "arch",
+    "tint": "#ffe1d2",
+    "bio": "Chief Operating Officer. Joined Nihal early on and keeps projects, people and timelines running so every client gets what was promised.",
+    "photo": null
+  },
+  {
+    "name": "Farah",
+    "role": "CMO",
+    "title": "Chief Marketing Officer",
+    "initial": "F",
+    "shape": "circle",
+    "tint": "#d6f2e3",
+    "bio": "Chief Marketing Officer. Leads marketing for Codifykit and its clients, from strategy and content to Meta and ChatGPT ads.",
+    "photo": null
+  }
+]

@@ -1,0 +1,12 @@
+.pg-about a{color:#141414}
+.pg-about a:hover{color:#3a3a3a}
+.pg-about h1,.pg-about h2,.pg-about h3{font-family:var(--font-grotesk),system-ui,sans-serif;margin:0;letter-spacing:-0.04em}
+.pg-about .w{display:inline-block}
+@media (max-width:820px){.pg-about .two{grid-template-columns:minmax(0,1fr)!important}
+}
+@media (prefers-reduced-motion:reduce){.pg-about *{animation:none!important;transition:none!important}
+}
+@media (max-width:600px){}
+@media (prefers-reduced-motion:reduce){}
+@media (max-width:600px){}
+.pg-about .it{font-family:var(--font-serif),Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-0.01em}

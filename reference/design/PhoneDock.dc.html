@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cat dock (phone)</title>
+<script src="./support.js"></script>
+<script src="/_blob/bb34398506a1b3e20409548fbae291d3"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}.ck-wa{animation:ckwa .9s 2.2s both cubic-bezier(.2,1.2,.3,1)}.ck-wa:hover .ck-wa-t{max-width:180px!important;padding-right:20px}@keyframes ckwa{from{transform:translateY(30px) scale(.6);opacity:0}to{transform:none;opacity:1}}@media (max-width:600px){.ck-wa{bottom:76px!important;right:14px!important}}@media (prefers-reduced-motion:reduce){.ck-wa{animation:none}}</style>
+</helmet>
+<div class="ck-wrap" style="position: fixed; left: 0; right: 0; bottom: 22px; z-index: 70; display: flex; justify-content: center; pointer-events: none; font-family: Inter, system-ui, sans-serif">
+<a class="ck-wa" href="https://wa.me/918590626562?text=Hi%20Codifykit!%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener" aria-label="Chat with Codifykit on WhatsApp" style="position: absolute; right: 14px; bottom: 76px; pointer-events: auto; display: inline-flex; align-items: center; gap: 0; height: 56px; padding: 0 0 0 0; border-radius: 999px; background: #25d366; color: #ffffff; text-decoration: none; font-weight: 600; font-size: 14px; box-shadow: 0 14px 30px rgba(18,140,74,0.35)"><span style="width: 56px; height: 56px; flex: none; display: inline-flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8a9.2 9.2 0 00-7.9 13.9L2.9 21.2l4.6-1.2A9.2 9.2 0 1012 2.8z" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linejoin="round"></path><path d="M8.6 7.6c.3-.4.7-.4 1-.3l.9 2c.1.3 0 .6-.2.8l-.6.7c.6 1.3 1.7 2.4 3 3l.7-.6c.2-.2.5-.3.8-.2l2 .9c.3.1.4.6.2 1-.5.9-1.4 1.4-2.4 1.2-3.2-.6-5.6-3-6.2-6.2-.1-.9.2-1.7.8-2.3z" fill="#ffffff"></path></svg></span><span class="ck-wa-t" style="display: inline-block; max-width: 0; overflow: hidden; white-space: nowrap; transition: max-width .5s cubic-bezier(.2,.8,.2,1), padding .5s cubic-bezier(.2,.8,.2,1)">Chat on WhatsApp</span></a>
+<nav class="ck-dock" aria-label="Main" style="position: relative; pointer-events: auto; display: flex; align-items: center; gap: 2px; padding: 6px; border-radius: 999px">
+<span class="ck-sh" aria-hidden="true" style="position: absolute; inset: 0; border-radius: 999px; box-shadow: 0 18px 36px rgba(20,20,20,0.24); pointer-events: none"></span>
+<svg class="ck-bg" aria-hidden="true" style="position: absolute; left: 0; top: -50px; width: 100%; height: calc(100% + 50px); overflow: visible; pointer-events: none">
+<path class="ck-tail" d="" fill="none" stroke="#141414" stroke-width="7" stroke-linecap="round"></path>
+<path class="ck-shape" d="" fill="#141414"></path>
+<g class="ck-face">
+<path class="ck-earl" d="M-31 26 C-31 8 -27 -4 -23 -8 C-21 -10 -19 -9 -17 -6 L-6 16 Z" fill="#141414"></path>
+<path class="ck-earr" d="M31 26 C31 8 27 -4 23 -8 C21 -10 19 -9 17 -6 L6 16 Z" fill="#141414"></path>
+<rect x="-24" y="13" width="48" height="24" rx="12" fill="#ffffff"></rect>
+<g class="ck-eyes"><rect class="ck-pup" x="-12" y="17.5" width="7" height="15" rx="3.5" fill="#141414"></rect><rect class="ck-pup" x="5" y="17.5" width="7" height="15" rx="3.5" fill="#141414"></rect></g>
+<path class="ck-happy" d="M-13 28 q4.5 -7 9 0 M4 28 q4.5 -7 9 0" fill="none" stroke="#141414" stroke-width="3.2" stroke-linecap="round" opacity="0"></path>
+</g>
+</svg>
+<button class="ck-head" type="button" aria-label="Say hi to the cat" style="position: absolute; top: -50px; left: 0; width: 76px; height: 50px; margin-left: -38px; border: 0; padding: 0; background: transparent; cursor: pointer; z-index: 2"></button>
+<div class="ck-bub" role="status" aria-live="polite" style="position: absolute; bottom: calc(100% + 58px); left: 0; opacity: 0; pointer-events: none; white-space: nowrap; max-width: 300px; background: #ffffff; color: #141414; border: 1px solid #e6e6e6; border-radius: 14px; padding: 9px 14px; font-size: 13px; font-weight: 500; box-shadow: 0 10px 24px rgba(20,20,20,0.1); z-index: 3"><span class="ck-txt">Hi!</span><span style="position: absolute; left: 50%; bottom: -6px; width: 10px; height: 10px; margin-left: -5px; background: #ffffff; border-right: 1px solid #e6e6e6; border-bottom: 1px solid #e6e6e6; transform: rotate(45deg)"></span></div>
+<sc-for list="{{links}}" as="l" hint-placeholder-count="6">
+<sc-if value="{{l.on}}" hint-placeholder-val="{{ false }}"><a class="ck-link ck-active" href="{{l.href}}" data-say="{{l.say}}" aria-current="page" style="position: relative; z-index: 1; color: #ffffff; text-decoration: none; font-weight: 600; font-size: 13px; padding: 0 9px; min-height: 46px; display: flex; align-items: center">{{l.label}}</a></sc-if>
+<sc-if value="{{l.off}}" hint-placeholder-val="{{ true }}"><a class="ck-link" href="{{l.href}}" data-say="{{l.say}}" style="position: relative; z-index: 1; color: #9a9a9a; text-decoration: none; font-weight: 600; font-size: 13px; padding: 0 9px; min-height: 46px; display: flex; align-items: center; transition: color .25s">{{l.label}}</a></sc-if>
+</sc-for>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["Home","Work","About","Reels","Blog","Contact"],"default":"Home"},"$preview":{"width":390,"height":260}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const a = this.props.active ?? 'Home';
+    const L = [
+      ['Home', 'PhoneMain.dc.html', 'Back to the start.'], ['Work', 'PhoneWork.dc.html', 'Our favourite projects.'], ['About', 'PhoneAbout.dc.html', 'Meet Nihal, Hanna and Farah.'],
+      ['Reels', 'PhoneReels.dc.html', 'Videos that stop the scroll.'], ['Blog', 'PhoneBlog.dc.html', 'Notes on growing online.'], ['Contact', 'PhoneContact.dc.html', 'Say hello, we reply fast.']
+    ];
+    return { links: L.map(([label, href, say]) => ({ label, href, say, on: label === a, off: label !== a })) };
+  }
+  componentDidMount() { this._t = setTimeout(() => this.boot(), 60); }
+  componentWillUnmount() { clearTimeout(this._t); clearTimeout(this._b); clearTimeout(this._h); if (this._off) this._off(); }
+  boot() {
+    const dock = document.querySelector('.ck-dock'), shape = document.querySelector('.ck-shape'), face = document.querySelector('.ck-face'), tail = document.querySelector('.ck-tail');
+    const head = document.querySelector('.ck-head'), bub = document.querySelector('.ck-bub'), txt = document.querySelector('.ck-txt');
+    if (!dock || !shape || !face) return;
+    const g = window.gsap;
+    const links = Array.from(dock.querySelectorAll('.ck-link'));
+    const home = dock.querySelector('.ck-active') || links[0];
+    const TOP = 50, HW = 34, FIL = 16, BASE_HT = 11;
+    const centerOf = (a) => a.offsetLeft + a.offsetWidth / 2;
+    // physics state: the head follows its target like a soft spring
+    const s = { x: centerOf(home), v: 0, tx: centerOf(home), ht: BASE_HT, dir: 1, tailK: 0.35, wag: 0 };
+    let W = dock.offsetWidth, H = dock.offsetHeight;
+    const draw = () => {
+      const r = H / 2, y0 = TOP, y1 = TOP + H;
+      const speed = Math.abs(s.v);
+      const w = HW + Math.min(9, speed / 70);
+      const lean = Math.max(-8, Math.min(8, s.v / 70));
+      const lim = r + w + FIL;
+      const cx = Math.max(lim, Math.min(W - lim, s.x));
+      const HT = s.ht, R = Math.min(w, 26), L = cx - w, Rt = cx + w;
+      shape.setAttribute('d', `M ${r} ${y1} A ${r} ${r} 0 0 1 ${r} ${y0} L ${L - FIL} ${y0} C ${L - FIL * 0.35} ${y0} ${L} ${y0 - 2} ${L} ${y0 - FIL} L ${L + lean * 0.4} ${HT + R} C ${L + lean * 0.4} ${HT + R * 0.45} ${L + R * 0.45 + lean} ${HT} ${L + R + lean} ${HT} L ${Rt - R + lean} ${HT} C ${Rt - R * 0.45 + lean} ${HT} ${Rt + lean * 0.4} ${HT + R * 0.45} ${Rt + lean * 0.4} ${HT + R} L ${Rt} ${y0 - FIL} C ${Rt} ${y0 - 2} ${Rt + FIL * 0.35} ${y0} ${Rt + FIL} ${y0} L ${W - r} ${y0} A ${r} ${r} 0 0 1 ${W - r} ${y1} Z`);
+      face.setAttribute('transform', `translate(${cx + lean * 0.8} ${HT - BASE_HT})`);
+      // tail grows out behind the head while it runs, curls up when resting
+      const k = s.tailK, back = -s.dir, bx = cx + back * (w - 4), by = y0 - 4;
+      const len = 14 + 26 * k, lift = 10 + 18 * (1 - k) + Math.sin(s.wag) * (3 + 4 * k);
+      tail.setAttribute('d', `M ${bx} ${by} C ${bx + back * len * 0.6} ${by + 2} ${bx + back * len} ${by - lift * 0.4} ${bx + back * len * 0.9} ${by - lift}`);
+      tail.setAttribute('opacity', k > 0.02 ? '1' : '0');
+      head.style.left = cx + 'px';
+      bub.style.left = cx + 'px';
+    };
+    draw();
+    const settle = () => { W = dock.offsetWidth; H = dock.offsetHeight; s.tx = centerOf(target); s.x = s.tx; s.v = 0; draw(); };
+    let target = home;
+    window.addEventListener('resize', settle);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(settle);
+    if (!g) return;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const pups = Array.from(face.querySelectorAll('.ck-pup')), eyes = face.querySelector('.ck-eyes'), happy = face.querySelector('.ck-happy');
+    const px = pups.map((p) => g.quickTo(p, 'x', { duration: 0.25, ease: 'power3' })), py = pups.map((p) => g.quickTo(p, 'y', { duration: 0.25, ease: 'power3' }));
+    const look = (dx, dy) => { px.forEach((f) => f(Math.max(-5, Math.min(5, dx)))); py.forEach((f) => f(Math.max(-2.5, Math.min(2.5, dy)))); };
+    let ptr = null, happyOn = false;
+    const setHappy = (on) => { if (on === happyOn) return; happyOn = on; g.to(eyes, { opacity: on ? 0 : 1, duration: 0.15, overwrite: 'auto' }); g.to(happy, { opacity: on ? 1 : 0, duration: 0.15, overwrite: 'auto' }); };
+    const say = (t, ms) => {
+      if (!t) return; txt.textContent = t; clearTimeout(this._h);
+      g.to(bub, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: 'power3.out', overwrite: 'auto' });
+      this._h = setTimeout(() => g.to(bub, { opacity: 0, y: 6, scale: 0.9, duration: 0.25, ease: 'power2.in', overwrite: 'auto' }), ms || 1800);
+    };
+    const hush = () => { clearTimeout(this._h); g.to(bub, { opacity: 0, y: 6, scale: 0.9, duration: 0.2, overwrite: 'auto' }); };
+    g.set(bub, { xPercent: -50, y: 6, scale: 0.9, transformOrigin: '50% 100%' });
+    // one ticker drives everything, so fast hovering never restarts or jumps
+    const tick = (time, dt) => {
+      const t = Math.min(dt, 40) / 1000;
+      if (still) { s.x = s.tx; s.v = 0; } else {
+        const a = (s.tx - s.x) * 120 - s.v * 22;
+        s.v += a * t; s.x += s.v * t;
+      }
+      if (Math.abs(s.v) > 30) s.dir = Math.sign(s.v);
+      const want = Math.min(1, 0.35 + Math.abs(s.v) / 450);
+      s.tailK += (want - s.tailK) * Math.min(1, t * 8);
+      s.wag += t * (3 + Math.abs(s.v) / 60);
+      if (Math.abs(s.v) > 40) look(s.dir * 5, -0.5);
+      else if (ptr) { const r = face.getBoundingClientRect(), dx = ptr.x - (r.left + r.width / 2), dy = ptr.y - (r.top + r.height * 0.6), d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 220); look((dx / d) * 5 * k, (dy / d) * 2.5 * k); }
+      draw();
+    };
+    g.ticker.add(tick);
+    links.forEach((a) => {
+      a.addEventListener('mouseenter', () => { target = a; s.tx = centerOf(a); setHappy(true); say(a.getAttribute('data-say'), 1600); if (!a.classList.contains('ck-active') && !a.classList.contains('ck-talk')) a.style.color = '#ffffff'; });
+      a.addEventListener('mouseleave', () => { if (!a.classList.contains('ck-active') && !a.classList.contains('ck-talk')) a.style.color = '#9a9a9a'; });
+      a.addEventListener('focus', () => { target = a; s.tx = centerOf(a); });
+    });
+    dock.addEventListener('mouseleave', () => { target = home; s.tx = centerOf(home); setHappy(false); hush(); });
+    const lines = ["Hi! I'm Kit, the Codifykit cat.", 'Need a website? I know a team.', 'Psst... we make apps too.', 'Meow. That means "let\'s build".', 'Tap Contact, I will wait here.', 'Built by humans, guarded by me.'];
+    let li = 0;
+    head.addEventListener('click', () => {
+      say(lines[li % lines.length], 2400); li++;
+      setHappy(true);
+      g.timeline({ onComplete: () => setHappy(false) }).to(s, { ht: 2, duration: 0.16, ease: 'power2.out' }).to(s, { ht: BASE_HT, duration: 0.6, ease: 'elastic.out(1,0.45)' });
+    });
+    const move = (e) => { ptr = { x: e.clientX, y: e.clientY }; };
+    window.addEventListener('pointermove', move);
+    this._off = () => { window.removeEventListener('pointermove', move); window.removeEventListener('resize', settle); g.ticker.remove(tick); };
+    if (still) return;
+    g.from(dock, { y: 90, opacity: 0, duration: 1, ease: 'expo.out', delay: 0.3 });
+    g.fromTo(s, { ht: TOP - 6 }, { ht: BASE_HT, duration: 0.9, ease: 'expo.out', delay: 0.9 });
+    const idle = () => {
+      if (Math.abs(s.v) < 5 && !happyOn) {
+        const p = Math.random();
+        if (p < 0.6) g.fromTo(eyes, { scaleY: 1 }, { scaleY: 0.1, svgOrigin: '0 25', duration: 0.08, yoyo: true, repeat: 1, ease: 'power1.inOut' });
+        else if (p < 0.85) g.timeline().to('.ck-earl', { rotate: -10, svgOrigin: '-20 14', duration: 0.12 }).to('.ck-earl', { rotate: 0, duration: 0.45, ease: 'power3.out' });
+        else { ptr = null; g.timeline().call(() => look(-5, 0)).call(() => look(5, 0), null, 0.8).call(() => look(0, 0), null, 1.6); }
+      }
+      this._b = setTimeout(idle, 2400 + Math.random() * 2600);
+    };
+    this._b = setTimeout(idle, 2600);
+  }
+}
+</script>
+</body>
+</html>

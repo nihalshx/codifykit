@@ -1,0 +1,5 @@
+# Copy to .dev.vars (local) and set the same names as secrets in production:
+#   npx wrangler secret put ADMIN_PASSWORD
+#   npx wrangler secret put ADMIN_SESSION_SECRET
+ADMIN_PASSWORD=change-me
+ADMIN_SESSION_SECRET=a-long-random-string

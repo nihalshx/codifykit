@@ -1,0 +1,122 @@
+[
+  {
+    "slug": "what-a-small-business-website-really-needs-to-sell",
+    "title": "What a small-business website really needs to sell",
+    "summary": "Five things that turn visitors into enquiries, and three you can skip.",
+    "category": "Websites",
+    "date": "2026-11-20",
+    "read": 4,
+    "lead": "Most small-business websites look fine and sell nothing. The difference is rarely design. It is clarity, speed and a single obvious next step.",
+    "parts": [
+      ["one-line", "Say what you do in one line", "A visitor decides in seconds whether they are in the right place. Put what you do, who it is for and where you work at the top of the page, in plain words."],
+      ["fast", "Load fast on a cheap phone", "Most of your visitors are on mobile data. Compress images, skip heavy sliders and test on a budget phone, not your laptop."],
+      ["cta", "One clear call to action", "Call, WhatsApp, book or buy: pick the one that matters most and repeat it on every page."],
+      ["proof", "Proof, not promises", "Real photos of your work, real client names (with permission) and clear prices or price ranges build more trust than adjectives."],
+      ["skip", "What you can skip", "Auto-playing videos with sound, ten-page menus and stock photos of handshakes. None of them sell."]
+    ],
+    "quote": "Start small, measure what visitors click, and improve every month."
+  },
+  {
+    "slug": "app-or-website-first-how-to-choose",
+    "title": "App or website first? How to choose",
+    "summary": "A website is the right first step for most businesses. Here is how to tell when an app should come first.",
+    "category": "Apps",
+    "date": "2026-11-06",
+    "read": 3,
+    "lead": "For most businesses the answer is a website first. An app earns its place when people need to come back to you often, and need something a browser cannot do well.",
+    "parts": [
+      ["find", "Start with how people find you", "New customers search, tap a link or scan a code. All of those open a website. Nobody installs an app to learn who you are."],
+      ["website", "When a website is enough", "If people mostly read, compare, enquire or book once in a while, a fast mobile-first website does the whole job and costs less to run."],
+      ["app", "When an app makes sense", "Choose an app when the same people use it daily or weekly, when it has to work with poor signal, or when it needs the camera, location or notifications."],
+      ["both", "Building for Android and iOS together", "One codebase can serve both stores. We mostly use Flutter for this, so you maintain one app instead of two."],
+      ["order", "A sensible order", "Launch the website, learn what customers actually ask for, then build the app around the tasks they repeat."]
+    ],
+    "quote": "Build the app when people already have a reason to open it twice."
+  },
+  {
+    "slug": "three-business-tasks-worth-automating-first",
+    "title": "Three business tasks worth automating first",
+    "summary": "Lead capture, follow-ups and daily reporting are the first three tasks most small teams should automate.",
+    "category": "Automation",
+    "date": "2026-10-24",
+    "read": 3,
+    "lead": "Automation pays off fastest on work that is repeated every day, follows the same steps and goes wrong when someone forgets. Three tasks fit that description in almost every small business.",
+    "parts": [
+      ["leads", "Capturing every enquiry in one place", "Enquiries arrive by form, WhatsApp, phone and Instagram. Send them all into one list so nothing depends on someone remembering to copy it over."],
+      ["follow-ups", "Follow-ups and reminders", "Most lost sales are simply not followed up. A system that reminds the right person on the right day fixes that without anyone working harder."],
+      ["reports", "The daily report", "If someone builds the same spreadsheet every evening, let the system produce it. The numbers are the same, and the hour comes back."],
+      ["how", "How to start small", "Write the steps down as they happen today. Automate one step, check it for two weeks, then move to the next."],
+      ["not-yet", "What to leave for later", "Anything that changes every week, or that needs judgement, should stay manual until the process settles."]
+    ],
+    "quote": "Automate the step people forget, not the step people enjoy."
+  },
+  {
+    "slug": "meta-ads-or-chatgpt-ads-where-to-start-with-a-small-budget",
+    "title": "Meta ads or ChatGPT ads: where to start with a small budget",
+    "summary": "How Meta ads and ChatGPT ads differ, and which to try first when the budget is small.",
+    "category": "Ads",
+    "date": "2026-10-10",
+    "read": 5,
+    "lead": "Both can bring leads. They reach people in different moments, so the right first choice depends on whether your customers already know they need you.",
+    "parts": [
+      ["meta", "What Meta ads are good at", "Meta ads show your offer to people while they scroll Instagram and Facebook. They work well for visual products, local services and anything people did not know they wanted until they saw it."],
+      ["chatgpt", "What ChatGPT ads are good at", "ChatGPT ads reach people while they are researching a question. They suit services people look into before they buy."],
+      ["budget", "Starting with a small budget", "Pick one platform, one offer and one audience. Splitting a small budget across everything means none of it gets enough data to learn from."],
+      ["landing", "Fix the landing page first", "An ad only brings the visit. If the page is slow or unclear about the next step, more ad spend will not help."],
+      ["measure", "What to measure", "Count enquiries and what each one cost, not likes or views. Review it weekly and change one thing at a time."]
+    ],
+    "quote": "One platform, one offer, one audience. Then measure."
+  },
+  {
+    "slug": "when-a-realistic-ai-video-works-and-when-to-film-for-real",
+    "title": "When a realistic AI video works, and when to film for real",
+    "summary": "AI video is fast and flexible for concepts and product visuals. Real filming is still better for people and trust.",
+    "category": "Video",
+    "date": "2026-09-28",
+    "read": 4,
+    "lead": "Realistic AI video and a real shoot are different tools. Choosing well comes down to what the viewer needs to believe.",
+    "parts": [
+      ["ai-works", "Where AI video works well", "Product visuals, impossible scenes, concept ads and quick variations for testing. You can try several ideas before spending on a shoot."],
+      ["film", "Where you should film for real", "Your team, your shop, your customers and anything that says \"this is really us\". People trust faces and places they can recognise."],
+      ["mix", "Mixing the two", "Many good reels use both: a real person speaking, with AI shots for the parts that would be expensive or impossible to film."],
+      ["language", "Language and tone", "A reel in the language your customers speak usually does better than a polished one that sounds foreign. We make reels in English and Malayalam."],
+      ["honest", "Stay honest", "Do not use AI to show results, customers or reviews that are not real. It is the fastest way to lose trust."]
+    ],
+    "quote": "Use AI for what cannot be filmed, and a camera for what must be believed."
+  },
+  {
+    "slug": "what-to-prepare-before-you-brief-a-logo-designer",
+    "title": "What to prepare before you brief a logo designer",
+    "summary": "A short checklist that makes a logo and branding project faster and the result closer to what you want.",
+    "category": "Branding",
+    "date": "2026-09-12",
+    "read": 3,
+    "lead": "A designer can only work with what you tell them. A little preparation before the first call saves rounds of revisions later.",
+    "parts": [
+      ["who", "Who you are for", "Describe your customers in a sentence or two: who they are, what they buy from you and why they choose you over others."],
+      ["where", "Where the logo will live", "A shop sign, a phone app icon, packaging and an Instagram profile picture all ask different things of a logo. List every place it has to work."],
+      ["examples", "Examples you like and dislike", "Collect a few brands you like and a few you do not, and say why. It tells a designer more than adjectives such as modern or premium."],
+      ["names", "Names, words and colours that are fixed", "Share the exact spelling of the name, any tagline, and colours you already use or must avoid."],
+      ["files", "What you should get at the end", "Ask for vector files, black and white versions, a small-size version and a simple guide for colours and fonts."]
+    ],
+    "quote": "A clear brief is the cheapest part of a good logo."
+  },
+  {
+    "slug": "picking-a-final-year-project-you-can-actually-finish",
+    "title": "Picking a final-year project you can actually finish",
+    "summary": "How to choose a mini or main college project with a scope you can build, demo and explain.",
+    "category": "Students",
+    "date": "2026-08-30",
+    "read": 6,
+    "lead": "The best final-year project is not the most impressive idea in the room. It is the one that works on demo day and that you can explain line by line.",
+    "parts": [
+      ["problem", "Start from a real problem", "Pick something you have seen go wrong: a hostel mess, a shop's stock list, a club's event sign-ups. Real problems give you real requirements and real users to test with."],
+      ["scope", "Cut the scope in half", "List every feature you want, then keep the few that prove the idea. A small project that works beats a large one that half works."],
+      ["stack", "Choose tools you can learn in time", "Use a stack with good documentation and plenty of examples. The demo is not the moment to meet a framework for the first time."],
+      ["plan", "Plan backwards from the demo", "Fix the demo date, then set weekly targets: data model, core feature, screens, testing, report. Leave the last two weeks for fixing and documentation."],
+      ["explain", "Be ready to explain it", "Examiners ask why, not only what. Keep notes on each decision so you can answer without guessing."],
+      ["help", "Ask for guidance early", "A short review at the idea stage prevents weeks of rework. This is where Codifykit started, and we still guide mini and main projects from the first idea to the final demo."]
+    ],
+    "quote": "Finish something small. Then make it better."
+  }
+]

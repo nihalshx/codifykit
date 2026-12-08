@@ -1,0 +1,203 @@
+{
+  "name": "Codifykit",
+  "tagline": "Digital growth & creative studio",
+  "email": "codifykit@gmail.com",
+  "phone": "+91 85906 26562",
+  "whatsapp": {
+    "number": "918590626562",
+    "defaultText": "Hi Codifykit! I'd like to talk about a project.",
+    "link": "https://wa.me/918590626562?text=Hi%20Codifykit!%20I%27d%20like%20to%20talk%20about%20a%20project."
+  },
+  "social": {
+    "instagram": "https://www.instagram.com/codifykit/",
+    "linkedin": "https://www.linkedin.com/company/codifykit/",
+    "youtube": "https://www.youtube.com/@codifykit"
+  },
+  "hero": {
+    "kicker": "Digital growth & creative studio",
+    "headline": "Websites, apps & visuals that help you",
+    "accent": "grow.",
+    "sub": "One team for your website, app, systems, ads, videos and design. Planned together, so everything works together.",
+    "proof": "Built by founders who still write code"
+  },
+  "stats": [
+    [
+      "7",
+      "Services under one roof"
+    ],
+    [
+      "6",
+      "Live sites and apps"
+    ],
+    [
+      "3",
+      "Founders on every project"
+    ],
+    [
+      "2",
+      "Languages: English & Malayalam"
+    ]
+  ],
+  "services": [
+    [
+      "Web & App Development",
+      "Websites, landing pages, Android and iOS apps."
+    ],
+    [
+      "Custom CRM & ERP",
+      "Systems built around your workflow."
+    ],
+    [
+      "Social Media & Content",
+      "Planning, writing, managing, growing."
+    ],
+    [
+      "Video Production",
+      "Realistic AI videos, organic reels, editing."
+    ],
+    [
+      "Digital Marketing & Ads",
+      "Strategy, Meta ads, ChatGPT ads, leads."
+    ],
+    [
+      "Branding & Creative",
+      "Logos, posters, product creatives."
+    ],
+    [
+      "Strategy & Student Projects",
+      "The thinking behind it all, and college project guidance."
+    ]
+  ],
+  "process": [
+    [
+      "01",
+      "Discover",
+      "We sit with the problem and learn what you actually need."
+    ],
+    [
+      "02",
+      "Plan",
+      "We decide how the pieces connect before building."
+    ],
+    [
+      "03",
+      "Build",
+      "We design, develop and test it properly."
+    ],
+    [
+      "04",
+      "Launch",
+      "We go live and get it in front of people."
+    ],
+    [
+      "05",
+      "Grow",
+      "We keep improving it with you."
+    ]
+  ],
+  "planBuilder": [
+    [
+      "Website",
+      "Fast, mobile-first, built to convert"
+    ],
+    [
+      "Android & iOS app",
+      "One codebase for both stores"
+    ],
+    [
+      "CRM / ERP",
+      "Your workflow in one system"
+    ],
+    [
+      "Social media",
+      "Calendar, posts and growth"
+    ],
+    [
+      "AI videos",
+      "Realistic AI and organic reels"
+    ],
+    [
+      "Meta & ChatGPT ads",
+      "Leads from the right people"
+    ],
+    [
+      "Branding",
+      "Logo, identity and posters"
+    ],
+    [
+      "Student project",
+      "Guidance from idea to demo"
+    ]
+  ],
+  "faq": [
+    [
+      "How much does a website or app cost?",
+      "Every business is different. We have ready-made packages and custom pricing. Tell us what you need and we will send a clear quote before anything starts."
+    ],
+    [
+      "How long does a project take?",
+      "It depends on the scope. You get a timeline together with the quote, so you know the dates before we begin."
+    ],
+    [
+      "Do you build apps for both Android and iOS?",
+      "Yes. We mostly build in Flutter, one codebase for both stores, and can use other stacks when a project needs it."
+    ],
+    [
+      "Can you also run our ads and social media?",
+      "Yes. We plan and run Meta ads and ChatGPT ads, write and design posts, and manage accounts, alongside your website or app."
+    ],
+    [
+      "Do you make reels in Malayalam?",
+      "Yes. We make reels and videos in English and Malayalam, including realistic AI videos and organic shoots."
+    ],
+    [
+      "Do you still help students?",
+      "We do. That is where we started. We guide mini and main projects from the first idea to the final demo."
+    ]
+  ],
+  "contactForm": {
+    "needs": [
+      "Website",
+      "Android & iOS app",
+      "CRM / ERP",
+      "Social & content",
+      "Video",
+      "Meta / ChatGPT ads",
+      "Branding",
+      "Student project",
+      "Not sure yet"
+    ],
+    "timelines": [
+      "This month",
+      "Next 1-3 months",
+      "Just exploring"
+    ],
+    "budgets": [
+      "Under ₹25k",
+      "₹25k – 1L",
+      "Above ₹1L",
+      "Not sure yet"
+    ],
+    "send": "Opens WhatsApp with name, needs, timeline, budget, notes and reply contact prefilled; email (mailto) as fallback."
+  },
+  "dock": {
+    "mascot": "Kit, the Codifykit cat",
+    "lines": {
+      "Home": "Back to the start.",
+      "Work": "Our favourite projects.",
+      "About": "Meet Nihal, Hanna and Farah.",
+      "Reels": "Videos that stop the scroll.",
+      "Blog": "Notes on growing online.",
+      "Contact": "Say hello, we reply fast.",
+      "Let's talk": "Yes! Let's build something."
+    },
+    "clickLines": [
+      "Hi! I'm Kit, the Codifykit cat.",
+      "Need a website? I know a team.",
+      "Psst... we make apps too.",
+      "Meow. That means \"let's build\".",
+      "Tap Contact, I will wait here.",
+      "Built by humans, guarded by me."
+    ]
+  }
+}

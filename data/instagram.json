@@ -1,0 +1,95 @@
+{
+  "profile": "https://www.instagram.com/codifykit/",
+  "homePosts": [
+    {
+      "url": "https://www.instagram.com/codifykit/p/DeuJh_4yvsX/",
+      "date": "2026-10-20",
+      "caption": "Get people talking about your brand.",
+      "image": "/assets/instagram/get-people-talking.jpg"
+    },
+    {
+      "url": "https://www.instagram.com/codifykit/p/De67LBBS4xj/",
+      "date": "2026-10-25",
+      "caption": "Digital that moves you forward. Your vision, our creativity, real growth.",
+      "image": "/assets/instagram/digital-that-moves-you-forward.jpg"
+    },
+    {
+      "url": "https://www.instagram.com/codifykit/p/DfPnZxdmN_T/",
+      "date": "2026-11-02",
+      "caption": "When your social media manager is a Gen Z...",
+      "image": "/assets/instagram/social-media-manager-genz.jpg"
+    }
+  ],
+  "reelsPage": [
+    {
+      "type": "Reel",
+      "url": "https://www.instagram.com/codifykit/reel/DebKVBySP5U/",
+      "title": "Big things start with one small idea",
+      "sub": "Meet the new face of Codifykit",
+      "image": "/assets/instagram/big-things-reel.jpg"
+    },
+    {
+      "type": "Reel",
+      "url": "https://www.instagram.com/codifykit/reel/Dgpp4ODJ5jz/",
+      "title": "Starting a business? Who handles your digital?",
+      "sub": "Every digital need under one roof",
+      "image": "/assets/instagram/starting-a-business-reel.jpg"
+    },
+    {
+      "type": "Reel",
+      "url": "https://www.instagram.com/codifykit/reel/Dfzhjk2IgK8/",
+      "title": "One agency. Every side of your brand.",
+      "sub": "Zero handovers",
+      "image": "/assets/instagram/one-agency-reel.jpg"
+    },
+    {
+      "type": "Reel",
+      "url": "https://www.instagram.com/codifykit/reel/DfH5NReSMM1/",
+      "title": "Some paper boats sink. Others sail.",
+      "sub": "Let's build something worth growing",
+      "image": "/assets/instagram/paper-boats-reel.jpg"
+    },
+    {
+      "type": "Poster",
+      "url": "https://www.instagram.com/codifykit/p/DeuJh_4yvsX/",
+      "title": "Get people talking about your brand",
+      "sub": "2026-10-20",
+      "image": "/assets/instagram/get-people-talking.jpg"
+    },
+    {
+      "type": "Poster",
+      "url": "https://www.instagram.com/codifykit/p/DfsUFXWGKaa/",
+      "title": "Sheru Bhai",
+      "sub": "2026-11-13",
+      "image": "/assets/instagram/sheru-bhai.jpg"
+    },
+    {
+      "type": "Poster",
+      "url": "https://www.instagram.com/codifykit/p/DfcsbR2yczb/",
+      "title": "Let your brand shine this Diwali",
+      "sub": "2026-11-07",
+      "image": "/assets/instagram/diwali.jpg"
+    },
+    {
+      "type": "Poster",
+      "url": "https://www.instagram.com/codifykit/p/DfPnZxdmN_T/",
+      "title": "When your social media manager is Gen Z",
+      "sub": "2026-11-02",
+      "image": "/assets/instagram/social-media-manager-genz.jpg"
+    }
+  ],
+  "notShown": [
+    {
+      "url": "https://www.instagram.com/codifykit/p/DgXQuoyGNMX/",
+      "why": "Text-only post (image saved: without-marketing.jpg)"
+    },
+    {
+      "url": "https://www.instagram.com/codifykit/p/DgAHZW_S6IK/",
+      "why": "Job ad (image saved: we-are-hiring.jpg)"
+    },
+    {
+      "url": "https://www.instagram.com/codifykit/p/Df4Eo4RGBuZ/",
+      "why": "Shows a public figure; not used in the design"
+    }
+  ]
+}

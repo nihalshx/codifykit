@@ -1,0 +1,11 @@
+.pg-blog a{color:#141414}
+.pg-blog a:hover{color:#3a3a3a}
+.pg-blog h1,.pg-blog h2,.pg-blog h3{font-family:var(--font-grotesk),system-ui,sans-serif;margin:0;letter-spacing:-0.04em}
+.pg-blog .pc h3{background-image:linear-gradient(#141414,#141414);background-size:0 2px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .5s}
+.pg-blog .pc:hover h3{background-size:100% 2px}
+@media (max-width:820px){.pg-blog .two{grid-template-columns:minmax(0,1fr)!important}
+}
+@media (max-width:600px){}
+@media (prefers-reduced-motion:reduce){}
+@media (max-width:600px){}
+.pg-blog .it{font-family:var(--font-serif),Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-0.01em}

@@ -1,0 +1,193 @@
+{
+  "projects": [
+    {
+      "slug": "smile-dental",
+      "title": "Smile Dental",
+      "kind": "Website",
+      "tag": "Website · Qatar",
+      "client": "Smile Dental, Qatar",
+      "clientProject": true,
+      "url": "https://dental01-rho.vercel.app/",
+      "caseStudy": true,
+      "featured": true,
+      "order": 1,
+      "tint": "peach",
+      "summary": "Website for a dental group in Qatar: eight treatment pages, a branch finder and booking straight to WhatsApp, in English and Arabic.",
+      "tags": [
+        "Website · Qatar",
+        "English + Arabic"
+      ],
+      "desktop": "/assets/projects/smile-dental-desktop.jpg",
+      "phone": "/assets/projects/smile-dental-phone.webp",
+      "gallery": [
+        "/assets/projects/smile-dental-treatments-phone.webp",
+        "/assets/projects/smile-dental-branches-phone.webp",
+        "/assets/projects/smile-dental-orthodontics-phone.webp"
+      ],
+      "caseStudyContent": {
+        "chips": [
+          "Website",
+          "English & Arabic",
+          "Booking to WhatsApp",
+          "Client project · Qatar"
+        ],
+        "lead": "A website for a dental group in Qatar, in English and Arabic, so patients can pick a treatment, find the nearest clinic and book in a few taps.",
+        "meta": [
+          [
+            "Client",
+            "Smile Dental, Qatar"
+          ],
+          [
+            "Services",
+            "Website design & development"
+          ],
+          [
+            "Languages",
+            "English & Arabic"
+          ],
+          [
+            "Live link",
+            "dental01-rho.vercel.app"
+          ]
+        ],
+        "story": [
+          [
+            "The brief",
+            "One website for a dental group with clinics across Qatar and eight specialties. It had to work in English and Arabic, and on any phone."
+          ],
+          [
+            "Our approach",
+            "Every treatment gets its own page in plain words. A branch finder lists each clinic with its numbers and directions, and the booking bar sends the treatment and clinic straight to WhatsApp."
+          ],
+          [
+            "What we built",
+            "A fast static site with a full-screen menu, a tooth that turns as you scroll, and Noor, a scripted virtual receptionist demo that walks patients through a booking."
+          ]
+        ],
+        "facts": [
+          [
+            "8",
+            "Treatment pages"
+          ],
+          [
+            "2",
+            "Languages, English and Arabic"
+          ],
+          [
+            "20",
+            "Clinics in the branch finder"
+          ]
+        ]
+      },
+      "source": "github.com/nihalshx/dental_01"
+    },
+    {
+      "slug": "codifykit-sales",
+      "title": "Codifykit Sales",
+      "kind": "App",
+      "tag": "Android & iOS app",
+      "client": "Codifykit (own product)",
+      "url": "https://codifykit-sales.vercel.app",
+      "featured": true,
+      "order": 2,
+      "tint": "sky",
+      "summary": "Our own app for sales executives: leads, today's call target and every follow-up on the phone. Installs in about a minute.",
+      "tags": [
+        "Android & iOS app",
+        "Our own product"
+      ],
+      "desktop": "/assets/projects/codifykit-sales-desktop.jpg",
+      "phone": "/assets/projects/codifykit-sales-phone.webp",
+      "source": "github.com/nihalshx/sales_codifykit_Releases"
+    },
+    {
+      "slug": "orvelle",
+      "title": "Orvelle",
+      "kind": "Website",
+      "tag": "Website · Perfume",
+      "url": "https://maison-orvelle.vercel.app/",
+      "featured": true,
+      "order": 3,
+      "tint": "pink",
+      "summary": "A scroll-driven site for a small perfume house, with a 3D glass bottle and a mist that follows the story.",
+      "tags": [
+        "Website · Perfume",
+        "3D bottle"
+      ],
+      "desktop": "/assets/projects/orvelle-desktop.jpg",
+      "phone": "/assets/projects/orvelle-phone.webp",
+      "source": "github.com/nihalshx/perfume",
+      "note": "Client or concept: confirm before launch"
+    },
+    {
+      "slug": "velaine",
+      "title": "Velaine",
+      "kind": "Website",
+      "tag": "Website · Jewellery",
+      "url": "https://velaine.vercel.app/",
+      "featured": true,
+      "order": 4,
+      "tint": "lilac",
+      "summary": "A fine jewellery atelier site: collections that unfold as you scroll, with calm, slow motion.",
+      "tags": [
+        "Website · Jewellery",
+        "Scroll story"
+      ],
+      "desktop": "/assets/projects/velaine-desktop.jpg",
+      "phone": "/assets/projects/velaine-phone.webp",
+      "source": "github.com/nihalshx/jwel_01",
+      "note": "Client or concept: confirm before launch"
+    },
+    {
+      "slug": "morrow",
+      "title": "Morrow",
+      "kind": "Website",
+      "tag": "Website · Café",
+      "url": "https://morrow-coffee-beta.vercel.app/",
+      "featured": true,
+      "order": 5,
+      "tint": "mint",
+      "summary": "A coffee house site with a 3D cup you can spin, a clock that runs through the day and an order-ahead receipt.",
+      "tags": [
+        "Website · Café",
+        "3D cup"
+      ],
+      "desktop": "/assets/projects/morrow-desktop.jpg",
+      "phone": "/assets/projects/morrow-phone.webp",
+      "source": "github.com/nihalshx/cafe_01",
+      "note": "Client or concept: confirm before launch"
+    },
+    {
+      "slug": "northwake",
+      "title": "Northwake",
+      "kind": "Website",
+      "tag": "Website · Concept",
+      "url": "https://northwake-tan.vercel.app/",
+      "featured": true,
+      "order": 6,
+      "tint": "teal",
+      "summary": "A landing page for an ocean freight line: trade lanes, a bay plan you can book from, and container tracking.",
+      "tags": [
+        "Website · Logistics",
+        "Concept"
+      ],
+      "desktop": "/assets/projects/northwake-desktop.jpg",
+      "phone": "/assets/projects/northwake-phone.webp",
+      "source": "github.com/nihalshx/trade_01"
+    }
+  ],
+  "comingSoon": [
+    {
+      "slug": "leadhunter",
+      "title": "LeadHunter",
+      "line": "Something we are building for ourselves first.",
+      "status": "Coming soon"
+    },
+    {
+      "slug": "linksmyevent",
+      "title": "Linksmyevent",
+      "line": "More soon. We are keeping this one quiet.",
+      "status": "Coming soon"
+    }
+  ]
+}

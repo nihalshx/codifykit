@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "codifykit",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  // Create with `npx wrangler d1 create codifykit` and paste the id it prints.
+  "d1_databases": [
+    { "binding": "DB", "database_name": "codifykit", "database_id": "00000000-0000-0000-0000-000000000000" }
+  ],
+  // Create with `npx wrangler r2 bucket create codifykit-media`.
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "codifykit-media" }],
+  "vars": {
+    // Set this to the production domain once it is decided. Used for canonical URLs, sitemap and JSON-LD.
+    "NEXT_PUBLIC_SITE_URL": "https://codifykit.com"
+  },
+  "observability": { "enabled": true }
+}

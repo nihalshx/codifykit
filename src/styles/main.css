@@ -1,0 +1,58 @@
+.pg-main a{color:#141414}
+.pg-main a:hover{color:#3a3a3a}
+.pg-main h1,.pg-main h2,.pg-main h3{font-family:var(--font-grotesk),system-ui,sans-serif;margin:0;text-wrap:balance}
+.pg-main .stats>div+div{border-left:1px solid #ececec}
+.pg-main .bw{display:inline-block}
+.pg-main .it{font-family:var(--font-serif),Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-0.01em}
+.pg-main .tile{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.pg-main .tile:hover{transform:translateY(-6px)}
+.pg-main .wc .wimg>img{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.pg-main .wc:hover .wd{transform:translate(-14px,-10px)}
+.pg-main .wc:hover .wm{transform:translateY(-22px)}
+.pg-main .ig .igi{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.pg-main .ig:hover .igi{transform:scale(1.04)}
+.pg-main .fqi{transition:border-color .3s}
+.pg-main .fqi:hover{border-color:#141414!important}
+@media (hover:none){.pg-main .cur,.pg-main .curl{display:none!important}
+}
+.pg-main .pre{animation:preOut 0s linear 5s forwards}
+@keyframes preOut{to{visibility:hidden}}
+@media (max-width:820px){.pg-main .two{grid-template-columns:minmax(0,1fr)!important}
+.pg-main .hide-sm{display:none!important}
+.pg-main .tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.pg-main .ctabar{flex-direction:column;align-items:flex-start!important}
+.pg-main .team{grid-template-columns:minmax(0,1fr)!important}
+.pg-main .foot{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+.pg-main .igrid{grid-template-columns:minmax(0,1fr)!important}
+}
+@media (max-width:820px){.pg-main .stg{height:360px!important;border-radius:24px!important}
+.pg-main .sbw{width:84%!important;left:4%!important;top:28px!important}
+.pg-main .sph{height:290px!important;right:2%!important;top:auto!important;bottom:-30px}
+.pg-main .htabs{flex-wrap:nowrap!important;overflow-x:auto;margin:0 -18px;padding:0 18px;width:calc(100% + 36px)}
+.pg-main .ht{flex:none}
+.pg-main .igrid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory}
+.pg-main .igrid>a{flex:0 0 82%;scroll-snap-align:start}
+.pg-main .team{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
+.pg-main .tm span{font-size:44px!important}
+.pg-main .tm b{font-size:15px!important}
+.pg-main .tm{gap:8px!important}
+.pg-main .wimg{height:300px!important}
+.pg-main .wd{width:520px!important;left:22px!important;top:26px!important}
+.pg-main .wm{width:120px!important;right:14px!important;top:60px!important}
+.pg-main .soon{grid-template-columns:minmax(0,1fr)!important}
+.pg-main .sn{flex-direction:column;align-items:flex-start!important}
+.pg-main .stack{min-height:0!important}
+.pg-main .stack>div:last-child{margin-top:16px!important}
+.pg-main .shd{margin-bottom:32px!important}
+}
+@media (max-width:600px){}
+@media (prefers-reduced-motion:reduce){}
+@media (max-width:600px){.pg-main .stats>div{border-left:0!important}
+.pg-main .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media (prefers-reduced-motion:reduce){.pg-main *{animation:none!important;transition:none!important}
+}
+/* Additions for the live build */
+.pg-main .top{bottom:92px!important}
+@media (max-width:600px){.pg-main .top{bottom:144px!important;right:19px!important}}
+@media (prefers-reduced-motion:reduce){.pg-main .pre{display:none!important}}
