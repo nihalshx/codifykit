@@ -11,6 +11,12 @@
 .pg-project .res{grid-template-columns:minmax(0,1fr)!important}
 .pg-project .dv.d1{display:none}
 .pg-project .dv.d2{left:0!important;right:0!important;margin:0 auto;width:210px!important;top:30px!important}
-.pg-project .scr{height:460px!important}
+.pg-project .meta{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.pg-project .scrs{display:flex!important;overflow-x:auto!important;scrollbar-width:none;padding-right:16px!important}
+.pg-project .scrs::-webkit-scrollbar{display:none}
+.pg-project .scr{flex:none;width:68%}
+.pg-project .scr img{height:400px!important}
+.pg-project .arr{width:60px!important;height:60px!important;font-size:22px!important}
 }
+.pg-project .lk{text-decoration:underline;text-underline-offset:4px}
 .pg-project .it{font-family:var(--font-serif),Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-0.01em}
