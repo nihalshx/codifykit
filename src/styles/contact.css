@@ -1,14 +1,24 @@
 .pg-contact a{color:#141414}
 .pg-contact a:hover{color:#3a3a3a}
+.pg-contact .card a:hover{color:#ffffff}
 .pg-contact h1,.pg-contact h2,.pg-contact h3{font-family:var(--font-grotesk),system-ui,sans-serif;margin:0;letter-spacing:-0.04em}
-.pg-contact .fi{width:100%;box-sizing:border-box;min-height:54px;border:1.5px solid #e6e6e6;border-radius:16px;background:#fff;color:#141414;font:400 17px var(--font-inter),sans-serif;padding:14px 16px;outline:none;transition:border-color .3s,box-shadow .3s}
-.pg-contact .fi:focus{border-color:#141414;box-shadow:0 0 0 4px #ececec}
+.pg-contact .fi{width:100%;box-sizing:border-box;min-height:56px;border:1.5px solid #333;border-radius:18px;background:#1f1f1f;color:#fff;font:400 17px var(--font-inter),sans-serif;padding:14px 16px;outline:none;transition:border-color .3s,box-shadow .3s}
+.pg-contact .fi:focus{border-color:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.12)}
+.pg-contact .fi::placeholder{color:#8a8a8a}
+.pg-contact .card button:focus-visible,.pg-contact .card a:focus-visible{outline:2px solid #fff27a;outline-offset:3px}
+.pg-contact .rr,.pg-contact .rs{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.pg-contact .rr:hover,.pg-contact .rs:hover{transform:translateY(-6px)}
+.pg-contact .go{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.pg-contact .rr:hover .go{transform:rotate(45deg)}
 @media (max-width:900px){.pg-contact .cg{grid-template-columns:minmax(0,1fr)!important}
-.pg-contact .sg{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.pg-contact .card{border-radius:28px!important}
+.pg-contact .rr{min-height:150px!important;border-radius:26px!important}
+.pg-contact .socs{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+.pg-contact .rs{flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:14px!important;min-height:0!important;padding:14px!important}
 }
-@media (max-width:600px){}
-@media (prefers-reduced-motion:reduce){}
-@media (max-width:600px){}
 @media (max-width:600px){.pg-contact header .hide-sm,.pg-contact header>span{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){.pg-contact .rr,.pg-contact .rs,.pg-contact .go{transition:none}
+.pg-contact .rr:hover,.pg-contact .rs:hover,.pg-contact .rr:hover .go{transform:none}
 }
 .pg-contact .it{font-family:var(--font-serif),Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-0.01em}
