@@ -2,16 +2,26 @@
 .pg-work a:hover{color:#3a3a3a}
 .pg-work h1,.pg-work h2,.pg-work h3{font-family:var(--font-grotesk),system-ui,sans-serif;margin:0;letter-spacing:-0.04em}
 .pg-work .wk .art{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
-.pg-work .wk:hover .art{transform:translate(-10px,-12px)}
+.pg-work .wk:hover .art{transform:translateY(-12px)}
 .pg-work .wk .art2{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
-.pg-work .wk:hover .art2{transform:translateY(-24px)}
+.pg-work .wk:hover .art2{transform:translateY(-22px)}
 .pg-work .wk{cursor:none}
-@media (max-width:820px){.pg-work .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:28px 12px!important}
+.pg-work .wk.sn{cursor:default}
+.pg-work .wk .wkl{transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.pg-work .wk:hover .wkl{transform:translateX(4px)}
+.pg-work .tbo{transition:color .25s}
+.pg-work .tbo:hover{color:#141414!important}
+@media (max-width:820px){.pg-work .tabs{flex-wrap:nowrap!important;overflow-x:auto;gap:0 22px!important;scrollbar-width:none;margin-left:-18px;margin-right:-18px;padding:0 18px}
+.pg-work .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:30px 12px!important}
 .pg-work .grid>*{grid-column:1 / -1!important}
 .pg-work .grid>.rl{grid-column:auto!important;padding:14px!important;border-radius:22px!important}
-.pg-work .grid .wk>div:first-child{height:340px!important}
-.pg-work .grid .art[style*="900px"]{width:560px!important;left:22px!important;top:56px!important}
-.pg-work .grid .art2{width:130px!important;right:14px!important;top:70px!important}
+.pg-work .grid .stg{height:300px!important;border-radius:22px!important}
+.pg-work .grid .artd{left:6%!important;width:74%!important;height:auto!important;top:40px!important}
+.pg-work .grid .art2{right:6%!important;width:17%!important;height:auto!important;top:64px!important}
+.pg-work .wkm{grid-template-columns:auto minmax(0,1fr)!important}
+.pg-work .wkm .wkt{grid-column:2}
+.pg-work .wkm .wkl{grid-column:2;justify-self:start}
+.pg-work .wk h2{font-size:28px!important}
 .pg-work .wk{cursor:pointer}
 }
 @media (prefers-reduced-motion:reduce){.pg-work *{transition:none!important}

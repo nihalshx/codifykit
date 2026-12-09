@@ -12,8 +12,6 @@ import { fmtDate } from "@/lib/site";
 import "@/styles/work.css";
 
 type Item = { title: string; kind: string; tag: string; url?: string; host?: string; text: string; bg: string; d?: string; m?: string; soon?: boolean; app?: boolean };
-const spans = ["span 7", "span 5", "span 5", "span 7", "span 6", "span 6", "span 6", "span 6"];
-const hs = ["560px", "560px", "560px", "560px", "520px", "520px", "280px", "280px"];
 const BG = [P.lilac, P.peach, P.sky, P.mint, P.lilac, P.butter, P.peach, P.sky];
 const PLAY = "M3 1.5v11L12 7z", DIAMOND = "M7 1.5l5.5 5.5-5.5 5.5-5.5-5.5z";
 
@@ -46,9 +44,15 @@ export default function WorkView({ projects, comingSoon, reels: list }: { projec
   const kinds = Array.from(new Set(["Website", "App", ...projects.map((p) => p.kind), "Reel", "Poster", "Coming soon"])).filter((l) => count(l) > 0);
   const vis = all.filter((p) => f === "All" || p.kind === f);
   const tabs = ["All", ...kinds].map((l) => ({ label: l === "All" || l === "Coming soon" ? l : l + "s", n: String(l === "All" ? all.length + L.length : count(l)), on: l === f, off: l !== f, pick: () => pick(l) }));
+  // The first visible project is full width; so is the last one when it would otherwise sit alone.
+  const pv = vis.filter((p) => !p.soon);
   const card = (p: Item) => {
-    const n = all.indexOf(p), k = vis.indexOf(p), show = k >= 0;
-    return { ...p, site: !p.app && !p.soon, app: !!p.app, soon: !!p.soon, real: !p.soon, disp: show ? "flex" : "none", span: f === "All" ? spans[n % spans.length] : show ? spans[k % spans.length] : "span 6", h: f === "All" ? hs[n % hs.length] : show ? hs[k % hs.length] : "480px" };
+    const k = pv.indexOf(p), show = vis.indexOf(p) >= 0, big = k === 0 || (k === pv.length - 1 && pv.length % 2 === 0 && pv.length > 2);
+    return {
+      ...p, site: !p.app && !p.soon, app: !!p.app, soon: !!p.soon, disp: show ? "flex" : "none", n: String(all.indexOf(p) + 1).padStart(2, "0"),
+      span: big ? "1 / -1" : "span 6", h: big ? "580px" : "440px", fs: big ? "clamp(34px,3.6vw,56px)" : "clamp(26px,2.4vw,36px)",
+      dl: big ? "12%" : "6%", pr: big ? "13%" : "6%",
+    };
   };
   const cards = all.filter((p) => !p.soon).map(card), soon = all.filter((p) => p.soon).map(card);
   const reels = L.map((r, k) => ({ ...r, disp: f === "All" || r.kind === f ? "flex" : "none", open: () => openReel(k) }));
@@ -148,31 +152,42 @@ export default function WorkView({ projects, comingSoon, reels: list }: { projec
 </header>
 <div aria-hidden="true" className="pglow" style={{ position: "absolute", left: "-220px", top: "-160px", width: "620px", height: "620px", borderRadius: "50%", background: "#cfe5ff", filter: "blur(90px)", opacity: "0.65", zIndex: "-1", pointerEvents: "none" }}></div>
 <div aria-hidden="true" className="pglow" style={{ position: "absolute", right: "-200px", top: "-60px", width: "560px", height: "560px", borderRadius: "50%", background: "#e4dcff", filter: "blur(90px)", opacity: "0.65", zIndex: "-1", pointerEvents: "none" }}></div>
-<section style={{ padding: "clamp(60px,8vw,110px) clamp(18px,4vw,56px) 44px" }}>
-<h1 className="hd" style={{ fontSize: "clamp(64px,12vw,210px)", lineHeight: "0.85", fontWeight: "600" }}><span className="w" style={{ display: "inline-block" }}>Selected</span> <span className="w it" style={{ display: "inline-block" }}>work</span></h1>
-<div style={{ display: "flex", justifyContent: "space-between", alignItems: "end", gap: "24px", flexWrap: "wrap", marginTop: "36px" }}>
-<p className="sub" style={{ margin: "0", maxWidth: "520px", fontSize: "18px", lineHeight: "1.6", color: "#3f3f3f" }}>Websites, apps, reels and posters we have made. Tap a project to open it, or a reel to play it.</p>
-<div className="tabs" role="tablist" aria-label="Filter work" style={{ display: "flex", gap: "6px", flexWrap: "wrap", background: "#f2f2f2", padding: "6px", borderRadius: "30px" }}>
-{tabs.map((t, $index) => (<Fragment key={$index}>
-{t.on && (<><button type="button" role="tab" aria-selected="true" onClick={t.pick} style={{ minHeight: "44px", padding: "0 18px", borderRadius: "999px", border: "0", background: "#141414", color: "#fff", font: "600 14px var(--font-inter), sans-serif", cursor: "pointer" }}>{t.label} <span style={{ opacity: "0.6" }}>{t.n}</span></button></>)}
-{t.off && (<><button type="button" role="tab" aria-selected="false" onClick={t.pick} style={{ minHeight: "44px", padding: "0 18px", borderRadius: "999px", border: "0", background: "transparent", color: "#141414", font: "600 14px var(--font-inter), sans-serif", cursor: "pointer" }}>{t.label} <span style={{ opacity: "0.5" }}>{t.n}</span></button></>)}
-</Fragment>))}
+<section style={{ padding: "clamp(50px,6vw,90px) clamp(18px,4vw,56px) 36px" }}>
+<div style={{ display: "flex", justifyContent: "space-between", alignItems: "end", gap: "24px", flexWrap: "wrap" }}>
+<h1 className="hd" style={{ fontSize: "clamp(56px,9vw,150px)", lineHeight: "0.88", fontWeight: "600" }}><span className="w" style={{ display: "inline-block" }}>Selected</span> <span className="w it" style={{ display: "inline-block" }}>work</span></h1>
+<p className="sub" style={{ margin: "0 0 10px", maxWidth: "360px", fontSize: "17px", lineHeight: "1.6", color: "#3f3f3f" }}>Websites, apps, reels and posters we have made. Tap a project to open it, or a reel to play it.</p>
 </div>
+<div className="tabs" role="tablist" aria-label="Filter work" style={{ display: "flex", gap: "4px 30px", flexWrap: "wrap", marginTop: "44px", borderBottom: "1px solid #e0e0e0" }}>
+{tabs.map((t) => (
+<button key={t.label} type="button" role="tab" aria-selected={t.on} onClick={t.pick} className={t.on ? undefined : "tbo"} style={{ minHeight: "48px", padding: "0 0 12px", marginBottom: "-1px", border: "0", borderBottom: t.on ? "2px solid #141414" : "2px solid transparent", background: "transparent", color: t.on ? "#141414" : "#5f5f5f", font: "600 16px var(--font-inter), sans-serif", cursor: "pointer", whiteSpace: "nowrap" }}>{t.label} <sup style={{ fontSize: "11px", fontWeight: "500", color: "#5f5f5f" }}>{t.n}</sup></button>
+))}
 </div>
 </section>
 <section className="grid" style={{ padding: "0 clamp(18px,4vw,56px)", display: "grid", gridTemplateColumns: "repeat(12, minmax(0, 1fr))", gap: "36px 22px", alignItems: "start" }}>
 {[cards, soon].map((group, g) => (<Fragment key={g}>
 {group.map((p) => (<Fragment key={p.title}>
-<A href={p.url} className="wk" data-k={p.kind} style={{ gridColumn: p.span, display: p.disp, flexDirection: "column", gap: "16px", textDecoration: "none", color: "#141414" }}>
-<div style={{ height: p.h, borderRadius: "32px", background: p.bg, overflow: "hidden", position: "relative" }}>
-{p.site && (<><Img className="art" src={p.d} alt={`${p.title} website, home screen`} style={{ position: "absolute", left: "44px", top: "70px", width: "900px", height: "auto", borderRadius: "14px", boxShadow: "0 26px 50px rgba(20,20,20,0.14)" }} /><Img className="art2" src={p.m} alt={`${p.title} on a phone`} style={{ position: "absolute", right: "34px", top: "96px", width: "210px", height: "auto", filter: "drop-shadow(0 24px 30px rgba(20,20,20,0.22))" }} /></>)}
-{p.app && (<><Img className="art" src={p.m} alt={`${p.title} app screens`} style={{ position: "absolute", left: "0", right: "0", margin: "0 auto", bottom: "0", height: "90%", width: "auto" }} /></>)}
-{p.soon && (<><div style={{ position: "absolute", inset: "0", display: "flex", flexDirection: "column", justifyContent: "center", padding: "0 40px" }}><b style={{ font: "600 clamp(40px,4vw,64px)/1 var(--font-grotesk), sans-serif", letterSpacing: "-0.04em" }}>{p.title}</b><span style={{ marginTop: "12px", font: "italic 400 26px var(--font-serif), serif", color: "#3f3f3f" }}>{p.text}</span></div></>)}
-<span style={{ position: "absolute", top: "18px", left: "18px", background: "#ffffff", borderRadius: "999px", padding: "6px 14px", fontSize: "13px", fontWeight: "600" }}>{p.tag}</span>
+{!p.soon && (
+<A href={p.url} className="wk" data-k={p.kind} style={{ gridColumn: p.span, display: p.disp, flexDirection: "column", gap: "18px", textDecoration: "none", color: "#141414" }}>
+<div className="stg" style={{ height: p.h, borderRadius: "28px", background: "#f4f4f4", overflow: "hidden", position: "relative" }}>
+{p.site && (<><Img className="art artd" src={p.d} alt={`${p.title} website, home screen`} style={{ position: "absolute", left: p.dl, top: "56px", height: "calc(100% - 100px)", width: "auto", borderRadius: "12px", boxShadow: "0 24px 50px rgba(20,20,20,0.14)" }} /><Img className="art2" src={p.m} alt={`${p.title} on a phone`} style={{ position: "absolute", right: p.pr, top: "96px", height: "62%", width: "auto", filter: "drop-shadow(0 22px 30px rgba(20,20,20,0.22))" }} /></>)}
+{p.app && (<Img className="art" src={p.m} alt={`${p.title} app screens`} style={{ position: "absolute", left: "0", right: "0", margin: "0 auto", bottom: "0", height: "88%", width: "auto" }} />)}
 </div>
-{p.real && (<><div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "16px" }}><h2 style={{ fontSize: "clamp(26px,2.4vw,36px)", fontWeight: "600" }}>{p.title}</h2><span style={{ fontSize: "13px", color: "#5f5f5f", whiteSpace: "nowrap" }}>{p.host}</span></div>
-<p style={{ margin: "-8px 0 0", fontSize: "15px", lineHeight: "1.55", color: "#5f5f5f" }}>{p.text}</p></>)}
+<div className="wkm" style={{ display: "grid", gridTemplateColumns: "auto minmax(0, 1fr) auto", gap: "6px 16px", alignItems: "baseline", padding: "0 4px" }}>
+<span style={{ font: "500 13px var(--font-inter), sans-serif", color: "#5f5f5f" }}>{p.n}</span>
+<h2 style={{ fontSize: p.fs, lineHeight: "1.02", fontWeight: "600" }}>{p.title}</h2>
+<span className="wkt" style={{ fontSize: "13px", color: "#5f5f5f", whiteSpace: "nowrap" }}>{p.tag}</span>
+<p style={{ gridColumn: "2 / 3", margin: "0", maxWidth: "560px", fontSize: "15px", lineHeight: "1.55", color: "#5f5f5f" }}>{p.text}</p>
+<span className="wkl" style={{ fontSize: "14px", fontWeight: "600", whiteSpace: "nowrap", alignSelf: "end" }}>{p.host}</span>
+</div>
 </A>
+)}
+{p.soon && (
+<div className="wk sn" data-k={p.kind} style={{ gridColumn: "1 / -1", display: p.disp, alignItems: "center", justifyContent: "space-between", gap: "12px 24px", flexWrap: "wrap", padding: "26px 4px", borderTop: "1px solid #e0e0e0" }}>
+<h2 style={{ fontSize: "clamp(30px,3.4vw,52px)", lineHeight: "1", fontWeight: "600" }}>{p.title}</h2>
+<span style={{ font: "italic 400 22px var(--font-serif), serif", color: "#3f3f3f", flex: "1", minWidth: "200px" }}>{p.text}</span>
+<span style={{ background: "#141414", color: "#ffffff", borderRadius: "999px", padding: "8px 16px", fontSize: "13px", fontWeight: "600" }}>Coming soon</span>
+</div>
+)}
 </Fragment>))}
 {g === 0 && L.length > 0 && (<>
 <div className="gh" style={{ gridColumn: "1 / -1", display: f === "All" ? "flex" : "none", justifyContent: "space-between", alignItems: "end", gap: "20px", flexWrap: "wrap", paddingTop: "clamp(28px,4vw,56px)", borderTop: "1px solid #e6e6e6", marginTop: "12px" }}><div><h2 style={{ fontSize: "clamp(40px,5.4vw,84px)", lineHeight: "0.95", fontWeight: "600" }}>Reels &amp; <span className="it">posters</span></h2><p style={{ margin: "14px 0 0", maxWidth: "520px", fontSize: "16px", lineHeight: "1.6", color: "#5f5f5f" }}>Realistic AI videos, organic reels and edits, in English and Malayalam. Straight from @codifykit on Instagram.</p></div><A href="https://www.instagram.com/codifykit/" style={{ textDecoration: "none", boxShadow: "inset 0 0 0 1.5px #141414", borderRadius: "999px", padding: "0 20px", minHeight: "44px", display: "inline-flex", alignItems: "center", fontWeight: "600", fontSize: "14px" }}>Follow @codifykit ↗</A></div>

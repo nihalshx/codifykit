@@ -129,7 +129,7 @@
    "y": 12250
   },
   "PhoneWork.dc.html": {
-   "h": 5480,
+   "h": 5200,
    "is_interactive": true,
    "title": "Work \u2014 phone",
    "w": 390,
@@ -147,7 +147,7 @@
   },
   "Work.dc.html": {
    "expand": "fill",
-   "h": 4150,
+   "h": 4650,
    "is_interactive": true,
    "title": "Work \u2014 projects, reels and posters",
    "w": 1440,
