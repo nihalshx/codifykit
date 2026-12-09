@@ -1,20 +1,37 @@
 "use client";
-// Work. Ported from reference/design/Work.dc.html (filter tabs fade the cards out and in).
-import { Fragment, useRef, useState } from "react";
+// Work. Ported from reference/design/Work.dc.html: projects, reels and posters in one grid
+// (filter tabs fade the cards out and in). The player modal loads the real Instagram or
+// YouTube embed only when a reel or poster is opened.
+import { Fragment, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import A from "@/components/A";
 import Img from "@/components/Img";
 import { gsap, useGSAP, reducedMotion, pageZoom } from "@/lib/gsap";
-import { TINTS, type ComingSoon, type Project } from "@/lib/content";
+import { PASTEL as P, TINTS, type ComingSoon, type Project, type Reel } from "@/lib/content";
+import { fmtDate } from "@/lib/site";
 import "@/styles/work.css";
 
 type Item = { title: string; kind: string; tag: string; url?: string; host?: string; text: string; bg: string; d?: string; m?: string; soon?: boolean; app?: boolean };
 const spans = ["span 7", "span 5", "span 5", "span 7", "span 6", "span 6", "span 6", "span 6"];
 const hs = ["560px", "560px", "560px", "560px", "520px", "520px", "280px", "280px"];
+const BG = [P.lilac, P.peach, P.sky, P.mint, P.lilac, P.butter, P.peach, P.sky];
+const PLAY = "M3 1.5v11L12 7z", DIAMOND = "M7 1.5l5.5 5.5-5.5 5.5-5.5-5.5z";
 
-export default function WorkView({ projects, comingSoon }: { projects: Project[]; comingSoon: ComingSoon[] }) {
+/** Official embed URL for a pasted public link. */
+export function embedUrl(url: string): string | null {
+  const ig = /instagram\.com\/(?:[^/]+\/)?(reel|reels|p|tv)\/([\w-]+)/.exec(url);
+  if (ig) return `https://www.instagram.com/${ig[1] === "reels" ? "reel" : ig[1]}/${ig[2]}/embed/`;
+  const yt = /(?:youtube\.com\/shorts\/|youtu\.be\/|youtube\.com\/watch\?v=)([\w-]{6,})/.exec(url);
+  if (yt) return `https://www.youtube-nocookie.com/embed/${yt[1]}?rel=0`;
+  return null;
+}
+
+export default function WorkView({ projects, comingSoon, reels: list }: { projects: Project[]; comingSoon: ComingSoon[]; reels: Reel[] }) {
   const root = useRef<HTMLDivElement>(null);
+  const modal = useRef<HTMLDivElement>(null);
+  const opener = useRef<HTMLElement | null>(null);
   const [f, setF] = useState("All");
+  const [i, setI] = useState(-1);
   const all: Item[] = [
     ...projects.map((p) => ({
       title: p.title, kind: p.kind, tag: p.tag, url: p.caseStudy ? "/work/" + p.slug : p.url,
@@ -23,32 +40,76 @@ export default function WorkView({ projects, comingSoon }: { projects: Project[]
     })),
     ...comingSoon.map((c) => ({ title: c.title, kind: "Coming soon", tag: "Coming soon", text: "Our next product. More soon.", bg: "#f4f4f4", soon: true })),
   ];
-  const kinds = ["All", ...Array.from(new Set(all.map((p) => p.kind)))];
+  // Reels and posters. Anything that is not a poster (reel, short, video) sits under the Reels tab.
+  const L = list.map((r, k) => ({ src: r.src, link: r.url, title: r.title, cat: r.type, kind: r.type === "Poster" ? "Poster" : "Reel", len: /^\d{4}-\d{2}-\d{2}$/.test(r.sub) ? fmtDate(r.sub) : r.sub, img: r.image, alt: r.alt, bg: BG[k % BG.length], icon: r.type === "Poster" ? DIAMOND : PLAY }));
+  const count = (l: string) => all.filter((p) => p.kind === l).length + L.filter((r) => r.kind === l).length;
+  const kinds = Array.from(new Set(["Website", "App", ...projects.map((p) => p.kind), "Reel", "Poster", "Coming soon"])).filter((l) => count(l) > 0);
   const vis = all.filter((p) => f === "All" || p.kind === f);
-  const tabs = kinds.map((l) => ({ label: l, n: String(l === "All" ? all.length : all.filter((p) => p.kind === l).length), on: l === f, off: l !== f, pick: () => pick(l) }));
-  const items = all.map((p, i) => {
-    const k = vis.indexOf(p), show = k >= 0;
-    return { ...p, site: !p.app && !p.soon, app: !!p.app, soon: !!p.soon, real: !p.soon, disp: show ? "flex" : "none", span: f === "All" ? spans[i % spans.length] : show ? spans[k % spans.length] : "span 6", h: f === "All" ? hs[i % hs.length] : show ? hs[k % hs.length] : "480px" };
-  });
+  const tabs = ["All", ...kinds].map((l) => ({ label: l === "All" || l === "Coming soon" ? l : l + "s", n: String(l === "All" ? all.length + L.length : count(l)), on: l === f, off: l !== f, pick: () => pick(l) }));
+  const card = (p: Item) => {
+    const n = all.indexOf(p), k = vis.indexOf(p), show = k >= 0;
+    return { ...p, site: !p.app && !p.soon, app: !!p.app, soon: !!p.soon, real: !p.soon, disp: show ? "flex" : "none", span: f === "All" ? spans[n % spans.length] : show ? spans[k % spans.length] : "span 6", h: f === "All" ? hs[n % hs.length] : show ? hs[k % hs.length] : "480px" };
+  };
+  const cards = all.filter((p) => !p.soon).map(card), soon = all.filter((p) => p.soon).map(card);
+  const reels = L.map((r, k) => ({ ...r, disp: f === "All" || r.kind === f ? "flex" : "none", open: () => openReel(k) }));
+  const open = i >= 0, cur = L[Math.max(0, i)];
+  const embed = open && cur ? embedUrl(cur.link) : null;
+  const $ = (s: string) => Array.from(root.current?.querySelectorAll<HTMLElement>(s) || []);
 
   // Switching a filter: the current cards fade out, the layout changes while nothing is visible,
   // then the matching cards rise in. Clicking again mid-way simply restarts from a clean state.
   function pick(l: string) {
     if (l === f) return;
-    const cards = () => Array.from(root.current?.querySelectorAll<HTMLElement>(".wk") || []);
-    const wk = cards();
+    const els = () => $(".wk, .rl, .gh");
+    const wk = els();
     if (reducedMotion() || !wk.length) { setF(l); return; }
     gsap.killTweensOf(wk);
     gsap.to(wk, {
       opacity: 0, y: 12, duration: 0.2, ease: "power2.in", overwrite: true,
       onComplete: () => {
         flushSync(() => setF(l));
-        const now = cards().filter((c) => c.style.display !== "none");
-        gsap.set(cards(), { clearProps: "transform,opacity" });
+        const now = els().filter((c) => c.style.display !== "none");
+        gsap.set(els(), { clearProps: "transform,opacity" });
         gsap.fromTo(now, { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out", stagger: 0.05, overwrite: true, clearProps: "transform,opacity" });
       },
     });
   }
+
+  function openReel(k: number) {
+    const was = i >= 0;
+    if (!was) opener.current = document.activeElement as HTMLElement;
+    flushSync(() => setI(k));
+    if (reducedMotion()) return;
+    if (!was) gsap.from($(".mod"), { opacity: 0, duration: 0.3 });
+    gsap.fromTo($(".pl"), { scale: was ? 0.92 : 0.5, y: was ? 0 : 120 }, { scale: 1, y: 0, opacity: 1, duration: 0.8, ease: "expo.out" });
+    gsap.fromTo($(".prog"), { width: "0%" }, { width: "100%", duration: 8, ease: "none" });
+  }
+  const prev = () => openReel((i - 1 + L.length) % L.length), next = () => openReel((i + 1) % L.length);
+  const done = () => { setI(-1); opener.current?.focus(); };
+  const close = () => { if (reducedMotion()) done(); else gsap.to($(".pl"), { scale: 0.7, y: 80, opacity: 0, duration: 0.3, onComplete: done }); };
+
+  // Modal: Esc closes, arrows move, Tab stays inside.
+  const keys = useRef({ prev, next, close });
+  useEffect(() => { keys.current = { prev, next, close }; });
+  useEffect(() => {
+    if (!open) return;
+    const m = modal.current!;
+    m.querySelector<HTMLElement>("[data-close]")?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") keys.current.close();
+      else if (e.key === "ArrowLeft") keys.current.prev();
+      else if (e.key === "ArrowRight") keys.current.next();
+      else if (e.key === "Tab") {
+        const els = Array.from(m.querySelectorAll<HTMLElement>("button, a[href]"));
+        const first = els[0], last = els[els.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    const o = document.body.style.overflow; document.body.style.overflow = "hidden";
+    return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = o; };
+  }, [open]);
 
   useGSAP(() => {
     const el = root.current!;
@@ -59,14 +120,22 @@ export default function WorkView({ projects, comingSoon }: { projects: Project[]
       .from(q(".sub"), { clipPath: "inset(0 0 100% 0)", y: 20, duration: 1 }, 0.4)
       .from(q(".tabs"), { scaleX: 0.2, opacity: 0, transformOrigin: "100% 50%", duration: 1, ease: "expo.out" }, 0.5)
       .from(q(".wk"), { y: 140, duration: 1.3, stagger: 0.08 }, 0.5);
+    const offs: (() => void)[] = [];
+    if (!reducedMotion()) q(".rl").forEach((c) => {
+      const im = c.querySelector(".rimg"), pb = c.querySelector(".pb");
+      const enter = () => { gsap.to(im, { scale: 1.06, duration: 0.9, ease: "expo.out" }); gsap.to(pb, { scale: 1.2, duration: 0.5, ease: "expo.out" }); };
+      const leave = () => { gsap.to(im, { scale: 1, duration: 0.9, ease: "expo.out" }); gsap.to(pb, { scale: 1, duration: 0.4 }); };
+      c.addEventListener("mouseenter", enter); c.addEventListener("mouseleave", leave);
+      offs.push(() => { c.removeEventListener("mouseenter", enter); c.removeEventListener("mouseleave", leave); });
+    });
     const b = el.querySelector(".badge"), grid = el.querySelector(".grid");
-    if (!b || !grid) return;
+    if (!b || !grid) return () => offs.forEach((x) => x());
     const bx = gsap.quickTo(b, "x", { duration: 0.4, ease: "power3" }), by = gsap.quickTo(b, "y", { duration: 0.4, ease: "power3" });
     const mv = (e: PointerEvent) => { const z = pageZoom(); bx(e.clientX / z); by(e.clientY / z); };
     const over = (e: Event) => { const card = (e.target as Element).closest(".wk[href]"); if (card) b.innerHTML = card.getAttribute("href")!.startsWith("/") ? "View<br>case study" : "Visit<br>live site"; gsap.to(b, { scale: card ? 1 : 0, duration: 0.4, ease: card ? "expo.out" : "power2.in", overwrite: "auto" }); };
     const leave = () => gsap.to(b, { scale: 0, duration: 0.3 });
     window.addEventListener("pointermove", mv); grid.addEventListener("mouseover", over); grid.addEventListener("mouseleave", leave);
-    return () => { window.removeEventListener("pointermove", mv); grid.removeEventListener("mouseover", over); grid.removeEventListener("mouseleave", leave); };
+    return () => { offs.forEach((x) => x()); window.removeEventListener("pointermove", mv); grid.removeEventListener("mouseover", over); grid.removeEventListener("mouseleave", leave); };
   }, { scope: root });
 
   return (
@@ -82,17 +151,18 @@ export default function WorkView({ projects, comingSoon }: { projects: Project[]
 <section style={{ padding: "clamp(60px,8vw,110px) clamp(18px,4vw,56px) 44px" }}>
 <h1 className="hd" style={{ fontSize: "clamp(64px,12vw,210px)", lineHeight: "0.85", fontWeight: "600" }}><span className="w" style={{ display: "inline-block" }}>Selected</span> <span className="w it" style={{ display: "inline-block" }}>work</span></h1>
 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "end", gap: "24px", flexWrap: "wrap", marginTop: "36px" }}>
-<p className="sub" style={{ margin: "0", maxWidth: "520px", fontSize: "18px", lineHeight: "1.6", color: "#3f3f3f" }}>Live websites and Android and iOS apps we have built. Tap any project to open it.</p>
-<div className="tabs" role="tablist" aria-label="Filter projects" style={{ display: "flex", gap: "8px", flexWrap: "wrap", background: "#f2f2f2", padding: "6px", borderRadius: "999px" }}>
+<p className="sub" style={{ margin: "0", maxWidth: "520px", fontSize: "18px", lineHeight: "1.6", color: "#3f3f3f" }}>Websites, apps, reels and posters we have made. Tap a project to open it, or a reel to play it.</p>
+<div className="tabs" role="tablist" aria-label="Filter work" style={{ display: "flex", gap: "6px", flexWrap: "wrap", background: "#f2f2f2", padding: "6px", borderRadius: "30px" }}>
 {tabs.map((t, $index) => (<Fragment key={$index}>
-{t.on && (<><button role="tab" aria-selected="true" onClick={t.pick} style={{ minHeight: "44px", padding: "0 18px", borderRadius: "999px", border: "0", background: "#141414", color: "#fff", font: "600 14px var(--font-inter), sans-serif", cursor: "pointer" }}>{t.label} <span style={{ opacity: "0.6" }}>{t.n}</span></button></>)}
-{t.off && (<><button role="tab" aria-selected="false" onClick={t.pick} style={{ minHeight: "44px", padding: "0 18px", borderRadius: "999px", border: "0", background: "transparent", color: "#141414", font: "600 14px var(--font-inter), sans-serif", cursor: "pointer" }}>{t.label} <span style={{ opacity: "0.5" }}>{t.n}</span></button></>)}
+{t.on && (<><button type="button" role="tab" aria-selected="true" onClick={t.pick} style={{ minHeight: "44px", padding: "0 18px", borderRadius: "999px", border: "0", background: "#141414", color: "#fff", font: "600 14px var(--font-inter), sans-serif", cursor: "pointer" }}>{t.label} <span style={{ opacity: "0.6" }}>{t.n}</span></button></>)}
+{t.off && (<><button type="button" role="tab" aria-selected="false" onClick={t.pick} style={{ minHeight: "44px", padding: "0 18px", borderRadius: "999px", border: "0", background: "transparent", color: "#141414", font: "600 14px var(--font-inter), sans-serif", cursor: "pointer" }}>{t.label} <span style={{ opacity: "0.5" }}>{t.n}</span></button></>)}
 </Fragment>))}
 </div>
 </div>
 </section>
 <section className="grid" style={{ padding: "0 clamp(18px,4vw,56px)", display: "grid", gridTemplateColumns: "repeat(12, minmax(0, 1fr))", gap: "36px 22px", alignItems: "start" }}>
-{items.map((p, $index) => (<Fragment key={$index}>
+{[cards, soon].map((group, g) => (<Fragment key={g}>
+{group.map((p) => (<Fragment key={p.title}>
 <A href={p.url} className="wk" data-k={p.kind} style={{ gridColumn: p.span, display: p.disp, flexDirection: "column", gap: "16px", textDecoration: "none", color: "#141414" }}>
 <div style={{ height: p.h, borderRadius: "32px", background: p.bg, overflow: "hidden", position: "relative" }}>
 {p.site && (<><Img className="art" src={p.d} alt={`${p.title} website, home screen`} style={{ position: "absolute", left: "44px", top: "70px", width: "900px", height: "auto", borderRadius: "14px", boxShadow: "0 26px 50px rgba(20,20,20,0.14)" }} /><Img className="art2" src={p.m} alt={`${p.title} on a phone`} style={{ position: "absolute", right: "34px", top: "96px", width: "210px", height: "auto", filter: "drop-shadow(0 24px 30px rgba(20,20,20,0.22))" }} /></>)}
@@ -104,7 +174,35 @@ export default function WorkView({ projects, comingSoon }: { projects: Project[]
 <p style={{ margin: "-8px 0 0", fontSize: "15px", lineHeight: "1.55", color: "#5f5f5f" }}>{p.text}</p></>)}
 </A>
 </Fragment>))}
+{g === 0 && L.length > 0 && (<>
+<div className="gh" style={{ gridColumn: "1 / -1", display: f === "All" ? "flex" : "none", justifyContent: "space-between", alignItems: "end", gap: "20px", flexWrap: "wrap", paddingTop: "clamp(28px,4vw,56px)", borderTop: "1px solid #e6e6e6", marginTop: "12px" }}><div><h2 style={{ fontSize: "clamp(40px,5.4vw,84px)", lineHeight: "0.95", fontWeight: "600" }}>Reels &amp; <span className="it">posters</span></h2><p style={{ margin: "14px 0 0", maxWidth: "520px", fontSize: "16px", lineHeight: "1.6", color: "#5f5f5f" }}>Realistic AI videos, organic reels and edits, in English and Malayalam. Straight from @codifykit on Instagram.</p></div><A href="https://www.instagram.com/codifykit/" style={{ textDecoration: "none", boxShadow: "inset 0 0 0 1.5px #141414", borderRadius: "999px", padding: "0 20px", minHeight: "44px", display: "inline-flex", alignItems: "center", fontWeight: "600", fontSize: "14px" }}>Follow @codifykit ↗</A></div>
+{reels.map((r, $index) => (<Fragment key={$index}>
+<button className="rl" type="button" onClick={r.open} aria-haspopup="dialog" aria-label={`${r.kind === "Reel" ? "Play" : "Open"} ${r.title}`} style={{ gridColumn: "span 3", display: r.disp, position: "relative", aspectRatio: "4/5", borderRadius: "26px", background: r.bg, border: "0", color: "#ffffff", padding: "18px", flexDirection: "column", justifyContent: "space-between", alignItems: "stretch", textAlign: "left", cursor: "pointer", overflow: "hidden", fontFamily: "var(--font-inter), sans-serif" }}>
+<Img className="rimg" src={r.img} alt={r.alt} style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+<span style={{ position: "absolute", inset: "0", background: "linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,0.62) 100%)" }}></span>
+<span style={{ position: "relative", display: "flex", justifyContent: "space-between", alignItems: "center" }}><span style={{ fontSize: "12px", fontWeight: "600", background: "rgba(255,255,255,0.9)", color: "#141414", borderRadius: "999px", padding: "5px 10px" }}>{r.cat}</span><span className="pb" style={{ width: "44px", height: "44px", borderRadius: "50%", background: "rgba(20,20,20,0.8)", display: "flex", alignItems: "center", justifyContent: "center" }}><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d={r.icon} fill="#fff"></path></svg></span></span>
+<span style={{ position: "relative" }}><b style={{ display: "block", fontSize: "16px", lineHeight: "1.3" }}>{r.title}</b><span style={{ fontSize: "13px", opacity: "0.85" }}>{r.len}</span></span>
+</button>
+</Fragment>))}
+</>)}
+</Fragment>))}
 </section>
+{open && (<>
+<div className="mod" ref={modal} role="dialog" aria-modal="true" aria-label="Reel player" style={{ position: "fixed", inset: "0", zIndex: "90", background: "rgba(255,255,255,0.86)", backdropFilter: "blur(16px)", display: "flex", alignItems: "center", justifyContent: "center", gap: "28px", padding: "24px" }}>
+<button type="button" onClick={prev} aria-label="Previous reel" style={{ width: "56px", height: "56px", borderRadius: "50%", border: "1.5px solid #141414", background: "#fff", fontSize: "22px", cursor: "pointer" }}>←</button>
+<div className="pl" style={{ width: "min(400px, 70vw)", borderRadius: "14px", background: "#ffffff", border: "1px solid #dbdbdb", overflow: "hidden", boxShadow: "0 40px 80px rgba(20,20,20,0.18)", display: "flex", flexDirection: "column" }}>
+<div style={{ display: "flex", alignItems: "center", gap: "10px", padding: "12px 14px" }}><span style={{ width: "34px", height: "34px", borderRadius: "50%", border: "1px solid #dbdbdb", display: "inline-flex", alignItems: "center", justifyContent: "center" }}><Img src="/assets/brand/codifykit-icon-black.svg" alt="" style={{ width: "16px", height: "16px" }} /></span><span style={{ flex: "1" }}><b style={{ display: "block", fontSize: "14px" }}>codifykit</b><span style={{ fontSize: "12px", color: "#737373" }}>{cur.src} {cur.kind === "Reel" ? "reel" : "post"}</span></span><A href="https://www.instagram.com/codifykit/" style={{ fontSize: "13px", fontWeight: "600", border: "1px solid #dbdbdb", borderRadius: "8px", padding: "6px 12px", textDecoration: "none" }}>View profile</A></div>
+<div style={{ aspectRatio: embed ? "400/700" : "4/5", maxHeight: "calc(62vh / var(--z, 1))", background: cur.bg, position: "relative", overflow: "hidden" }}>
+<Img src={cur.img} alt={cur.alt} style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover" }} />
+{embed && <iframe key={embed} src={embed} title={cur.title} loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write" allowFullScreen style={{ position: "absolute", inset: "0", width: "100%", height: "100%", border: "0", background: "#ffffff" }} />}
+<span style={{ position: "absolute", left: "0", right: "0", bottom: "0", height: "4px", background: "rgba(255,255,255,0.35)" }}><span className="prog" style={{ display: "block", height: "100%", width: "0", background: "#ffffff" }}></span></span>
+</div>
+<div style={{ padding: "12px 14px 14px", display: "flex", flexDirection: "column", gap: "6px" }}><b style={{ fontSize: "15px" }}>{cur.title}</b><span style={{ fontSize: "13px", color: "#737373" }}>{cur.len}</span><A href={cur.link} style={{ fontSize: "14px", fontWeight: "600", color: "#0a66c2", textDecoration: "none" }}>Watch on {cur.src} ↗</A></div>
+</div>
+<button type="button" onClick={next} aria-label="Next reel" style={{ width: "56px", height: "56px", borderRadius: "50%", border: "0", background: "#141414", color: "#fff", fontSize: "22px", cursor: "pointer" }}>→</button>
+<button type="button" onClick={close} data-close aria-label="Close player" style={{ position: "absolute", top: "24px", right: "24px", width: "52px", height: "52px", borderRadius: "50%", border: "0", background: "#141414", color: "#fff", fontSize: "24px", cursor: "pointer" }}>×</button>
+</div>
+</>)}
 
 </div>
     </>

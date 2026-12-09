@@ -33,6 +33,8 @@ const nextConfig: NextConfig = {
       { source: "/:path((?!admin|api|_next|assets|media|icon|apple-icon|favicon).+)", has: onAdmin, destination: `https://${SITE_HOST}/:path`, permanent: false },
       // On the public site, /admin sends the owner to the admin subdomain.
       { source: "/admin", has: onSite, destination: `https://${ADMIN_HOST}/`, permanent: false },
+      // Reels now live on the work page. Listed after the admin-host rules, which match first on that host.
+      { source: "/reels", destination: "/work", permanent: true },
     ];
   },
   async rewrites() {

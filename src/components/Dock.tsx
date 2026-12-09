@@ -8,7 +8,7 @@ import { gsap, reducedMotion } from "@/lib/gsap";
 import { DOCK } from "@/lib/content";
 import { SITE } from "@/lib/site";
 
-const LINKS: [string, string][] = [["Home", "/"], ["Work", "/work"], ["About", "/about"], ["Reels", "/reels"], ["Blog", "/blog"], ["Contact", "/contact"]];
+const LINKS: [string, string][] = [["Home", "/"], ["Works", "/work"], ["About", "/about"], ["Blog", "/blog"], ["Contact", "/contact"]];
 const SAY = DOCK.lines as Record<string, string>;
 const isActive = (href: string, path: string) => (href === "/" ? path === "/" : path === href || path.startsWith(href + "/"));
 
