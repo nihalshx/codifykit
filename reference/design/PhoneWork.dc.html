@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <title>Codifykit — Work (phone)</title>
 <script src="./support.js"></script>
-<script src="/_blob/bb34398506a1b3e20409548fbae291d3"></script>
-<script src="/_blob/758eab82c415643579ce53a80b590892"></script>
+<script src="/_blob/fda10a4f9c06f3f72b56da6e6fe0cdca"></script>
+<script src="/_blob/ca967ff701455c5a5322c763881b26d3"></script>
 </head>
 <body>
 <x-dc>
@@ -17,7 +17,7 @@ a{color:#141414}a:hover{color:#3a3a3a}
 h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;margin:0;letter-spacing:-0.04em}
 .wk .art{transition:transform .7s cubic-bezier(.2,.8,.2,1)}.wk:hover .art{transform:translate(-10px,-12px)}.wk .art2{transition:transform .7s cubic-bezier(.2,.8,.2,1)}.wk:hover .art2{transform:translateY(-24px)}
 .wk{cursor:none}
-@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)!important}.grid>*{grid-column:auto!important}.grid .wk>div:first-child{height:340px!important}.grid .art[style*="900px"]{width:560px!important;left:22px!important;top:56px!important}.grid .art2{width:130px!important;right:14px!important;top:70px!important}.wk{cursor:pointer}}
+@media (max-width:820px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:28px 12px!important}.grid>*{grid-column:1 / -1!important}.grid>.rl{grid-column:auto!important;padding:14px!important;border-radius:22px!important}.grid .wk>div:first-child{height:340px!important}.grid .art[style*="900px"]{width:560px!important;left:22px!important;top:56px!important}.grid .art2{width:130px!important;right:14px!important;top:70px!important}.wk{cursor:pointer}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .ck-wa{animation:ckwa .9s 2.2s both cubic-bezier(.2,1.2,.3,1)}.ck-wa:hover .ck-wa-t{max-width:180px!important;padding-right:20px}@keyframes ckwa{from{transform:translateY(30px) scale(.6);opacity:0}to{transform:none;opacity:1}}@media (max-width:600px){.ck-wa{bottom:76px!important;right:14px!important}}@media (prefers-reduced-motion:reduce){.ck-wa{animation:none}}@media (max-width:600px){.ck-talk{display:none!important}.ck-link{padding:0 9px!important;font-size:13px!important}}
 .it{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-0.01em}
@@ -26,7 +26,7 @@ h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;margin:0;letter-spacin
 <div style="position: relative; isolation: isolate; overflow-x: clip; padding-bottom: 150px">
 <div class="badge" style="position: fixed; left: 0; top: 0; width: 110px; height: 110px; margin: -55px 0 0 -55px; border-radius: 50%; background: #141414; color: #fff; display: flex; align-items: center; justify-content: center; text-align: center; font: 600 14px/1.2 Inter, sans-serif; pointer-events: none; z-index: 50; transform: scale(0)">View<br>case study</div>
 <header style="display: flex; justify-content: space-between; align-items: center; padding: 22px clamp(18px,4vw,56px)">
-<a href="PhoneMain.dc.html"><img src="/_blob/d69c56b56ab411c2bfa680040b5a2a23" alt="Codifykit home" style="height: 28px; width: auto"></a>
+<a href="PhoneMain.dc.html"><img src="/_blob/5b7128c72c723dabd1a9ab420be02c57" alt="Codifykit home" style="height: 28px; width: auto"></a>
 <a href="PhoneContact.dc.html" style="text-decoration: none; background: #141414; color: #fff; border-radius: 999px; padding: 0 20px; min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; font-size: 14px">Start a project</a>
 </header>
 <div aria-hidden="true" class="pglow" style="position: absolute; left: -220px; top: -160px; width: 620px; height: 620px; border-radius: 50%; background: #cfe5ff; filter: blur(90px); opacity: 0.65; z-index: -1; pointer-events: none"></div>
@@ -34,9 +34,9 @@ h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;margin:0;letter-spacin
 <section style="padding: clamp(60px,8vw,110px) clamp(18px,4vw,56px) 44px">
 <h1 class="hd" style="font-size: clamp(64px,12vw,210px); line-height: 0.85; font-weight: 600"><span class="w" style="display: inline-block">Selected</span> <span class="w it" style="display: inline-block">work</span></h1>
 <div style="display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-top: 36px">
-<p class="sub" style="margin: 0; max-width: 520px; font-size: 18px; line-height: 1.6; color: #3f3f3f">Live websites and Android and iOS apps we have built. Tap any project to open it.</p>
-<div class="tabs" role="tablist" aria-label="Filter projects" style="display: flex; gap: 8px; flex-wrap: wrap; background: #f2f2f2; padding: 6px; border-radius: 999px">
-<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+<p class="sub" style="margin: 0; max-width: 520px; font-size: 18px; line-height: 1.6; color: #3f3f3f">Websites, apps, reels and posters we have made. Tap a project to open it, or a reel to play it.</p>
+<div class="tabs" role="tablist" aria-label="Filter work" style="display: flex; gap: 6px; flex-wrap: wrap; background: #f2f2f2; padding: 6px; border-radius: 30px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="6">
 <sc-if value="{{t.on}}" hint-placeholder-val="{{ false }}"><button role="tab" aria-selected="true" onClick="{{t.pick}}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 0; background: #141414; color: #fff; font: 600 14px Inter, sans-serif; cursor: pointer">{{t.label}} <span style="opacity: 0.6">{{t.n}}</span></button></sc-if>
 <sc-if value="{{t.off}}" hint-placeholder-val="{{ true }}"><button role="tab" aria-selected="false" onClick="{{t.pick}}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 0; background: transparent; color: #141414; font: 600 14px Inter, sans-serif; cursor: pointer">{{t.label}} <span style="opacity: 0.5">{{t.n}}</span></button></sc-if>
 </sc-for>
@@ -44,8 +44,8 @@ h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;margin:0;letter-spacin
 </div>
 </section>
 <section class="grid" style="padding: 0 clamp(18px,4vw,56px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 36px 22px; align-items: start">
-<sc-for list="{{items}}" as="p" hint-placeholder-count="8">
-<a href="{{p.url}}" class="wk" data-k="{{p.kind}}" style="grid-column: {{p.span}}; display: {{p.disp}}; flex-direction: column; gap: 16px; text-decoration: none; color: #141414">
+<sc-for list="{{items}}" as="p" hint-placeholder-count="12">
+<sc-if value="{{p.card}}" hint-placeholder-val="{{ true }}"><a href="{{p.url}}" class="wk" data-k="{{p.kind}}" style="grid-column: {{p.span}}; display: {{p.disp}}; flex-direction: column; gap: 16px; text-decoration: none; color: #141414">
 <div style="height: {{p.h}}; border-radius: 32px; background: {{p.bg}}; overflow: hidden; position: relative">
 <sc-if value="{{p.site}}" hint-placeholder-val="{{ true }}"><img class="art" src="{{p.d}}" alt="{{p.title}} website, home screen" style="position: absolute; left: 44px; top: 70px; width: 900px; height: auto; border-radius: 14px; box-shadow: 0 26px 50px rgba(20,20,20,0.14)"><img class="art2" src="{{p.m}}" alt="{{p.title}} on a phone" style="position: absolute; right: 34px; top: 96px; width: 210px; height: auto; filter: drop-shadow(0 24px 30px rgba(20,20,20,0.22))"></sc-if>
 <sc-if value="{{p.app}}" hint-placeholder-val="{{ false }}"><img class="art" src="{{p.m}}" alt="{{p.title}} app screens" style="position: absolute; left: 0; right: 0; margin: 0 auto; bottom: 0; height: 90%; width: auto"></sc-if>
@@ -54,47 +54,93 @@ h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;margin:0;letter-spacin
 </div>
 <sc-if value="{{p.real}}" hint-placeholder-val="{{ true }}"><div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px"><h2 style="font-size: clamp(26px,2.4vw,36px); font-weight: 600">{{p.title}}</h2><span style="font-size: 13px; color: #5f5f5f; white-space: nowrap">{{p.host}}</span></div>
 <p style="margin: -8px 0 0; font-size: 15px; line-height: 1.55; color: #5f5f5f">{{p.text}}</p></sc-if>
-</a>
+</a></sc-if>
+<sc-if value="{{p.head}}" hint-placeholder-val="{{ false }}"><div class="gh" style="grid-column: 1 / -1; display: {{p.disp}}; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; padding-top: clamp(28px,4vw,56px); border-top: 1px solid #e6e6e6; margin-top: 12px"><div><h2 style="font-size: clamp(40px,5.4vw,84px); line-height: 0.95; font-weight: 600">Reels &amp; <span class="it">posters</span></h2><p style="margin: 14px 0 0; max-width: 520px; font-size: 16px; line-height: 1.6; color: #5f5f5f">Realistic AI videos, organic reels and edits, in English and Malayalam. Straight from @codifykit on Instagram.</p></div><a href="https://www.instagram.com/codifykit/" style="text-decoration: none; box-shadow: inset 0 0 0 1.5px #141414; border-radius: 999px; padding: 0 20px; min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; font-size: 14px">Follow @codifykit ↗</a></div></sc-if>
+<sc-if value="{{p.reel}}" hint-placeholder-val="{{ false }}"><button class="rl" onClick="{{p.open}}" aria-label="Play {{p.title}}" style="grid-column: {{p.span}}; display: {{p.disp}}; position: relative; aspect-ratio: 4/5; border-radius: 26px; background: {{p.bg}}; border: 0; color: #ffffff; padding: 18px; flex-direction: column; justify-content: space-between; align-items: stretch; text-align: left; cursor: pointer; overflow: hidden; font-family: Inter, sans-serif">
+<img class="rimg" src="{{p.img}}" alt="{{p.alt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+<span style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,0.62) 100%)"></span>
+<span style="position: relative; display: flex; justify-content: space-between; align-items: center"><span style="font-size: 12px; font-weight: 600; background: rgba(255,255,255,0.9); color: #141414; border-radius: 999px; padding: 5px 10px">{{p.cat}}</span><span class="pb" style="width: 44px; height: 44px; border-radius: 50%; background: rgba(20,20,20,0.8); display: flex; align-items: center; justify-content: center"><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="{{p.icon}}" fill="#fff"></path></svg></span></span>
+<span style="position: relative"><b style="display: block; font-size: 16px; line-height: 1.3">{{p.title}}</b><span style="font-size: 13px; opacity: 0.85">{{p.len}}</span></span>
+</button></sc-if>
 </sc-for>
 </section>
+<sc-if value="{{open}}" hint-placeholder-val="{{ false }}">
+<div class="mod" role="dialog" aria-label="Reel player" style="position: fixed; inset: 0; z-index: 90; background: rgba(255,255,255,0.86); backdrop-filter: blur(16px); display: flex; align-items: center; justify-content: center; gap: 28px; padding: 24px">
+<button onClick="{{prev}}" aria-label="Previous reel" style="width: 56px; height: 56px; border-radius: 50%; border: 1.5px solid #141414; background: #fff; font-size: 22px; cursor: pointer">←</button>
+<div class="pl" style="width: min(400px, 70vw); border-radius: 14px; background: #ffffff; border: 1px solid #dbdbdb; overflow: hidden; box-shadow: 0 40px 80px rgba(20,20,20,0.18); display: flex; flex-direction: column">
+<div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px"><span style="width: 34px; height: 34px; border-radius: 50%; border: 1px solid #dbdbdb; display: inline-flex; align-items: center; justify-content: center"><img src="/_blob/53191fe755713e9889742e2ea0a72f39" alt="" style="width: 16px; height: 16px"></span><span style="flex: 1"><b style="display: block; font-size: 14px">codifykit</b><span style="font-size: 12px; color: #737373">{{cur.src}} reel</span></span><a href="https://www.instagram.com/codifykit/" style="font-size: 13px; font-weight: 600; border: 1px solid #dbdbdb; border-radius: 8px; padding: 6px 12px; text-decoration: none">View profile</a></div>
+<div style="aspect-ratio: 4/5; background: {{cur.bg}}; position: relative; overflow: hidden">
+<img src="{{cur.img}}" alt="{{cur.alt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<span style="position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(255,255,255,0.35)"><span class="prog" style="display: block; height: 100%; width: 0; background: #ffffff"></span></span>
+</div>
+<div style="padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px"><b style="font-size: 15px">{{cur.title}}</b><span style="font-size: 13px; color: #737373">Preview. On the live site the real {{cur.src}} reel plays here from its link.</span><a href="{{cur.link}}" style="font-size: 14px; font-weight: 600; color: #0a66c2; text-decoration: none">Watch on {{cur.src}} ↗</a></div>
+</div>
+<button onClick="{{next}}" aria-label="Next reel" style="width: 56px; height: 56px; border-radius: 50%; border: 0; background: #141414; color: #fff; font-size: 22px; cursor: pointer">→</button>
+<button onClick="{{close}}" aria-label="Close player" style="position: absolute; top: 24px; right: 24px; width: 52px; height: 52px; border-radius: 50%; border: 0; background: #141414; color: #fff; font-size: 24px; cursor: pointer">×</button>
+</div>
+</sc-if>
 <dc-import name="PhoneDock" active="Work" hint-size="0px,0px"></dc-import>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":4330}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":5480}}'>
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { f: 'All' }; }
+  constructor(p) { super(p); this.state = { f: 'All', i: -1 }; }
   renderVals() {
     const P = { lilac: '#e7e1ff', mint: '#c9f2dc', peach: '#ffdcc8', butter: '#fff27a', sky: '#d6ebff', pink: '#ffd6e3' };
     const all = [
-      { title: 'Smile Dental', kind: 'Website', tag: 'Website · Qatar', url: 'PhoneProject.dc.html', host: 'Case study →', text: 'A dental group in Qatar: eight treatment pages, a branch finder and booking to WhatsApp, in English and Arabic.', bg: '#fff0e8', d: '/_blob/6fb3cdda0204cabf061a58883f258a59', m: '/_blob/0ab10d3595235e610c608496e74a1867' },
-      { title: 'Codifykit Sales', kind: 'App', tag: 'Android & iOS app', url: 'https://codifykit-sales.vercel.app', host: 'Install page ↗', text: 'Our own app for sales executives: leads, today\'s call target and every follow-up on the phone.', bg: '#e8f3ff', d: '/_blob/cf734cf83bc2517fe69a878a28caa09d', m: '/_blob/00a6e4ad19d6a4ec85f613835a375367' },
-      { title: 'Orvelle', kind: 'Website', tag: 'Website · Perfume', url: 'https://maison-orvelle.vercel.app/', host: 'Live site ↗', text: 'A small perfume house, told on scroll, with a 3D glass bottle and a drifting mist.', bg: '#ffeef3', d: '/_blob/10d456cac3035edd319ec617e9f10d51', m: '/_blob/f88531855ab055b36a738154250a5faf' },
-      { title: 'Velaine', kind: 'Website', tag: 'Website · Jewellery', url: 'https://velaine.vercel.app/', host: 'Live site ↗', text: 'A fine jewellery atelier: collections that open as you scroll, with slow, calm motion.', bg: '#f1edff', d: '/_blob/5c13a171f11df4a437e39147c74411e1', m: '/_blob/d63841a662bc534d96ebb008f4a3970d' },
-      { title: 'Morrow', kind: 'Website', tag: 'Website · Café', url: 'https://morrow-coffee-beta.vercel.app/', host: 'Live site ↗', text: 'A coffee house with a 3D cup you can spin, a clock that runs through the day and order-ahead.', bg: '#e8f8ef', d: '/_blob/cd4d5d7e03ae22d68e0eefa6ba06b49f', m: '/_blob/bc4a4a6ae19158a87840db0915641729' },
-      { title: 'Northwake', kind: 'Website', tag: 'Website · Concept', url: 'https://northwake-tan.vercel.app/', host: 'Live site ↗', text: 'An ocean freight landing page: trade lanes, a bay plan you can book from, and container tracking.', bg: '#e6f7f7', d: '/_blob/ecc4b26df24a06f64aea04717dfa2142', m: '/_blob/9e9f13ccfe84ca07c1ea0d6a4b3b4552' },
+      { title: 'Smile Dental', kind: 'Website', tag: 'Website · Qatar', url: 'PhoneProject.dc.html', host: 'Case study →', text: 'A dental group in Qatar: eight treatment pages, a branch finder and booking to WhatsApp, in English and Arabic.', bg: '#fff0e8', d: '/_blob/0cec82276916135103329f9676a5c17a', m: '/_blob/45ff63cd5d138d64b0dfce446b20382f' },
+      { title: 'Codifykit Sales', kind: 'App', tag: 'Android & iOS app', url: 'https://codifykit-sales.vercel.app', host: 'Install page ↗', text: 'Our own app for sales executives: leads, today\'s call target and every follow-up on the phone.', bg: '#e8f3ff', d: '/_blob/060e47839d1a7c937c6842bec6c4af5c', m: '/_blob/10688a80d869910297a589d08f61df6a' },
+      { title: 'Orvelle', kind: 'Website', tag: 'Website · Perfume', url: 'https://maison-orvelle.vercel.app/', host: 'Live site ↗', text: 'A small perfume house, told on scroll, with a 3D glass bottle and a drifting mist.', bg: '#ffeef3', d: '/_blob/aad13967a37ed39e1cc9b899f1787a72', m: '/_blob/5657b80e8b1a6feb6185041c1ef9728e' },
+      { title: 'Velaine', kind: 'Website', tag: 'Website · Jewellery', url: 'https://velaine.vercel.app/', host: 'Live site ↗', text: 'A fine jewellery atelier: collections that open as you scroll, with slow, calm motion.', bg: '#f1edff', d: '/_blob/d13e1815342f05c7718982c07a422aac', m: '/_blob/7d47afc8ba04b29995d70d64bc2f83b4' },
+      { title: 'Morrow', kind: 'Website', tag: 'Website · Café', url: 'https://morrow-coffee-beta.vercel.app/', host: 'Live site ↗', text: 'A coffee house with a 3D cup you can spin, a clock that runs through the day and order-ahead.', bg: '#e8f8ef', d: '/_blob/83c5b31807fbcdb8e7ab24cbbccb6b66', m: '/_blob/012de7f85c2495645f41bb4679363ce3' },
+      { title: 'Northwake', kind: 'Website', tag: 'Website · Concept', url: 'https://northwake-tan.vercel.app/', host: 'Live site ↗', text: 'An ocean freight landing page: trade lanes, a bay plan you can book from, and container tracking.', bg: '#e6f7f7', d: '/_blob/be465b10165a1cff2a958db9b114fb62', m: '/_blob/8ff64d068a94637d8b4b9ad4a406075b' },
       { title: 'LeadHunter', kind: 'Coming soon', tag: 'Coming soon', url: 'PhoneWork.dc.html', text: 'Our next product. More soon.', bg: '#f4f4f4', soon: true },
       { title: 'Linksmyevent', kind: 'Coming soon', tag: 'Coming soon', url: 'PhoneWork.dc.html', text: 'Our next product. More soon.', bg: '#f4f4f4', soon: true }
     ];
-    const f = this.state.f;
+    const IG = 'https://www.instagram.com/codifykit/';
+    const reels = [
+      { src: 'Instagram', link: IG + 'reel/DebKVBySP5U/', title: 'Big things start with one small idea', cat: 'Reel', len: 'Meet the new face of Codifykit', img: '/_blob/2e28794482afd53e6821c59823df3740', alt: 'Codifykit logo reel', bg: P.lilac, icon: 'M3 1.5v11L12 7z' },
+      { src: 'Instagram', link: IG + 'reel/Dgpp4ODJ5jz/', title: 'Starting a business? Who handles your digital?', cat: 'Reel', len: 'Every digital need under one roof', img: '/_blob/a24f448e24b34aee90a5e7b91df7aef0', alt: 'Two people working on a laptop and a phone', bg: P.peach, icon: 'M3 1.5v11L12 7z' },
+      { src: 'Instagram', link: IG + 'reel/Dfzhjk2IgK8/', title: 'One agency. Every side of your brand.', cat: 'Reel', len: 'Zero handovers', img: '/_blob/4735e025a4e1ba83ff6579a10bc263c1', alt: 'Woman at a desk with a blue telephone', bg: P.sky, icon: 'M3 1.5v11L12 7z' },
+      { src: 'Instagram', link: IG + 'reel/DfH5NReSMM1/', title: 'Some paper boats sink. Others sail.', cat: 'Reel', len: 'Let\'s build something worth growing', img: '/_blob/c1a40fcefd43780ef8a3470ba9f1bacf', alt: 'Codifykit logo with a paper boat', bg: P.mint, icon: 'M3 1.5v11L12 7z' },
+      { src: 'Instagram', link: IG + 'p/DeuJh_4yvsX/', title: 'Get people talking about your brand', cat: 'Poster', len: 'Oct 20, 2026', img: '/_blob/b06b8710332b386bc2586eec22a772ea', alt: 'Poster: get people talking about your brand', bg: P.lilac, icon: 'M7 1.5l5.5 5.5-5.5 5.5-5.5-5.5z' },
+      { src: 'Instagram', link: IG + 'p/DfsUFXWGKaa/', title: 'Sheru Bhai', cat: 'Poster', len: 'Nov 13, 2026', img: '/_blob/87b9bf023669c8ea5723ca8e11ebe66b', alt: 'Poster of a lion in a white suit on a golden throne', bg: P.butter, icon: 'M7 1.5l5.5 5.5-5.5 5.5-5.5-5.5z' },
+      { src: 'Instagram', link: IG + 'p/DfcsbR2yczb/', title: 'Let your brand shine this Diwali', cat: 'Poster', len: 'Nov 7, 2026', img: '/_blob/67dd07944443305bcebd30e545beea4e', alt: 'Diwali poster with a blue mouse and a diya', bg: P.peach, icon: 'M7 1.5l5.5 5.5-5.5 5.5-5.5-5.5z' },
+      { src: 'Instagram', link: IG + 'p/DfPnZxdmN_T/', title: 'When your social media manager is Gen Z', cat: 'Poster', len: 'Nov 2, 2026', img: '/_blob/76292a05230372fb740e03a2449b51be', alt: 'Poster of a woman with a TV for a head', bg: P.sky, icon: 'M7 1.5l5.5 5.5-5.5 5.5-5.5-5.5z' }
+    ];
+    const f = this.state.f, i = this.state.i;
+    const cards = all.filter((p) => !p.soon), soon = all.filter((p) => p.soon);
     const spans = ['span 7', 'span 5', 'span 5', 'span 7', 'span 6', 'span 6', 'span 6', 'span 6'];
     const hs = ['560px', '560px', '560px', '560px', '520px', '520px', '280px', '280px'];
     const vis = all.filter((p) => f === 'All' || p.kind === f);
+    const card = (p) => { const k = vis.indexOf(p); const show = k >= 0; return { ...p, card: true, site: !p.app && !p.soon, app: !!p.app, soon: !!p.soon, real: !p.soon, disp: show ? 'flex' : 'none', span: f === 'All' ? spans[all.indexOf(p)] : (show ? spans[k % spans.length] : 'span 6'), h: f === 'All' ? hs[all.indexOf(p)] : (show ? hs[k % hs.length] : '480px') }; };
     return {
-      tabs: ['All', 'Website', 'App', 'Coming soon'].map((l) => ({ label: l, n: String(l === 'All' ? all.length : all.filter((p) => p.kind === l).length), on: l === f, off: l !== f, pick: () => this.pick(l) })),
-      items: all.map((p) => { const k = vis.indexOf(p); const show = k >= 0; return { ...p, site: !p.app && !p.soon, app: !!p.app, soon: !!p.soon, real: !p.soon, disp: show ? 'flex' : 'none', span: f === 'All' ? spans[all.indexOf(p)] : (show ? spans[k % spans.length] : 'span 6'), h: f === 'All' ? hs[all.indexOf(p)] : (show ? hs[k % hs.length] : '480px') }; })
+      tabs: [['All', all.length + reels.length], ['Website', 0], ['App', 0], ['Reel', 0], ['Poster', 0], ['Coming soon', 0]].map(([l, n]) => ({ label: l === 'All' || l === 'Coming soon' ? l : l + 's', n: String(n || all.filter((p) => p.kind === l).length + reels.filter((r) => r.cat === l).length), on: l === f, off: l !== f, pick: () => this.pick(l) })),
+      items: [].concat(cards.map(card), [{ head: true, disp: f === 'All' ? 'flex' : 'none' }], reels.map((r, k) => ({ ...r, reel: true, span: 'span 3', disp: f === 'All' || r.cat === f ? 'flex' : 'none', open: () => this.openReel(k) })), soon.map(card)),
+      open: i >= 0, cur: reels[Math.max(0, i)],
+      prev: () => this.openReel((i - 1 + reels.length) % reels.length), next: () => this.openReel((i + 1) % reels.length),
+      close: () => { const g = window.gsap; if (g) g.to('.pl', { scale: 0.7, y: 80, opacity: 0, duration: 0.3, onComplete: () => this.setState({ i: -1 }) }); else this.setState({ i: -1 }); }
     };
   }
   pick(l) {
     if (l === this.state.f) return;
-    const g = window.gsap, F = window.Flip;
-    if (!g || !F) { this.setState({ f: l }); return; }
-    g.registerPlugin(F);
-    const st = F.getState('.wk');
-    this.setState({ f: l }, () => {
-      F.from(st, { targets: '.wk', duration: 0.9, ease: 'expo.inOut', scale: true, absolute: true, stagger: 0.03,
-        onEnter: (els) => g.fromTo(els, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.8, ease: 'expo.out', delay: 0.2 }),
-        onLeave: (els) => g.to(els, { opacity: 0, duration: 0.3 }) });
-    });
+    const g = window.gsap, cards = () => Array.from(document.querySelectorAll('.wk, .rl, .gh'));
+    if (!g) { this.setState({ f: l }); return; }
+    g.killTweensOf(cards());
+    g.to(cards(), { opacity: 0, y: 12, duration: 0.2, ease: 'power2.in', overwrite: true, onComplete: () => {
+      this.setState({ f: l }, () => {
+        const now = cards().filter((c) => c.style.display !== 'none');
+        g.set(cards(), { clearProps: 'transform,opacity' });
+        g.fromTo(now, { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.6, ease: 'expo.out', stagger: 0.05, overwrite: true, clearProps: 'transform,opacity' });
+      });
+    } });
+  }
+  openReel(k) {
+    const was = this.state.i >= 0;
+    this.setState({ i: k }, () => { const g = window.gsap; if (!g) return;
+      if (!was) g.from('.mod', { opacity: 0, duration: 0.3 });
+      g.fromTo('.pl', { scale: was ? 0.92 : 0.5, y: was ? 0 : 120 }, { scale: 1, y: 0, opacity: 1, duration: 0.8, ease: 'expo.out' });
+      g.fromTo('.prog', { width: '0%' }, { width: '100%', duration: 8, ease: 'none' }); });
   }
   componentDidMount() { this._t = setTimeout(() => this.anim(), 80); }
   componentWillUnmount() { clearTimeout(this._t); if (this._off) this._off(); }
@@ -106,6 +152,11 @@ class Component extends DCLogic {
       .from('.sub', { clipPath: 'inset(0 0 100% 0)', y: 20, duration: 1 }, 0.4)
       .from('.tabs', { scaleX: 0.2, opacity: 0, transformOrigin: '100% 50%', duration: 1, ease: 'expo.out' }, 0.5)
       .from('.wk', { y: 140, duration: 1.3, stagger: 0.08 }, 0.5);
+    Array.from(document.querySelectorAll('.rl')).forEach((el) => {
+      const im = el.querySelector('.rimg');
+      el.addEventListener('mouseenter', () => { g.to(im, { scale: 1.06, duration: 0.9, ease: 'expo.out' }); g.to(el.querySelector('.pb'), { scale: 1.2, duration: 0.5, ease: 'expo.out' }); });
+      el.addEventListener('mouseleave', () => { g.to(im, { scale: 1, duration: 0.9, ease: 'expo.out' }); g.to(el.querySelector('.pb'), { scale: 1, duration: 0.4 }); });
+    });
     const b = document.querySelector('.badge');
     const bx = g.quickTo(b, 'x', { duration: 0.4, ease: 'power3' }), by = g.quickTo(b, 'y', { duration: 0.4, ease: 'power3' });
     const mv = (e) => { bx(e.clientX); by(e.clientY); };

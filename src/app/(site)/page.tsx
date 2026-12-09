@@ -1,7 +1,7 @@
 import JsonLd from "@/components/JsonLd";
 import HomeView from "@/views/HomeView";
-import { getComingSoon, getPosts, getProjects, getSocial, getTeam, getTeamPhotos } from "@/lib/data";
-import { faqSchema, pageMeta, projectListSchema, webPageSchema } from "@/lib/seo";
+import { getProjects, getTeam, getTeamPhotos } from "@/lib/data";
+import { faqSchema, pageMeta, webPageSchema } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -10,12 +10,11 @@ const DESC = "One team for your website, Android and iOS app, CRM and ERP, ads, 
 export const metadata = pageMeta({ title: TITLE, description: DESC, path: "/", absoluteTitle: true });
 
 export default async function Page() {
-  const [projects, comingSoon, social, team, posts, photos] = await Promise.all([getProjects(), getComingSoon(), getSocial(), getTeam(), getPosts(), getTeamPhotos()]);
-  const home = projects.filter((p) => p.onHome);
+  const [projects, team, photos] = await Promise.all([getProjects(), getTeam(), getTeamPhotos()]);
   return (
     <>
-      <JsonLd data={[webPageSchema({ path: "/", name: TITLE, description: DESC }), faqSchema(), projectListSchema(home)]} />
-      <HomeView projects={home} comingSoon={comingSoon} ig={social.home} team={team} photos={photos} latest={posts.slice(0, 3)} />
+      <JsonLd data={[webPageSchema({ path: "/", name: TITLE, description: DESC }), faqSchema()]} />
+      <HomeView projects={projects} team={team} photos={photos} />
     </>
   );
 }

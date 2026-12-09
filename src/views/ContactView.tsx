@@ -167,65 +167,6 @@ export default function ContactView() {
 </div>
 </div>
 </section>
-<section className="cg" style={{ padding: "0 clamp(18px,4vw,56px)", display: "grid", gridTemplateColumns: "minmax(0, 7fr) minmax(0, 5fr)", gap: "18px", alignItems: "start" }}>
-<div className="card" style={{ position: "relative", borderRadius: "36px", background: "#141414", color: "#ffffff", padding: "clamp(22px,3vw,44px)" }}>
-<div className="stt" style={{ display: "flex", gap: "6px", marginBottom: "30px", flexWrap: "wrap" }}>
-{steps.map((d, $index) => (<Fragment key={$index}>
-<span aria-current={d.on ? "step" : undefined} style={{ display: "inline-flex", alignItems: "center", gap: "8px", borderRadius: "999px", padding: "6px 14px 6px 6px", fontSize: "14px", fontWeight: "600", background: d.bg, color: d.fg, transition: "background 0.4s, color 0.4s" }}><span style={{ width: "28px", height: "28px", borderRadius: "50%", background: d.nb, color: d.nf, display: "inline-flex", alignItems: "center", justifyContent: "center", font: "600 13px var(--font-grotesk), sans-serif" }}>{d.n}</span>{d.label}</span>
-</Fragment>))}
-</div>
-<div className="stepc" aria-live="polite">
-{s1 && (<>
-<h2 style={{ fontSize: "32px", fontWeight: "700" }}>What do you need?</h2>
-<p style={{ margin: "8px 0 20px", color: "#b5b5b5", fontSize: "15px" }}>Pick as many as you like.</p>
-<div className="sg" style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
-{needs.map((n, $index) => (<Fragment key={$index}>
-{n.on && (<><button type="button" onClick={n.pick} aria-pressed="true" style={{ minHeight: "52px", padding: "0 20px", borderRadius: "999px", border: "0", background: "#ffffff", boxShadow: "inset 0 0 0 1.5px #ffffff", color: "#141414", font: "600 16px var(--font-inter), sans-serif", cursor: "pointer" }}>✓ {n.label}</button></>)}
-{n.off && (<><button type="button" onClick={n.pick} aria-pressed="false" style={{ minHeight: "52px", padding: "0 20px", borderRadius: "999px", border: "0", background: "transparent", boxShadow: "inset 0 0 0 1.5px rgba(255,255,255,0.28)", color: "#ffffff", font: "600 16px var(--font-inter), sans-serif", cursor: "pointer" }}>{n.label}</button></>)}
-</Fragment>))}
-</div>
-</>)}
-{s2 && (<>
-<h2 style={{ fontSize: "32px", fontWeight: "700" }}>When and how much?</h2>
-<p style={{ margin: "8px 0 18px", color: "#b5b5b5", fontSize: "15px" }}>A rough idea helps us suggest the right package.</p>
-<span style={{ fontSize: "14px", fontWeight: "600", color: "#b5b5b5" }}>Timeline</span>
-<div style={{ display: "flex", flexWrap: "wrap", gap: "8px", margin: "10px 0 22px" }}>
-{times.map((t, $index) => (<Fragment key={$index}>
-{t.on && (<><button type="button" onClick={t.pick} aria-pressed="true" style={{ minHeight: "46px", padding: "0 18px", borderRadius: "999px", border: "0", background: "#ffffff", boxShadow: "inset 0 0 0 1.5px #ffffff", color: "#141414", font: "600 14px var(--font-inter), sans-serif", cursor: "pointer" }}>{t.label}</button></>)}
-{t.off && (<><button type="button" onClick={t.pick} aria-pressed="false" style={{ minHeight: "46px", padding: "0 18px", borderRadius: "999px", border: "0", background: "transparent", boxShadow: "inset 0 0 0 1.5px rgba(255,255,255,0.28)", color: "#ffffff", font: "600 14px var(--font-inter), sans-serif", cursor: "pointer" }}>{t.label}</button></>)}
-</Fragment>))}
-</div>
-<span style={{ fontSize: "14px", fontWeight: "600", color: "#b5b5b5" }}>Budget</span>
-<div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginTop: "10px" }}>
-{budgets.map((b, $index) => (<Fragment key={$index}>
-{b.on && (<><button type="button" onClick={b.pick} aria-pressed="true" style={{ minHeight: "46px", padding: "0 18px", borderRadius: "999px", border: "0", background: "#ffffff", boxShadow: "inset 0 0 0 1.5px #ffffff", color: "#141414", font: "600 14px var(--font-inter), sans-serif", cursor: "pointer" }}>{b.label}</button></>)}
-{b.off && (<><button type="button" onClick={b.pick} aria-pressed="false" style={{ minHeight: "46px", padding: "0 18px", borderRadius: "999px", border: "0", background: "transparent", boxShadow: "inset 0 0 0 1.5px rgba(255,255,255,0.28)", color: "#ffffff", font: "600 14px var(--font-inter), sans-serif", cursor: "pointer" }}>{b.label}</button></>)}
-</Fragment>))}
-</div>
-</>)}
-{s3 && (<>
-<h2 style={{ fontSize: "32px", fontWeight: "700", marginBottom: "18px" }}>Last bit: who are you?</h2>
-<div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-<label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "14px", fontWeight: "600" }}>Your name<input className="fi fn" name="name" autoComplete="name" value={form.name} onChange={set("name")} placeholder="Full name" /></label>
-<label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "14px", fontWeight: "600" }}>WhatsApp or email<input className="fi fc" name="contact" value={form.contact} onChange={set("contact")} placeholder="So we can reply" /></label>
-<label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "14px", fontWeight: "600" }}>Anything else?<textarea className="fi fx" name="note" rows={3} value={form.note} onChange={set("note")} placeholder="Goals, links, your college brief"></textarea></label>
-</div>
-</>)}
-{s4 && (<>
-<div className="done" style={{ minHeight: "330px", display: "flex", flexDirection: "column", justifyContent: "center", gap: "14px" }}>
-<span style={{ width: "72px", height: "72px", borderRadius: "50%", background: "#c9f2dc", display: "inline-flex", alignItems: "center", justifyContent: "center" }}><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#141414" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>
-<h2 style={{ fontSize: "38px", fontWeight: "700" }}>WhatsApp is open.</h2>
-<p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#c9c9c9" }}>Your message is already written there. Press send and we will reply with a plan and a price.</p>
-<div style={{ display: "flex", gap: "10px", flexWrap: "wrap", marginTop: "6px" }}><A href={waLink} target="_blank" rel="noopener" style={{ minHeight: "50px", padding: "0 22px", borderRadius: "999px", background: "#25d366", color: "#ffffff", textDecoration: "none", fontWeight: "600", fontSize: "15px", display: "inline-flex", alignItems: "center" }}>Open WhatsApp again</A><A href={mailLink} style={{ minHeight: "50px", padding: "0 22px", borderRadius: "999px", boxShadow: "inset 0 0 0 1.5px #ffffff", color: "#ffffff", textDecoration: "none", fontWeight: "600", fontSize: "15px", display: "inline-flex", alignItems: "center" }}>Send by email instead</A></div>
-</div>
-</>)}
-</div>
-<div style={{ display: "flex", justifyContent: "space-between", gap: "12px", marginTop: "28px" }}>
-<button type="button" onClick={back} style={{ minHeight: "54px", padding: "0 22px", borderRadius: "999px", border: "1.5px solid #141414", background: "transparent", font: "600 15px var(--font-inter), sans-serif", cursor: "pointer", visibility: backVis }}>← Back</button>
-<button type="button" className="nb" onClick={next} style={{ minHeight: "54px", padding: "0 26px", borderRadius: "999px", border: "0", background: "#141414", color: "#fff", font: "600 15px var(--font-inter), sans-serif", cursor: "pointer" }}>{nextLabel}</button>
-</div>
-</div>
-</section>
 
 </div>
     </>

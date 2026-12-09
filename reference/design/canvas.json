@@ -1,183 +1,184 @@
 {
  "v": 3,
- "createdOnFiles": {
-  "v": 1,
-  "at": "2026-12-08T12:22:00Z"
- },
- "title": "Codifykit Website \u2014 Screens",
- "launch": {
-  "view": "canvas"
- },
- "pages": [],
+ "attachments": {},
  "boards": {
-  "Main.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 1440,
-   "h": 11950,
-   "title": "Home",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "Work.dc.html": {
-   "x": 3040,
-   "y": 0,
-   "w": 1440,
-   "h": 3050,
-   "title": "Work",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "Reels.dc.html": {
-   "x": 6080,
-   "y": 0,
-   "w": 1440,
-   "h": 1600,
-   "title": "Reels",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "Blog.dc.html": {
-   "x": 7600,
-   "y": 0,
-   "w": 1440,
-   "h": 2100,
-   "title": "Blog",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "Contact.dc.html": {
-   "x": 10640,
-   "y": 0,
-   "w": 1440,
-   "h": 1240,
-   "title": "Contact",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "Admin.dc.html": {
-   "x": 12160,
-   "y": 0,
-   "w": 1440,
-   "h": 1200,
-   "title": "Admin",
-   "expand": "fill",
-   "is_interactive": true
-  },
-  "Dock.dc.html": {
-   "x": 1520,
-   "y": 5120,
-   "w": 960,
-   "h": 260,
-   "title": "Cat dock (shared component)",
-   "is_interactive": true
-  },
   "About.dc.html": {
-   "title": "About \u2014 story & founders",
    "expand": "fill",
+   "h": 5300,
    "is_interactive": true,
+   "title": "About \u2014 story & founders",
    "w": 1440,
-   "h": 5000,
    "x": 1520,
    "y": 0
   },
-  "Project.dc.html": {
-   "x": 4560,
-   "y": 0,
-   "w": 1440,
-   "h": 3650,
-   "title": "Case study",
+  "Admin.dc.html": {
    "expand": "fill",
-   "is_interactive": true
+   "h": 1200,
+   "is_interactive": true,
+   "title": "Admin",
+   "w": 1440,
+   "x": 10640,
+   "y": 0
   },
   "Article.dc.html": {
-   "x": 9120,
-   "y": 0,
-   "w": 1440,
-   "h": 3000,
-   "title": "Article",
    "expand": "fill",
-   "is_interactive": true
+   "h": 3350,
+   "is_interactive": true,
+   "title": "Article",
+   "w": 1440,
+   "x": 7600,
+   "y": 0
   },
-  "PhoneMain.dc.html": {
+  "Blog.dc.html": {
+   "expand": "fill",
+   "h": 3450,
+   "is_interactive": true,
+   "title": "Blog",
+   "w": 1440,
+   "x": 6080,
+   "y": 0
+  },
+  "Contact.dc.html": {
+   "expand": "fill",
+   "h": 1450,
+   "is_interactive": true,
+   "title": "Contact",
+   "w": 1440,
+   "x": 9120,
+   "y": 0
+  },
+  "Dock.dc.html": {
+   "h": 260,
+   "is_interactive": true,
+   "title": "Cat dock (shared component)",
+   "w": 960,
+   "x": 1520,
+   "y": 5500
+  },
+  "Main.dc.html": {
+   "expand": "fill",
+   "h": 4900,
+   "is_interactive": true,
+   "title": "Home",
+   "w": 1440,
    "x": 0,
-   "y": 12250,
-   "w": 390,
-   "h": 15400,
-   "title": "Home \u2014 phone",
-   "is_interactive": true
+   "y": 0
   },
   "PhoneAbout.dc.html": {
-   "x": 470,
-   "y": 12250,
-   "w": 390,
    "h": 6900,
+   "is_interactive": true,
    "title": "About \u2014 phone",
-   "is_interactive": true
-  },
-  "PhoneWork.dc.html": {
-   "x": 940,
-   "y": 12250,
    "w": 390,
-   "h": 4330,
-   "title": "Work \u2014 phone",
-   "is_interactive": true
-  },
-  "PhoneProject.dc.html": {
-   "x": 1410,
-   "y": 12250,
-   "w": 390,
-   "h": 4650,
-   "title": "Case study \u2014 phone",
-   "is_interactive": true
-  },
-  "PhoneReels.dc.html": {
-   "x": 1880,
-   "y": 12250,
-   "w": 390,
-   "h": 1620,
-   "title": "Reels \u2014 phone",
-   "is_interactive": true
-  },
-  "PhoneBlog.dc.html": {
-   "x": 2350,
-   "y": 12250,
-   "w": 390,
-   "h": 3700,
-   "title": "Blog \u2014 phone",
-   "is_interactive": true
-  },
-  "PhoneArticle.dc.html": {
-   "x": 2820,
-   "y": 12250,
-   "w": 390,
-   "h": 3700,
-   "title": "Article \u2014 phone",
-   "is_interactive": true
-  },
-  "PhoneContact.dc.html": {
-   "x": 3290,
-   "y": 12250,
-   "w": 390,
-   "h": 2000,
-   "title": "Contact \u2014 phone",
-   "is_interactive": true
+   "x": 470,
+   "y": 12250
   },
   "PhoneAdmin.dc.html": {
-   "x": 3760,
-   "y": 12250,
-   "w": 390,
-   "h": 1830,
+   "h": 1480,
+   "is_interactive": true,
    "title": "Admin \u2014 phone",
-   "is_interactive": true
+   "w": 390,
+   "x": 3290,
+   "y": 12250
+  },
+  "PhoneArticle.dc.html": {
+   "h": 4250,
+   "is_interactive": true,
+   "title": "Article \u2014 phone",
+   "w": 390,
+   "x": 2350,
+   "y": 12250
+  },
+  "PhoneBlog.dc.html": {
+   "h": 6050,
+   "is_interactive": true,
+   "title": "Blog \u2014 phone",
+   "w": 390,
+   "x": 1880,
+   "y": 12250
+  },
+  "PhoneContact.dc.html": {
+   "h": 2100,
+   "is_interactive": true,
+   "title": "Contact \u2014 phone",
+   "w": 390,
+   "x": 2820,
+   "y": 12250
   },
   "PhoneDock.dc.html": {
-   "x": 4230,
-   "y": 12250,
-   "w": 390,
    "h": 260,
+   "is_interactive": true,
    "title": "Cat dock \u2014 phone",
-   "is_interactive": true
+   "w": 390,
+   "x": 3760,
+   "y": 12250
+  },
+  "PhoneMain.dc.html": {
+   "h": 4100,
+   "is_interactive": true,
+   "title": "Home \u2014 phone",
+   "w": 390,
+   "x": 0,
+   "y": 12250
+  },
+  "PhoneProject.dc.html": {
+   "h": 3450,
+   "is_interactive": true,
+   "title": "Case study \u2014 phone",
+   "w": 390,
+   "x": 1410,
+   "y": 12250
+  },
+  "PhoneWork.dc.html": {
+   "h": 5480,
+   "is_interactive": true,
+   "title": "Work \u2014 phone",
+   "w": 390,
+   "x": 940,
+   "y": 12250
+  },
+  "Project.dc.html": {
+   "expand": "fill",
+   "h": 3550,
+   "is_interactive": true,
+   "title": "Case study",
+   "w": 1440,
+   "x": 4560,
+   "y": 0
+  },
+  "Work.dc.html": {
+   "expand": "fill",
+   "h": 4150,
+   "is_interactive": true,
+   "title": "Work \u2014 projects, reels and posters",
+   "w": 1440,
+   "x": 3040,
+   "y": 0
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-12-09T06:00:00Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "launch": {
+  "view": "canvas"
+ },
+ "notes": {
+  "t1": {
+   "kind": "title1",
+   "maxW": 8000,
+   "text": "Codifykit website: live designs, desktop",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  },
+  "t2": {
+   "kind": "title1",
+   "maxW": 4600,
+   "text": "Codifykit website: live designs, phone (390px)",
+   "w": 240,
+   "x": 0,
+   "y": 11990
   }
  },
  "order": [
@@ -185,7 +186,6 @@
   "About.dc.html",
   "Work.dc.html",
   "Project.dc.html",
-  "Reels.dc.html",
   "Blog.dc.html",
   "Article.dc.html",
   "Contact.dc.html",
@@ -195,28 +195,17 @@
   "PhoneAbout.dc.html",
   "PhoneWork.dc.html",
   "PhoneProject.dc.html",
-  "PhoneReels.dc.html",
   "PhoneBlog.dc.html",
   "PhoneArticle.dc.html",
   "PhoneContact.dc.html",
   "PhoneAdmin.dc.html",
   "PhoneDock.dc.html"
  ],
- "notes": {
-  "t1": {
-   "x": 0,
-   "y": -300,
-   "text": "Codifykit \u2014 light & pastel, GSAP motion",
-   "kind": "title1",
-   "maxW": 13600
-  },
-  "t2": {
-   "x": 0,
-   "y": 11990,
-   "text": "Phone (390px)",
-   "kind": "title1",
-   "maxW": 4600
+ "pages": [
+  {
+   "id": "page-1",
+   "name": "Page 1"
   }
- },
- "designSystems": []
+ ],
+ "title": "Codifykit website designs"
 }
