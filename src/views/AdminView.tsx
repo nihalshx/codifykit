@@ -80,10 +80,11 @@ export default function AdminView() {
   const d = TABS[tab], all = data[tab] || [];
   const live = all.filter((r) => r.status === "Live").length;
   const shown = all.filter((r) => (show === "All" || r.status === show) && (!qy.trim() || (r.title + " " + r.meta).toLowerCase().includes(qy.trim().toLowerCase())));
-  const tabs = (Object.keys(TABS) as Tab[]).map((k) => ({ label: k, n: String((data[k] || []).length), on: k === tab, off: k !== tab, pick: () => switchTab(k) }));
-  const title = tab, sub = d.sub, empty = !!data[tab] && shown.length === 0;
-  const stats = [{ k: "Total", v: String(all.length), bg: "#f2f2f2" }, { k: "Live on site", v: String(live), bg: "#f2f2f2" }, { k: "Drafts", v: String(all.length - live), bg: "#f2f2f2" }];
-  const rows = shown.map((r, i) => ({ title: r.title, meta: r.meta, status: r.status, sbg: r.status === "Live" ? P.mint : "#f2f2f2", ini: r.title.charAt(0).toUpperCase(), bg: pal[i % pal.length], edit: () => open(r) }));
+  const tabs = (Object.keys(TABS) as Tab[]).map((k) => ({ label: k, n: String((data[k] || []).length), bg: TABS[k].bg, on: k === tab, pick: () => switchTab(k) }));
+  const title = tab, sub = d.sub, empty = !!data[tab] && all.length === 0, nohit = all.length > 0 && shown.length === 0;
+  const offline = "The database is not connected yet. You are seeing the content built into the site, and saving is off.";
+  const stats = [{ k: "Total", v: String(all.length), bg: d.bg }, { k: "Live on site", v: String(live), bg: "#ffffff" }, { k: "Drafts", v: String(all.length - live), bg: "#ffffff" }];
+  const rows = shown.map((r) => ({ key: r.table + ":" + r.id, title: r.title, meta: r.meta, status: r.status, draft: r.status !== "Live", sbg: r.status === "Live" ? "#141414" : "#ffffff", sfg: r.status === "Live" ? "#ffffff" : "#141414", ini: r.title.charAt(0).toUpperCase(), bg: pal[all.indexOf(r) % pal.length], edit: () => open(r) }));
   const add = () => open({ title: "", desc: "", link: "", check: true });
   const editing = !!e, formTitle = e && e.id != null ? "Edit " + tab.toLowerCase().replace(/s$/, "") : "Add new";
   const cur = e || { title: "", desc: "" }, form = d.form;
@@ -110,7 +111,7 @@ export default function AdminView() {
   function switchTab(k: Tab) {
     flushSync(() => { setTab(k); setShow("All"); setQy(""); });
     if (still()) return;
-    gsap.from($(".row"), { x: -30, opacity: 0, duration: 0.5, stagger: 0.04, ease: "expo.out" }); gsap.from($(".stats > *"), { scale: 0.8, duration: 0.6, ease: "expo.out", stagger: 0.05 }); gsap.from($(".top h1"), { yPercent: 60, opacity: 0, duration: 0.6, ease: "expo.out" });
+    gsap.from($(".row"), { y: 30, opacity: 0, duration: 0.6, stagger: 0.04, ease: "expo.out", clearProps: "transform,opacity" }); gsap.from($(".stats > *"), { scale: 0.8, duration: 0.6, ease: "expo.out", stagger: 0.05 }); gsap.from($(".top h1"), { yPercent: 60, opacity: 0, duration: 0.6, ease: "expo.out" });
   }
   async function upload(file: File, folder: string, name: string, suffix: string) {
     const fd = new FormData(); fd.set("file", file); fd.set("folder", folder); fd.set("name", name); fd.set("suffix", suffix);
@@ -152,46 +153,50 @@ export default function AdminView() {
 
   return (
     <>
-<div ref={root} className="pg-admin" style={{ display: "flex", flexWrap: "wrap", minHeight: "100vh", background: "#f7f7f7" }}>
-<aside style={{ flex: "1 1 240px", maxWidth: "270px", background: "#ffffff", borderRight: "1px solid #efefef", padding: "22px 16px", display: "flex", flexDirection: "column", gap: "4px", boxSizing: "border-box" }}>
-<Img src="/assets/brand/codifykit-logo-black.svg" alt="Codifykit" style={{ height: "26px", width: "auto", alignSelf: "flex-start", margin: "6px 10px 26px" }} />
-{tabs.map((t, $index) => (<Fragment key={$index}>
-{t.on && (<><button onClick={t.pick} aria-current="page" style={{ minHeight: "46px", borderRadius: "14px", border: "0", background: "#141414", color: "#ffffff", textAlign: "left", padding: "0 14px", font: "600 15px var(--font-inter), sans-serif", cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center" }}>{t.label}<span style={{ fontSize: "13px", background: "rgba(255,255,255,0.18)", borderRadius: "999px", padding: "2px 9px" }}>{t.n}</span></button></>)}
-{t.off && (<><button onClick={t.pick} style={{ minHeight: "46px", borderRadius: "14px", border: "0", background: "transparent", color: "#5f5f5f", textAlign: "left", padding: "0 14px", font: "600 15px var(--font-inter), sans-serif", cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center" }}>{t.label}<span style={{ fontSize: "13px" }}>{t.n}</span></button></>)}
-</Fragment>))}
-<div style={{ marginTop: "auto", padding: "16px", borderRadius: "18px", background: connected ? "#f2f2f2" : "#ffdcc8", fontSize: "13px", lineHeight: "1.5" }}>{connected ? "Signed in as owner. Changes go live on the site when you save." : "The database is not connected yet. You are seeing the content built into the site, and saving is off."}</div>
-<A href="/" style={{ fontSize: "14px", fontWeight: "600", padding: "12px 14px" }}>View site ↗</A>
-<form method="post" action="/api/admin/logout" style={{ display: "contents" }}><button type="submit" style={{ border: "0", background: "transparent", textAlign: "left", font: "600 14px var(--font-inter), sans-serif", color: "#5f5f5f", padding: "4px 14px 12px", cursor: "pointer" }}>Sign out</button></form>
+<div ref={root} className="pg-admin shell" style={{ display: "flex", gap: "14px", minHeight: "100vh", background: "#f4f4f4", padding: "14px", boxSizing: "border-box" }}>
+<aside className="sb">
+<div className="sbt"><span className="sbl"><Img src="/assets/brand/codifykit-logo-black.svg" alt="Codifykit" style={{ height: "24px", width: "auto", display: "block" }} /></span>
+<form method="post" action="/api/admin/logout" className="sbo"><button type="submit">Sign out</button></form></div>
+<nav className="sbn" aria-label="Sections">
+{tabs.map((t) => (
+<button key={t.label} className="tb" onClick={t.pick} aria-current={t.on ? "page" : undefined} style={t.on ? { background: "#ffffff", color: "#141414" } : { background: "transparent", color: "#d9d9d9" }}><span className="tbd" style={{ background: t.bg }}></span><span className="tbl">{t.label}</span><span className="tbn" style={{ background: t.on ? "#f0f0f0" : "rgba(255,255,255,0.12)" }}>{t.n}</span></button>
+))}
+</nav>
+<div className="sbf"><p style={{ margin: "0", padding: "16px", borderRadius: "20px", background: connected ? "#232323" : "#ffdcc8", color: connected ? "#c9c9c9" : "#141414", fontSize: "13px", lineHeight: "1.5" }}>{connected ? "Signed in as owner. Changes go live on the site when you save." : offline}</p>
+<A href="/" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", minHeight: "50px", padding: "0 18px", borderRadius: "999px", background: "#fff27a", color: "#141414", textDecoration: "none", fontSize: "14px", fontWeight: "600" }}>View site<span aria-hidden="true">↗</span></A>
+<form method="post" action="/api/admin/logout" style={{ display: "contents" }}><button type="submit" className="so">Sign out</button></form></div>
 </aside>
-<main style={{ flex: "999 1 560px", minWidth: "0", padding: "clamp(20px,3vw,40px)", boxSizing: "border-box" }}>
-<div className="top" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "16px", flexWrap: "wrap", marginBottom: "24px" }}>
-<div><h1 style={{ margin: "0", font: "700 42px/1 var(--font-grotesk), sans-serif", letterSpacing: "-0.04em" }}>{title}</h1><p style={{ margin: "8px 0 0", color: "#5f5f5f", fontSize: "15px" }}>{sub}</p></div>
-<button onClick={add} className="addb" style={{ minHeight: "50px", padding: "0 22px", borderRadius: "999px", border: "0", background: "#141414", color: "#fff", font: "600 15px var(--font-inter), sans-serif", cursor: "pointer" }}>+ Add new</button>
+
+<main className="mn" style={{ flex: "1", minWidth: "0", padding: "clamp(10px,2vw,26px) clamp(4px,1.6vw,22px)", boxSizing: "border-box" }}>
+{!connected && <p className="dbn" role="status">{offline}</p>}
+<div className="top" style={{ display: "flex", justifyContent: "space-between", alignItems: "end", gap: "16px", flexWrap: "wrap", marginBottom: "24px" }}>
+<div><h1 style={{ margin: "0", font: "700 clamp(44px,5vw,72px)/0.95 var(--font-grotesk), sans-serif", letterSpacing: "-0.04em" }}>{title}</h1><p style={{ margin: "12px 0 0", color: "#5f5f5f", fontSize: "15px", maxWidth: "520px" }}>{sub}</p></div>
+<button onClick={add} className="addb" style={{ minHeight: "56px", padding: "0 8px 0 24px", borderRadius: "999px", border: "0", background: "#141414", color: "#fff", font: "600 15px var(--font-inter), sans-serif", cursor: "pointer", display: "inline-flex", alignItems: "center", gap: "14px" }}>Add new<span aria-hidden="true" style={{ width: "40px", height: "40px", borderRadius: "50%", background: "#fff27a", color: "#141414", display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: "22px" }}>+</span></button>
 </div>
-{tab === "Team" && <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "16px", flexWrap: "wrap", borderRadius: "22px", background: "#f2f2f2", padding: "16px 20px", marginBottom: "14px" }}>
+{tab === "Team" && <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "16px", flexWrap: "wrap", borderRadius: "26px", background: "#ffffff", padding: "18px 22px", marginBottom: "14px" }}>
 <div><b style={{ display: "block", fontSize: "16px" }}>Founder photos</b><span style={{ fontSize: "14px", color: "#5f5f5f" }}>{photos ? "On. The site shows a photo space for each founder." : "Off. The site shows names, roles and bios only, with no photo space."}</span></div>
 <button type="button" role="switch" aria-checked={photos} aria-label="Show founder photos on the site" disabled={!connected} onClick={togglePhotos} style={{ width: "58px", height: "34px", borderRadius: "999px", border: "0", padding: "0", background: photos ? "#141414" : "#cfcfcf", position: "relative", cursor: connected ? "pointer" : "not-allowed", flex: "none" }}><span style={{ position: "absolute", top: "4px", left: photos ? "28px" : "4px", width: "26px", height: "26px", borderRadius: "50%", background: "#ffffff", transition: "left .2s" }}></span></button>
 </div>}
-<div className="stats" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "14px", marginBottom: "22px" }}>
-{stats.map((s, $index) => (<Fragment key={$index}>
-<div style={{ borderRadius: "22px", background: s.bg, padding: "18px 20px" }}><b style={{ display: "block", font: "700 36px/1 var(--font-grotesk), sans-serif" }}>{s.v}</b><span style={{ fontSize: "14px" }}>{s.k}</span></div>
-</Fragment>))}
+<div className="stats" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "12px", marginBottom: "14px" }}>
+{stats.map((s) => (
+<div key={s.k} className="stc" style={{ borderRadius: "26px", background: s.bg, padding: "20px", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "26px", minHeight: "150px", boxSizing: "border-box" }}><span style={{ fontSize: "14px", fontWeight: "600" }}>{s.k}</span><b style={{ display: "block", font: "700 clamp(48px,5vw,76px)/0.85 var(--font-grotesk), sans-serif", letterSpacing: "-0.05em" }}>{s.v}</b></div>
+))}
 </div>
-<div style={{ display: "flex", gap: "10px", marginBottom: "16px", flexWrap: "wrap" }}>
-<input className="in" type="search" value={qy} onChange={(ev) => setQy(ev.target.value)} placeholder="Search" aria-label="Search" style={{ maxWidth: "320px" }} />
-{([["All", "All"], ["Live", "Published"], ["Draft", "Drafts"]] as const).map(([v, l]) => <button key={v} type="button" aria-pressed={show === v} onClick={() => setShow(v)} style={{ minHeight: "48px", padding: "0 16px", borderRadius: "14px", border: show === v ? "1.5px solid #141414" : "1.5px solid #e6e6e6", background: "#fff", font: "600 14px var(--font-inter), sans-serif", cursor: "pointer" }}>{l}</button>)}
+<div className="tools" style={{ display: "flex", gap: "8px", marginBottom: "14px", flexWrap: "wrap", alignItems: "center", background: "#ffffff", borderRadius: "999px", padding: "6px" }}>
+<label style={{ flex: "1 1 200px", display: "flex", alignItems: "center", gap: "10px", padding: "0 16px", minHeight: "46px" }}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141414" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><input className="asq" type="search" value={qy} onChange={(ev) => setQy(ev.target.value)} placeholder="Search" aria-label="Search" style={{ border: "0", background: "transparent", outline: "none", font: "400 16px var(--font-inter), sans-serif", flex: "1", minWidth: "0", minHeight: "44px" }} /></label>
+{([["All", "All"], ["Live", "Live"], ["Draft", "Drafts"]] as const).map(([v, l]) => <button key={v} type="button" aria-pressed={show === v} onClick={() => setShow(v)} style={{ minHeight: "46px", padding: "0 18px", borderRadius: "999px", border: "0", background: show === v ? "#141414" : "transparent", color: show === v ? "#fff" : "#141414", font: "600 14px var(--font-inter), sans-serif", cursor: "pointer" }}>{l}</button>)}
 </div>
-<div style={{ background: "#ffffff", borderRadius: "24px", border: "1px solid #efefef", overflow: "hidden" }}>
-{rows.map((r, $index) => (<Fragment key={$index}>
-<div className="row" style={{ display: "flex", alignItems: "center", gap: "16px", padding: "14px 18px", borderBottom: "1px solid #f3f3f3" }}>
-<div style={{ width: "58px", height: "58px", borderRadius: "16px", background: r.bg, flex: "none", display: "flex", alignItems: "center", justifyContent: "center", font: "700 22px var(--font-grotesk), sans-serif" }}>{r.ini}</div>
-<div style={{ flex: "1", minWidth: "0" }}><b style={{ display: "block", fontSize: "16px" }}>{r.title}</b><span style={{ fontSize: "13px", color: "#5f5f5f" }}>{r.meta}</span></div>
-<span style={{ fontSize: "12px", fontWeight: "600", borderRadius: "999px", padding: "5px 11px", background: r.sbg }}>{r.status}</span>
-<button onClick={r.edit} style={{ minHeight: "42px", padding: "0 16px", borderRadius: "12px", border: "1.5px solid #e6e6e6", background: "#fff", font: "600 14px var(--font-inter), sans-serif", cursor: "pointer" }}>Edit</button>
+<div className="grid" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "12px" }}>
+{rows.map((r) => (
+<div key={r.key} className="row" style={{ display: "flex" }}>
+<div className="rh" style={{ background: r.bg }}><span className="ri">{r.ini}</span><span style={{ fontSize: "12px", fontWeight: "600", borderRadius: "999px", padding: "5px 11px", background: r.sbg, color: r.sfg }}>{r.status}</span></div>
+<div className="rb"><b style={{ display: "block", font: "600 19px/1.2 var(--font-grotesk), sans-serif", letterSpacing: "-0.02em", overflowWrap: "anywhere" }}>{r.title}</b><span style={{ display: "block", marginTop: "6px", fontSize: "13px", lineHeight: "1.45", color: "#5f5f5f", overflowWrap: "anywhere" }}>{r.meta}</span>{r.draft && <span className="rs">Draft</span>}</div>
+<button className="re" onClick={r.edit} aria-label={"Edit " + r.title}>Edit<span aria-hidden="true">→</span></button>
 </div>
-</Fragment>))}
-{empty && (<><div style={{ padding: "48px 24px", textAlign: "center" }}><b style={{ display: "block", font: "italic 400 30px var(--font-serif), serif" }}>Nothing here yet.</b><p style={{ margin: "8px auto 18px", maxWidth: "380px", fontSize: "15px", lineHeight: "1.55", color: "#5f5f5f" }}>{qy || show !== "All" ? "Nothing matches that filter." : "Add your first item and it shows on the site."}</p><button onClick={add} style={{ minHeight: "48px", padding: "0 20px", borderRadius: "999px", border: "0", background: "#141414", color: "#fff", font: "600 14px var(--font-inter), sans-serif", cursor: "pointer" }}>Add new</button></div></>)}
+))}
 </div>
+{empty && <div style={{ padding: "48px 24px", textAlign: "center", background: "#ffffff", borderRadius: "28px" }}><b style={{ display: "block", font: "italic 400 30px var(--font-serif), serif" }}>Nothing here yet.</b><p style={{ margin: "8px auto 18px", maxWidth: "380px", fontSize: "15px", lineHeight: "1.55", color: "#5f5f5f" }}>{wantsLink ? "Paste your first public link and it shows on the site. Instagram and YouTube draw the post themselves." : "Add your first item and it shows on the site."}</p><button onClick={add} style={{ minHeight: "48px", padding: "0 20px", borderRadius: "999px", border: "0", background: "#141414", color: "#fff", font: "600 14px var(--font-inter), sans-serif", cursor: "pointer" }}>{wantsLink ? "Paste a link" : "Add new"}</button></div>}
+{nohit && <div role="status" style={{ padding: "40px 24px", textAlign: "center", background: "#ffffff", borderRadius: "28px", fontSize: "15px", color: "#5f5f5f" }}>Nothing matches that search or filter.</div>}
 </main>
 {editing && (<>
 <div className="ov" role="dialog" aria-modal="true" aria-label={formTitle} style={{ position: "fixed", inset: "0", background: "rgba(20,20,20,0.25)", backdropFilter: "blur(4px)", zIndex: "80", display: "flex", justifyContent: "flex-end" }}>
